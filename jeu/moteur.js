@@ -5,8 +5,8 @@ const ORIGINES = ['F', 'A', 'N', 'M', 'C', 'S', 'R', 'H'];
 const SON = ['lon', 'dou', 'voy'];
 const STYLE = ['ret', 'mar', 'cla', 'mod', 'boh', 'chi', 'dec', 'rom'];
 
-// Étapes d'une partie : code d'une question toujours posée, S = question tirée, D = duel, T = trio, R = réaction à un prénom.
-export const SEQUENCE = ['classe', 'aieul', 'D', 'compliment', 'ori', 'R', 'D', 'S', 'D', 'S', 'R', 'T', 'S', 'D', 'R'];
+// Étapes d'une partie : nom d'un thème toujours posé, S = question tirée, D = duel, T = trio, R = réaction à un prénom.
+export const SEQUENCE = ['rarete', 'autrefois', 'D', 'image', 'airs', 'R', 'D', 'S', 'D', 'S', 'R', 'T', 'S', 'D', 'R'];
 
 // Bruit d'une réponse aux questions. Assez large pour que les réactions aux prénoms l'emportent ensuite.
 const PRECIS = .05, INDIRECT = .1;
@@ -25,29 +25,114 @@ const LOT_QUESTIONS = 4;
 // Étape finale : duels entre coups de cœur, jusqu'à en garder FINALISTES au plus.
 const FINALE_MIN = 6, FINALE_CONSEIL = 10, FINALE_RAPPEL = 5, FINALISTES = 5;
 
-// [code, titre, réponses [texte, effets], bruit]. « {Alma|Hugo} » : exemple pour une fille, pour un garçon.
-// Les questions indirectes (vacances, 8 ans) sont un pari sur les goûts : elles comptent moins.
-export const QUESTIONS = [
-  ['classe', 'Trois enfants portent le même prénom dans sa classe.', [['Ça me gênerait', { fre: -.3 }], ['Peu importe', { fre: 0 }], ['Plutôt rassurant', { fre: .8 }]]],
-  ['aieul', 'Un prénom d’arrière-grand-parent, c’est…', [['Charmant', { ret: 1 }], ['Ça dépend', { ret: 0 }], ['Vieillot', { ret: -1 }]]],
-  ['compliment', 'Vous annoncez le prénom. Quelle réaction vous ferait le plus plaisir ?', [['« Que c’est élégant »', { chi: 1 }], ['« Jamais entendu, j’adore »', { fre: -.5 }], ['« Trop mignon »', { esp: .8, dou: .4 }], ['« Une valeur sûre »', { cla: 1 }]]],
-  ['ori', 'Quels airs aimeriez-vous lui donner ?', [['Français', { F: 1 }], ['Anglo-saxon', { A: 1 }], ['Nordique', { N: 1 }], ['Du Sud', { M: 1 }], ['Celtique', { C: 1 }], ['Slave', { S: 1 }], ['Arabe', { R: 1 }], ['Hébraïque', { H: 1 }], ['Peu importe', Object.fromEntries(ORIGINES.map(o => [o, 0]))]]],
-  ['huit', 'À 8 ans, vous imaginez votre enfant plutôt…', [['Genoux écorchés, baskets', { dec: .9, esp: .5 }], ['Un livre à la main', { rom: .8, chi: .5 }], ['Impossible à dire', { dec: 0, rom: 0 }]], INDIRECT],
-  ['vac', 'Vos vacances idéales ?', [['Van et feu de camp', { boh: 1, dec: .5 }], ['Toujours la même maison, en famille', { cla: .8, chi: .4 }], ['Une grande ville', { mod: .9 }]], INDIRECT],
-  ['temps', 'Dans cinquante ans, son prénom…', [['N’aura pas pris une ride', { cla: .8 }], ['Racontera son époque', { mod: .9 }], ['On verra bien', { cla: 0, mod: 0 }]]],
-  ['famille', 'La famille grimace en entendant le prénom.', [['On tient bon', { cla: -.7 }], ['Ça nous ferait hésiter', { cla: .7 }], ['On ne le dira qu’à la naissance', {}]]],
-  ['mode', 'Un prénom qu’on entend de plus en plus…', [['Bon signe', { hau: .9 }], ['Peu importe', { hau: 0 }], ['On passe', { hau: -.7, fre: -.4 }]]],
-  ['ecole', 'Un prénom que portaient vos camarades de classe ?', [['J’aime bien', { mar: 1 }], ['Pourquoi pas', { mar: 0 }], ['Surtout pas', { mar: -1 }]]],
-  ['epeler', 'Devoir épeler son prénom toute sa vie…', [['À éviter', { epe: 1 }], ['Tant pis', { epe: 0 }], ['C’est une signature', { epe: -.7 }]]],
-  ['roman', 'Un prénom de personnage de roman ?', [['J’adore', { rom: 1 }], ['Pourquoi pas', { rom: 0 }], ['Trop', { rom: -1 }]]],
-  ['nature', 'Une fleur, une pierre, une étoile dans son prénom ?', [['Oui, joli', { nat: 1 }], ['Pourquoi pas', { nat: 0 }], ['Pas pour nous', { nat: -.8 }]]],
-  ['mytho', 'Ulysse, Achille, Daphné : la mythologie…', [['Ça me parle', { ant: 1 }], ['Sans avis', { ant: 0 }], ['Trop chargé', { ant: -.8 }]]],
-  ['rel', 'Un prénom au lien religieux perceptible ?', [['C’est un plus', { rel: 1 }], ['Neutre', { rel: 0 }], ['À éviter', { rel: -1 }]]],
-  ['mix', 'Un prénom porté par les filles comme par les garçons ?', [['Ça me plaît', { mix: 1 }], ['Pourquoi pas', { mix: 0 }], ['Non', { mix: -1 }]]],
-  ['son', 'À l’oreille, vous préférez…', [['Doux et rond, comme {Adèle|Jules}', { dou: 1 }], ['Net et percutant, comme {Astrid|Victor}', { dou: -1 }], ['Peu importe', { dou: 0 }]]],
-  ['fin', 'À voix haute, il se termine plutôt…', [['Sur une voyelle, comme {Alma|Hugo}', { voy: .9 }], ['Sur une consonne, comme {Louise|Arthur}', { voy: -.9 }], ['Peu importe', { voy: 0 }]]],
-  ['parc', 'Au parc, vous l’appelez de loin.', [['Un prénom bref, comme {Eve|Théo}', { lon: -1 }], ['Peu importe', { lon: 0 }], ['Un prénom ample, comme {Joséphine|Théodore}', { lon: 1 }]]],
-];
+// Questions par thème. Dans un thème, elles mesurent la même chose avec d'autres mots : une partie n'en pose qu'une,
+// et la partie suivante en choisit une autre.
+// [code, titre, réponses [texte, effets, règle], bruit]. « {Alma|Hugo} » : exemple pour une fille, pour un garçon.
+// Règles : 'plafond' = les prénoms les plus donnés reculent ; 'rare' = les prénoms très rares reculent moins.
+// Les questions indirectes (vacances, 8 ans, musique...) sont un pari sur les goûts : elles comptent moins.
+export const THEMES = {
+  rarete: [
+    ['classe', 'Trois enfants portent le même prénom dans sa classe.', [['Ça me gênerait', { fre: -.3 }, 'plafond'], ['Peu importe', { fre: 0 }], ['Plutôt rassurant', { fre: .8 }]]],
+    ['square', 'Au square, vous criez son prénom : trois enfants se retournent.', [['Aïe', { fre: -.3 }, 'plafond'], ['Ça nous ferait rire', { fre: 0 }], ['C’est qu’il plaît', { fre: .8 }]]],
+    ['bol', 'Dans une boutique, un rayon de bols à prénoms. Le sien…', [['N’y est pas, et tant mieux', { fre: -.3 }, 'plafond'], ['Peu importe', { fre: 0 }], ['Y est, et c’est chouette', { fre: .8 }]]],
+    ['neveu', '« Comme mon neveu ! », vous répond-on quand vous dites son prénom.', [['Dommage', { fre: -.3 }, 'plafond'], ['Et alors ?', { fre: 0 }], ['Bon signe', { fre: .8 }]]],
+  ],
+  autrefois: [
+    ['aieul', 'Un prénom d’arrière-grand-parent, c’est…', [['Charmant', { ret: 1 }], ['Ça dépend', { ret: 0 }], ['Vieillot', { ret: -1 }]]],
+    ['album', 'Dans un vieil album de famille, un prénom oublié.', [['On le reprend !', { ret: 1 }], ['À voir', { ret: 0 }], ['Il est très bien où il est', { ret: -1 }]]],
+    ['carte', 'Un prénom signé au dos d’une carte postale de 1910.', [['Quel charme', { ret: 1 }], ['Pourquoi pas', { ret: 0 }], ['Trop daté', { ret: -1 }]]],
+    ['brode', 'Un prénom brodé sur un mouchoir ancien.', [['Ravissant', { ret: 1 }], ['Ça dépend du prénom', { ret: 0 }], ['Un peu poussiéreux', { ret: -1 }]]],
+  ],
+  image: [
+    ['compliment', 'Vous annoncez le prénom. Quelle réaction vous ferait le plus plaisir ?', [['« Que c’est élégant »', { chi: 1 }], ['« Jamais entendu, j’adore »', { fre: -.5 }, 'rare'], ['« Trop mignon »', { esp: .8, dou: .4 }], ['« Une valeur sûre »', { cla: 1 }]]],
+    ['fairepart', 'En ouvrant le faire-part, vos amis doivent se dire…', [['« Quelle allure »', { chi: 1 }], ['« Quelle trouvaille »', { fre: -.5 }, 'rare'], ['« Trop chou »', { esp: .8, dou: .4 }], ['« Un beau classique »', { cla: 1 }]]],
+    ['mot', 'Un seul mot pour décrire son prénom ?', [['Raffiné', { chi: 1 }], ['Inattendu', { fre: -.5 }, 'rare'], ['Espiègle', { esp: .8, dou: .4 }], ['Intemporel', { cla: 1 }]]],
+    ['rentree', 'Jour de rentrée, on lit son prénom à voix haute. La classe pense…', [['« Ça en jette »', { chi: 1 }], ['« Tiens, c’est la première fois »', { fre: -.5 }, 'rare'], ['« On va bien rigoler »', { esp: .8, dou: .4 }], ['« Facile à retenir »', { cla: 1 }]]],
+  ],
+  airs: [
+    ['ori', 'Quels airs aimeriez-vous lui donner ?', [['Français', { F: 1 }], ['Anglo-saxon', { A: 1 }], ['Nordique', { N: 1 }], ['Du Sud', { M: 1 }], ['Celtique', { C: 1 }], ['Slave', { S: 1 }], ['Arabe', { R: 1 }], ['Hébraïque', { H: 1 }], ['Peu importe', Object.fromEntries(ORIGINES.map(o => [o, 0]))]]],
+    ['voyage', 'Son prénom vous fait voyager. Vers où ?', [['Paris, Lyon', { F: 1 }], ['Londres, New York', { A: 1 }], ['Oslo, Berlin', { N: 1 }], ['Rome, Séville', { M: 1 }], ['Bretagne, Irlande', { C: 1 }], ['Prague, Varsovie', { S: 1 }], ['Tunis, Beyrouth', { R: 1 }], ['Jérusalem', { H: 1 }], ['Peu importe', Object.fromEntries(ORIGINES.map(o => [o, 0]))]]],
+  ],
+  enfant: [
+    ['huit', 'À 8 ans, vous imaginez votre enfant plutôt…', [['Genoux écorchés, baskets', { dec: .9, esp: .5 }], ['Un livre à la main', { rom: .8, chi: .5 }], ['Impossible à dire', { dec: 0, rom: 0 }]], INDIRECT],
+    ['gouter', 'Son goûter d’anniversaire ?', [['Cabane et course en sac', { dec: .9, esp: .5 }], ['Costumes et chasse au trésor', { rom: .9 }], ['Belle nappe et grand gâteau', { chi: .8, cla: .4 }]], INDIRECT],
+    ['costume', 'Dans la malle à déguisements, il lui faut…', [['Le chapeau de pirate', { esp: .9, dec: .5 }], ['La cape et la couronne', { rom: .8, chi: .5 }], ['Un drap de fantôme, vite fait', { dec: .9 }]], INDIRECT],
+    ['bulletin', 'Le mot de l’école que vous liriez en souriant ?', [['« Bavarde et rit beaucoup »', { esp: .9, dec: .4 }], ['« Souvent dans la lune »', { rom: .8, boh: .5 }], ['« Travail très soigné »', { cla: .8, chi: .4 }]], INDIRECT],
+  ],
+  ambiance: [
+    ['vac', 'Vos vacances idéales ?', [['Van et feu de camp', { boh: 1, dec: .5 }], ['Toujours la même maison, en famille', { cla: .8, chi: .4 }], ['Une grande ville', { mod: .9 }]], INDIRECT],
+    ['maison', 'Chez vous, ou dans vos rêves, plutôt…', [['Plantes et meubles chinés', { boh: 1 }], ['Parquet, moulures et livres', { chi: .8, cla: .5 }], ['Lignes claires, grande baie vitrée', { mod: .9 }]], INDIRECT],
+    ['musique', 'La musique du dimanche matin ?', [['Une guitare folk', { boh: 1, dec: .4 }], ['Un piano classique', { cla: .8, chi: .5 }], ['La pop du moment', { mod: .9 }]], INDIRECT],
+    ['samedi', 'Un samedi parfait ?', [['Brocante et pique-nique', { boh: .9, ret: .3 }], ['Musée et salon de thé', { chi: .9 }], ['Concert et burger', { dec: .8, mod: .5 }]], INDIRECT],
+  ],
+  temps: [
+    ['temps', 'Dans cinquante ans, son prénom…', [['N’aura pas pris une ride', { cla: .8 }], ['Racontera son époque', { mod: .9 }], ['On verra bien', { cla: 0, mod: 0 }]]],
+    ['photo', 'Dans trente ans, sous sa photo de classe, son prénom…', [['Sera toujours actuel', { cla: .8 }], ['Datera la photo, et alors ?', { mod: .9 }], ['On n’y pense pas', { cla: 0, mod: 0 }]]],
+    ['vetement', 'Si son prénom était un vêtement ?', [['Un manteau bien coupé', { cla: .8, chi: .4 }], ['Des baskets toutes neuves', { mod: .9 }], ['Un pull chiné', { boh: .8 }]], INDIRECT],
+  ],
+  avis: [
+    ['famille', 'La famille grimace en entendant le prénom.', [['On tient bon', { cla: -.7 }], ['Ça nous ferait hésiter', { cla: .7 }], ['On ne le dira qu’à la naissance', {}]]],
+    ['voisin', '« Ah… c’est original », dit un voisin.', [['Merci !', { cla: -.7 }], ['Aïe, on hésite', { cla: .7 }], ['Son avis compte peu', {}]]],
+    ['cv', 'Un jour, son prénom sera en haut d’un CV.', [['Il doit passer partout', { cla: .7 }], ['Il peut surprendre', { cla: -.7 }], ['On n’y pense pas', {}]]],
+  ],
+  mode: [
+    ['mode', 'Un prénom qu’on entend de plus en plus…', [['Bon signe', { hau: .9 }], ['Peu importe', { hau: 0 }], ['On passe', { hau: -.7, fre: -.4 }]]],
+    ['palmares', 'Le prénom que vous aimiez entre au palmarès de l’année.', [['On avait du flair', { hau: .9 }], ['Peu importe', { hau: 0 }], ['On en cherche un autre', { hau: -.7, fre: -.4 }]]],
+    ['serie', 'Une série à succès lance la mode d’un prénom.', [['Il a tout pour plaire', { hau: .9 }], ['Peu importe', { hau: 0 }], ['Surtout pas celui-là', { hau: -.7, fre: -.4 }]]],
+  ],
+  generation: [
+    ['ecole', 'Un prénom que portaient vos camarades de classe ?', [['J’aime bien', { mar: 1 }], ['Pourquoi pas', { mar: 0 }], ['Surtout pas', { mar: -1 }]]],
+    ['tube', 'Un prénom qui rappelle les tubes des années 80 et 90 ?', [['On monte le son', { mar: 1 }], ['Pourquoi pas', { mar: 0 }], ['On change de disque', { mar: -1 }]]],
+    ['collegues', 'Un prénom que portent déjà plusieurs de vos collègues ?', [['Ça ne me dérange pas du tout', { mar: 1 }], ['À voir', { mar: 0 }], ['Non, une autre génération', { mar: -1 }]]],
+  ],
+  ecriture: [
+    ['epeler', 'Devoir épeler son prénom toute sa vie…', [['À éviter', { epe: 1 }], ['Tant pis', { epe: 0 }], ['C’est une signature', { epe: -.7 }]]],
+    ['gobelet', 'Au café, son prénom est écorché sur le gobelet.', [['On préfère éviter ça', { epe: 1 }], ['Ça arrive', { epe: 0 }], ['Ça fait une histoire à raconter', { epe: -.7 }]]],
+    ['trema', 'Un tréma, un y, une lettre muette…', [['Le plus simple possible', { epe: 1 }], ['Peu importe', { epe: 0 }], ['J’aime ces détails', { epe: -.7 }]]],
+  ],
+  roman: [
+    ['roman', 'Un prénom de personnage de roman ?', [['J’adore', { rom: 1 }], ['Pourquoi pas', { rom: 0 }], ['Trop', { rom: -1 }]]],
+    ['heros', 'Lui donner le prénom d’un personnage que vous avez aimé ?', [['Quelle bonne idée', { rom: 1 }], ['Pourquoi pas', { rom: 0 }], ['À chacun son histoire', { rom: -1 }]]],
+    ['cape', 'Un prénom de cape et d’épée ?', [['Avec panache', { rom: 1 }], ['Pourquoi pas', { rom: 0 }], ['Un peu théâtral', { rom: -1 }]]],
+  ],
+  nature: [
+    ['nature', 'Une fleur, une pierre, une étoile dans son prénom ?', [['Oui, joli', { nat: 1 }], ['Pourquoi pas', { nat: 0 }], ['Pas pour nous', { nat: -.8 }]]],
+    ['balade', 'Une balade en forêt vous souffle une idée de prénom.', [['On la note', { nat: 1 }], ['On en reparle', { nat: 0 }], ['On la laisse aux arbres', { nat: -.8 }]]],
+    ['fenetre', 'Un prénom qui sent le jardin ou la mer ?', [['On respire', { nat: 1 }], ['Pourquoi pas', { nat: 0 }], ['Très peu pour nous', { nat: -.8 }]]],
+  ],
+  antique: [
+    ['mytho', 'Ulysse, Achille, Daphné : la mythologie…', [['Ça me parle', { ant: 1 }], ['Sans avis', { ant: 0 }], ['Trop chargé', { ant: -.8 }]]],
+    ['statue', 'Au musée, une statue antique porte un joli nom.', [['On le garde en tête', { ant: 1 }], ['Sans avis', { ant: 0 }], ['Il est bien sur son socle', { ant: -.8 }]]],
+    ['toge', 'Un prénom venu de Rome ou de la Grèce antique ?', [['Avec plaisir', { ant: 1 }], ['Sans avis', { ant: 0 }], ['Trop solennel', { ant: -.8 }]]],
+  ],
+  religion: [
+    ['rel', 'Un prénom au lien religieux perceptible ?', [['C’est un plus', { rel: 1 }], ['Neutre', { rel: 0 }], ['À éviter', { rel: -1 }]]],
+    ['textes', 'Un prénom venu de la Bible ou du Coran ?', [['Ça compte pour nous', { rel: 1 }], ['Neutre', { rel: 0 }], ['Plutôt pas', { rel: -1 }]]],
+  ],
+  mixte: [
+    ['mix', 'Un prénom porté par les filles comme par les garçons ?', [['Ça me plaît', { mix: 1 }], ['Pourquoi pas', { mix: 0 }], ['Non', { mix: -1 }]]],
+    ['liste', 'Sur une liste, on ne devine pas si c’est une fille ou un garçon.', [['J’aime l’idée', { mix: 1 }], ['Pas grave', { mix: 0 }], ['Je préfère que ce soit clair', { mix: -1 }]]],
+  ],
+  son: [
+    ['son', 'À l’oreille, vous préférez…', [['Doux et rond, comme {Adèle|Jules}', { dou: 1 }], ['Net et percutant, comme {Astrid|Victor}', { dou: -1 }], ['Peu importe', { dou: 0 }]]],
+    ['instrument', 'Si son prénom était un instrument ?', [['Une flûte, tout en douceur', { dou: 1 }], ['Un tambour, bien marqué', { dou: -1 }], ['Toute la fanfare', { dou: 0 }]], INDIRECT],
+    ['berceuse', 'Dit tout bas, le soir, son prénom…', [['Doit fondre, comme {Louna|Achille}', { dou: 1 }], ['Peut claquer, comme {Roxane|Hector}', { dou: -1 }], ['Peu importe', { dou: 0 }]]],
+  ],
+  finale: [
+    ['fin', 'À voix haute, il se termine plutôt…', [['Sur une voyelle, comme {Alma|Hugo}', { voy: .9 }], ['Sur une consonne, comme {Louise|Arthur}', { voy: -.9 }], ['Peu importe', { voy: 0 }]]],
+    ['echo', 'Vous criez son prénom en montagne. L’écho…', [['Fait traîner la voyelle, comme {Emma|Roméo}', { voy: .9 }], ['S’arrête net, comme {Alice|César}', { voy: -.9 }], ['Peu importe', { voy: 0 }]]],
+  ],
+  longueur: [
+    ['parc', 'Au parc, vous l’appelez de loin.', [['Un prénom bref, comme {Eve|Théo}', { lon: -1 }], ['Peu importe', { lon: 0 }], ['Un prénom ample, comme {Joséphine|Théodore}', { lon: 1 }]]],
+    ['gateau', 'Il faut écrire son prénom sur le gâteau.', [['Quatre lettres, vite fait', { lon: -1 }], ['Peu importe', { lon: 0 }], ['On prendra un grand gâteau', { lon: 1 }]]],
+    ['diminutif', 'Un prénom long, et un diminutif pour tous les jours ?', [['L’idée me plaît', { lon: 1 }], ['Peu importe', { lon: 0 }], ['Autant le choisir court', { lon: -1 }]]],
+  ],
+};
+export const QUESTIONS = Object.values(THEMES).flat();
+const themeDe = Object.fromEntries(Object.entries(THEMES).flatMap(([t, l]) => l.map(q => [q[0], t])));
+const THEMES_TIRES = Object.keys(THEMES).filter(t => !SEQUENCE.includes(t));
+/** Les questions d'origine acceptent plusieurs réponses. */
+export const plusieursReponses = code => themeDe[code] === 'airs';
 const parCode = Object.fromEntries(QUESTIONS.map(q => [q[0], q]));
 
 /** Remplace « {Alma|Hugo} » selon le genre cherché. */
@@ -56,13 +141,21 @@ export const adapter = (t, genre) => t.replace(/\{(.+?)\|(.+?)\}/g, (_, f, m) =>
 // Duels où un seul critère domine. Le moteur en compose aussi d'autres, au plus près des goûts du joueur.
 const DUELS = [
   ['Zélie', 'Anaé'], ['Adèle', 'Astrid'], ['Eve', 'Joséphine'], ['Margaux', 'Manon'], ['Aliénor', 'Albane'], ['Violette', 'Colette'], ['Antoinette', 'Joséphine'],
+  ['Suzanne', 'Eliana'], ['Chloé', 'Roxane'], ['Charlotte', 'Élise'], ['Garance', 'Maëlys'], ['Emma', 'Lisa'], ['Rose', 'Louise'], ['Elisa', 'Élise'],
+  ['Apolline', 'Éléonore'], ['Romy', 'Alma'], ['Ninon', 'Manon'], ['Paola', 'Alicia'], ['Valentina', 'Livia'], ['Capucine', 'Garance'], ['Olympe', 'Aliénor'],
   ['Lucien', 'Manoé'], ['Ulysse', 'Hector'], ['Théo', 'Théodore'], ['Louis', 'Lucas'], ['Arthur', 'Georges'], ['Marin', 'Émile'], ['Riwan', 'Loan'],
+  ['Gabin', 'Timéo'], ['Jules', 'Victor'], ['Hugo', 'Oscar'], ['Théodore', 'Côme'], ['Marceau', 'Émile'], ['Charles', 'Georges'], ['Nino', 'Enzo'],
+  ['Lucas', 'Thomas'], ['César', 'Gustave'], ['Arsène', 'Maxence'], ['Raphaël', 'Noam'], ['Malo', 'Liam'], ['Auguste', 'Augustin'], ['Basile', 'Gaspard'],
 ];
 
 // Même origine : la réponse isole le style et la langue.
 const TRIOS = [
   ['Gaspard', 'Jasper', 'Kaspar'], ['Antoine', 'Anton', 'Antonio'], ['Alexandre', 'Alessandro', 'Sacha'],
+  ['Jean', 'John', 'Giovanni'], ['Guillaume', 'William', 'Liam'], ['Louis', 'Lewis', 'Luis'], ['Pierre', 'Peter', 'Pedro'],
+  ['Étienne', 'Stefan', 'Esteban'], ['Joseph', 'José', 'Youssef'], ['Paul', 'Paolo', 'Pablo'], ['Michel', 'Michael', 'Miguel'], ['Jacques', 'James', 'Jacob'],
   ['Rose', 'Rosa', 'Rosie'], ['Jeanne', 'Jane', 'Giovanna'], ['Marguerite', 'Margaux', 'Greta'],
+  ['Marie', 'Mia', 'Maryam'], ['Anne', 'Anna', 'Anouk'], ['Hélène', 'Elena', 'Ellen'], ['Élisabeth', 'Elsa', 'Isabella'],
+  ['Claire', 'Clara', 'Chiara'], ['Charlotte', 'Carlotta', 'Charlie'], ['Éléonore', 'Eleanor', 'Eleonora'], ['Julie', 'Juliette', 'Giulia'],
 ];
 
 // Ce qui coince après un « presque ».
@@ -153,7 +246,7 @@ export function creerMoteur(base, liens = []) {
 
   const trouver = nom => prenoms.findIndex(p => p.cles.includes(simplifier(nom)));
 
-  function nouvellePartie({ genre = 'a', anglais = false, allemand = false, famille = '', enTete = '', fratrie = '', eviter = '' } = {}) {
+  function nouvellePartie({ genre = 'a', anglais = false, allemand = false, famille = '', enTete = '', fratrie = '', eviter = '', recents = {} } = {}) {
     const lire = liste => [...new Set(liste.split(/[,;\n]+| et /).filter(t => t.trim())
       .flatMap(t => prenoms.flatMap((p, i) => (p.cles.includes(simplifier(t)) ? [i] : []))))];
     const connus = lire(enTete), freres = lire(fratrie);
@@ -162,6 +255,8 @@ export function creerMoteur(base, liens = []) {
       ...depart0(), sansQuestions: depart0(),
       plafond: null, rare: false, sansCoup: 0, finale: null, finaleReportee: 0, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,
+      // Posés dans les parties précédentes, du plus ancien au plus récent : codes de questions et noms de prénoms.
+      recents: { questions: recents.questions ?? [], noms: recents.noms ?? [] },
     };
     for (const i of s.o.connus) observer(s, prenoms[i].x, 1, .8);
     for (const i of freres) observer(s, prenoms[i].x, .8, 1.2);
@@ -191,7 +286,15 @@ export function creerMoteur(base, liens = []) {
   // Choisit la question qui départage le mieux les prénoms encore bien placés.
   function prochaineQuestion(s, hasard = Math.random) {
     const type = SEQUENCE[s.qn] ?? 'S'; // au-delà des étapes prévues : questions demandées en plus
-    if (parCode[type]) return { t: 'S', k: type };
+    const recents = { questions: s.recents?.questions ?? [], noms: new Set((s.recents?.noms ?? []).map(trouver)) };
+    // Dans un thème : une question jamais vue, au hasard, sinon celle qu'on n'a pas vue depuis le plus longtemps.
+    const variante = theme => {
+      const libres = THEMES[theme].filter(q => !s.posees.includes(q[0])).map(q => q[0]);
+      const neuves = libres.filter(k => !recents.questions.includes(k));
+      return neuves.length ? neuves[Math.floor(hasard() * neuves.length)]
+        : libres.sort((a, b) => recents.questions.indexOf(a) - recents.questions.indexOf(b))[0];
+    };
+    if (THEMES[type]) return { t: 'S', k: variante(type) };
     const r = classement(s);
     const tete = r.slice(0, Math.max(12, Math.min(40, Math.ceil(r.length * .4)))).map(a => prenoms[a[0]].x);
     const m = K.map((_, j) => tete.reduce((q, x) => q + x[j], 0) / (tete.length || 1));
@@ -203,34 +306,41 @@ export function creerMoteur(base, liens = []) {
       return q / S;
     };
     const tirer = (c, parmi = 3) => c.sort((a, b) => b[1] - a[1])[Math.floor(hasard() * Math.min(parmi, c.length))][0];
-    // Moyenne sur les critères touchés, pour ne pas avantager les questions qui en touchent plusieurs.
-    const interet = ([, , choix]) => {
-      const criteres = [...new Set(choix.flatMap(a => Object.keys(a[1])))];
+    // Moyenne sur les critères touchés, pour ne pas avantager les thèmes qui en touchent plusieurs.
+    const interet = theme => {
+      const criteres = [...new Set(THEMES[theme].flatMap(q => q[2]).flatMap(a => Object.keys(a[1])))];
       return criteres.reduce((g, k) => g + gain(seul(k), PRECIS), 0) / criteres.length;
     };
-    // Tirage parmi les 8 plus utiles sur 15 : d'une partie à l'autre, les questions changent.
-    const situation = () => ({
-      t: 'S', k: tirer(QUESTIONS.filter(q => !s.posees.includes(q[0]) && !SEQUENCE.includes(q[0])).map(q => [q[0], interet(q)]), 8),
-    });
+    // Tirage du thème parmi les 8 plus utiles : d'une partie à l'autre, les thèmes changent aussi.
+    // Un thème ne revient, avec une autre question, que lorsque tous les autres ont été abordés.
+    const situation = () => {
+      const deja = theme => s.posees.filter(k => themeDe[k] === theme).length;
+      const ouverts = THEMES_TIRES.filter(theme => deja(theme) < THEMES[theme].length), min = Math.min(...ouverts.map(deja));
+      return { t: 'S', k: variante(tirer(ouverts.filter(theme => deja(theme) === min).map(theme => [theme, interet(theme)]), 8)) };
+    };
     if (type === 'S') return situation();
 
     const libres = noms => {
       const l = noms.map(trouver);
       return l.every(i => r.some(a => a[0] === i) && !s.vus.includes(i)) ? [l] : [];
     };
+    // Les prénoms des parties précédentes attendent leur tour, tant qu'il en reste assez d'autres.
+    const nouveaux = listes => { const l = listes.filter(z => !z.some(i => recents.noms.has(i))); return l.length ? l : listes; };
     if (type === 'T') {
-      const trios = TRIOS.flatMap(libres).map(l => [l, l.reduce((g, i, z) => g + gain(moins(prenoms[i].x, prenoms[l[(z + 1) % 3]].x), .5), 0)]);
+      const trios = nouveaux(TRIOS.flatMap(libres)).map(l => [l, l.reduce((g, i, z) => g + gain(moins(prenoms[i].x, prenoms[l[(z + 1) % 3]].x), .5), 0)]);
       if (trios.length) return { t: 'T', l: tirer(trios) };
     }
 
     let c = r.map(a => a[0]).filter(i => !s.vus.includes(i));
+    const inedits = c.filter(i => !recents.noms.has(i));
+    if (inedits.length >= 40) c = inedits;
     c = c.slice(0, Math.max(10, Math.ceil(c.length * (s.qn < 4 ? 1 : s.qn < 9 ? .6 : .35))));
     if (c.length < 2) return situation();
     if (type === 'R') return { t: 'R', a: tirer(c.slice(0, 15).map(i => [i, gain(prenoms[i].x, .5)])) };
 
     // Part de l'écart due au critère principal : plus elle est grande, plus on sait pourquoi un prénom l'emporte.
     const nettete = x => Math.max(...x.map(q => q * q)) / (produit(x, x) || 1);
-    const duels = DUELS.flatMap(libres);
+    const duels = nouveaux(DUELS.flatMap(libres));
     for (let z = 0; z < 240; z++) {
       const a = c[Math.floor(hasard() * c.length)], b = c[Math.floor(hasard() * c.length)];
       const ga = prenoms[a].g, gb = prenoms[b].g;
@@ -249,10 +359,10 @@ export function creerMoteur(base, liens = []) {
     if (q.t === 'S') {
       const [, titre, choix, bruit = PRECIS] = parCode[q.k], pris = [i].flat().map(z => choix[z]);
       for (const [, effets] of pris) for (const k in effets) juger(s, seul(k), effets[k] * .36, effets[k] ? bruit : Math.max(bruit, .02));
-      if (q.k === 'compliment' && i === 1) s.rare = true; // « Jamais entendu, j'adore »
-      if (q.k === 'classe' && i === 0) plafonner(s, PLAFOND_CLASSE);
+      if (pris[0][2] === 'rare') s.rare = true;
+      if (pris[0][2] === 'plafond') plafonner(s, PLAFOND_CLASSE);
       // Les airs non choisis reculent un peu : répondre « Français » écarte aussi les prénoms venus d'ailleurs.
-      if (q.k === 'ori' && Object.keys(pris[0][1]).length === 1) {
+      if (plusieursReponses(q.k) && Object.keys(pris[0][1]).length === 1) {
         const voulues = pris.map(a => Object.keys(a[1])[0]);
         for (const k of ORIGINES) if (!voulues.includes(k)) juger(s, seul(k), -.1, INDIRECT);
       }
@@ -333,7 +443,7 @@ export function creerMoteur(base, liens = []) {
   }
 
   /** Nombre de questions de goût pas encore posées. */
-  const questionsRestantes = s => QUESTIONS.filter(q => !s.posees.includes(q[0])).length;
+  const questionsRestantes = s => THEMES_TIRES.flatMap(t => THEMES[t]).filter(q => !s.posees.includes(q[0])).length;
   /** Avancement des questions en cours { faits, total }, ou null quand c'est au tour des prénoms. */
   const avancementQuestions = s => (s.qn < SEQUENCE.length ? { faits: s.qn, total: SEQUENCE.length } : s.plus ?? null);
 

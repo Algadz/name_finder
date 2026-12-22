@@ -1,9 +1,9 @@
-import { creerMoteur, adapter, QUESTIONS, LIBELLES } from './moteur.js';
-import { emballer, deballer } from './sauvegarde.js';
+import { creerMoteur, adapter, plusieursReponses, QUESTIONS, LIBELLES } from './moteur.js';
+import { emballer, deballer, retenir } from './sauvegarde.js';
 import { T } from './textes.js';
 
 const $ = id => document.getElementById(id);
-const CLE = 'jeu-prenoms-5';
+const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
 const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
@@ -19,6 +19,13 @@ const nom = i => moteur.prenoms[i].n;
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(emballer(s, moteur.prenoms, attributs))); } catch { /* navigation privée */ } };
 function relire() {
   try { return deballer(JSON.parse(localStorage.getItem(CLE)), moteur.prenoms, attributs); } catch { return null; }
+}
+
+const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE_MEMOIRE)) ?? {}; } catch { return {}; } };
+/** Retient la question à laquelle on vient de répondre, pour que la prochaine partie en pose d'autres. */
+function memoriser(q) {
+  const noms = [q.a, q.b, ...(q.l ?? [])].filter(i => i !== undefined).map(nom);
+  try { localStorage.setItem(CLE_MEMOIRE, JSON.stringify(retenir(memoire(), { code: q.k, noms }))); } catch { /* navigation privée */ }
 }
 
 // ---------- Dessins
@@ -86,7 +93,7 @@ function question() {
     bas = q.t === 'R' ? `<h3 style="text-align:center">${T.reaction}</h3>${avis([0, 1, 2], 'i')}`
       : raisonsPresque(moteur.nuances(q.a).map(([, mot], i) => [i, mot]), 'i', moteur.nuances(q.a).length);
   } else {
-    const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k), plusieurs = q.k === 'ori', dernier = choix.length - 1;
+    const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k), plusieurs = plusieursReponses(q.k), dernier = choix.length - 1;
     haut = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? `<p>${T.plusieurs}</p>` : `<small>${places()}</small>`}`;
     const textes = choix.map(a => adapter(a[0], s.o.genre));
     bas = `<div class="choix ${plusieurs ? 'deux' : textes.some(t => t.length > 24) ? 'long' : ''}">${textes.map((t, i) => (plusieurs && i < dernier
@@ -278,7 +285,7 @@ $('scene').onclick = e => {
     $('valider').disabled = !choisis().length;
   } else if (b.id === 'valider' || d.i) {
     const reponse = d.i ? +d.i : choisis();
-    faire(() => moteur.repondre(s, reponse));
+    faire(() => { memoriser(s.question); moteur.repondre(s, reponse); });
   } else if ('plus' in d) faire(() => moteur.demanderQuestions(s));
   else if (d.r === '?') faire(() => { coince = true; });
   else if (d.r) faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
@@ -322,6 +329,7 @@ $('formulaire').onsubmit = e => {
       anglais: $('anglais').checked, allemand: $('allemand').checked,
       famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
       fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
+      recents: memoire(),
     });
   });
 };

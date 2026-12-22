@@ -36,3 +36,12 @@ export function deballer(p, prenoms, attributs) {
   const rang = new Map(prenoms.map((q, i) => [q.n, i]));
   return deplacer(p.s, i => rang.get(p.noms[i]) ?? -1);
 }
+
+// Ce qui a été posé dans les parties récentes, pour varier la suivante. Des codes et des noms, jamais de rangs.
+const NOMS_RETENUS = 80;
+
+/** Ajoute une question posée ({ code } ou { noms }) à la mémoire. Le plus récent est à la fin. */
+export function retenir(memoire, { code, noms = [] }) {
+  const ajouter = (l = [], n) => [...l.filter(x => !n.includes(x)), ...n];
+  return { questions: ajouter(memoire?.questions, code ? [code] : []), noms: ajouter(memoire?.noms, noms).slice(-NOMS_RETENUS) };
+}

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { creerMoteur, adapter, SEQUENCE, QUESTIONS } from '../moteur.js';
+import { retenir } from '../sauvegarde.js';
+import { creerMoteur, adapter, plusieursReponses, SEQUENCE, QUESTIONS, THEMES } from '../moteur.js';
 
 const lire = f => readFileSync(new URL(`../../donnees/${f}`, import.meta.url), 'utf8');
 const base = JSON.parse(lire('base.json'));
@@ -71,7 +72,7 @@ test('chaque partie pose les 4 questions fixes, un trio et 15 étapes', () => {
     }
     assert.equal(types.length, 15);
     assert.equal(types.filter(t => t === 'T').length, 1);
-    for (const k of ['classe', 'aieul', 'compliment', 'ori']) assert.ok(s.posees.includes(k));
+    for (const k of ['rarete', 'autrefois', 'image', 'airs']) assert.ok(THEMES[k].some(q => s.posees.includes(q[0])));
     assert.equal(new Set(s.posees).size, s.posees.length);
     assert.equal(new Set(s.vus).size, s.vus.length);
   }
@@ -225,7 +226,7 @@ test('une réponse de goût n’élimine aucun prénom, et n’écarte pas tous 
   for (const genre of ['f', 'm']) for (const [k, , choix] of QUESTIONS) choix.forEach((_, z) => {
     const s = m.nouvellePartie({ genre }), n = m.classement(s).length;
     s.question = { t: 'S', k };
-    m.repondre(s, k === 'ori' ? [z] : z);
+    m.repondre(s, plusieursReponses(k) ? [z] : z);
     const r = m.classement(s), courants = r.map((a, q) => [m.prenoms[a[0]], q]).filter(a => a[0].moyenne_2023_2025 >= 300);
     assert.equal(r.length, n);
     assert.ok(courants.filter(a => a[1] > n / 2).length < .25 * courants.length, `${genre} ${k} ${z}`);
@@ -244,7 +245,8 @@ test('la seconde chance ne dépend pas des réponses aux questions', () => {
 
 test('« Affiner avec d’autres questions » pose des lots de 4, jamais deux fois la même, puis redonne une liste', () => {
   const s = jouer({ genre: 'f' }, 5), h = graine(9), lots = [];
-  assert.equal(m.questionsRestantes(s), 12);
+  const restantes = m.questionsRestantes(s), themes = k => Object.keys(THEMES).find(t => THEMES[t].some(q => q[0] === k));
+  assert.equal(new Set(s.posees.map(themes)).size, 7);
   const [vu, ...reste] = s.liste.map(a => a.i);
   m.reagir(s, vu, 'o');
   while (m.demanderQuestions(s)) {
@@ -263,7 +265,47 @@ test('« Affiner avec d’autres questions » pose des lots de 4, jamais deux fo
     assert.equal(s.liste.length, 8);
     assert.ok(!s.liste.some(a => a.i === vu));
   }
-  assert.deepEqual(lots, [4, 4, 4]);
-  assert.equal(new Set(s.posees).size, QUESTIONS.length);
+  assert.equal(lots.reduce((a, b) => a + b), restantes);
+  assert.ok(lots.slice(0, -1).every(n => n === 4));
+  assert.equal(new Set(s.posees).size, s.posees.length);
+  // Les 12 thèmes pas encore abordés passent avant qu'un thème revienne.
+  assert.equal(new Set(s.posees.slice(0, 19).map(themes)).size, 19);
   assert.ok(s.favoris.includes(vu) && reste.every(i => !s.montres.includes(i) && !s.refuses.includes(i)));
+});
+
+test('une nouvelle partie change de questions, de trio et de prénoms', () => {
+  for (const genre of ['f', 'm']) {
+    const h = graine(21);
+    let recents = {}, avant = null;
+    for (let partie = 0; partie < 6; partie++) {
+      const s = m.nouvellePartie({ genre, recents }), noms = [];
+      while (s.qn < SEQUENCE.length) {
+        const q = s.question = m.prochaineQuestion(s, h), l = [q.a, q.b, ...(q.l ?? [])].filter(i => i !== undefined).map(i => m.prenoms[i].n);
+        noms.push(...l);
+        recents = retenir(recents, { code: q.k, noms: l });
+        m.repondre(s, plusieursReponses(q.k) ? [0] : 0);
+      }
+      if (avant) {
+        assert.ok(!s.posees.some(k => avant.posees.includes(k)), `questions de la partie ${partie}`);
+        assert.ok(!noms.some(n => avant.noms.includes(n)), `prénoms de la partie ${partie}`);
+      }
+      avant = { posees: s.posees, noms };
+    }
+  }
+});
+
+test('chaque question a un code unique, et les prénoms cités en exemple existent', () => {
+  assert.equal(new Set(QUESTIONS.map(q => q[0])).size, QUESTIONS.length);
+  for (const [k, , choix] of QUESTIONS) for (const [texte, effets] of choix) {
+    for (const [, f, g] of texte.matchAll(/\{(.+?)\|(.+?)\}/g)) for (const n of [f, g]) assert.ok(m.trouver(n) >= 0, n);
+    assert.ok(Object.keys(effets).every(e => base.attributs.includes(e)), k);
+  }
+});
+
+test('une partie enregistrée avant la réserve de questions continue', () => {
+  const s = m.nouvellePartie({ genre: 'f' });
+  delete s.recents;
+  s.qn = 7;
+  s.posees = ['classe', 'aieul', 'compliment', 'ori'];
+  assert.equal(m.prochaineQuestion(s, graine(3)).t, 'S');
 });
