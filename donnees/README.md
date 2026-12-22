@@ -1,6 +1,6 @@
-# Base de prénoms, version 3
+# Base de prénoms, version 4
 
-2 094 prénoms (1 008 filles, 972 garçons, 114 mixtes) notés sur 29 attributs, de 0 à 9.
+2 094 prénoms (1 008 filles, 972 garçons, 114 mixtes) notés sur 30 attributs, de 0 à 9.
 
 | Fichier | Contenu | Nature |
 | --- | --- | --- |
@@ -10,8 +10,8 @@
 | `faits/habitants_suisse.csv` | habitants fin 2025 par année de naissance, Suisse et Suisse romande | OFS |
 | `faits/naissances_canada.csv` | naissances par année, Canada et Québec | Statistique Canada, Retraite Québec |
 | `faits/zones.csv` | pour chaque zone : mesure, période, seuil, source, licence | organismes cités |
-| `notes/attributs.csv` | définition des 29 attributs | grille |
-| `notes/notes.csv` | une ligne par prénom et par attribut, avec certitude et source | 24 attributs estimés par IA, 5 calculés |
+| `notes/attributs.csv` | définition des 30 attributs | grille |
+| `notes/notes.csv` | une ligne par prénom et par attribut, avec certitude et source | 24 attributs estimés par IA, 6 calculés |
 | `notes/liens.csv` | même origine, dérivé, féminin et masculin | de mémoire, à vérifier |
 | `relecture.csv` | tout sur une ligne par prénom, pour relire | vue générée |
 | `base.json` | version compacte pour le jeu | vue générée |
@@ -30,6 +30,9 @@ Pour corriger une note, modifier `sources/`, puis lancer :
 - **En hausse** : part des naissances 2023-2025 comparée à 2015-2017, amortie pour les petits effectifs. Entre 4 et 5 = stable.
 - **Marqué 1970-1999** : part des naissances de cette période, pondérée par l'ampleur du pic.
 - **Mixité** : part du sexe minoritaire, 9 à partir de 30 %.
+- **Désuet** : part des naissances d'avant 1970, multipliée par la rareté actuelle. Euphrasie ou Odile ont 9 et 8 ; Louise et Suzanne, revenues, restent basses. Distinct de « Rétro », qui décrit le parfum du prénom.
+- **Origine perçue en France** : les notes d'origine de `sources/` décrivent la provenance. À la construction, plus un prénom a été donné en France avant 2006 (de 100 à 100 000 naissances, échelle logarithmique), plus « Français » monte (jusqu'à 5 au moins) et plus les autres origines baissent (jusqu'à moitié). Même règle pour toutes les origines ; source `estimation_ia_ajustee_insee` dans `notes.csv`.
+- **Part de filles** (`filles` dans `base.json`) : pour les prénoms mixtes, 2016-2025. Le jeu ne propose pas un prénom mixte sous 7,5 % pour le genre cherché.
 - **Certitude** : fixée par règle, selon l'attribut, avec 0,1 de moins sous 5 000 naissances depuis 1900. Elle n'est pas mesurée.
 - **Entrée dans la base** : au moins 50 naissances en France depuis 1900, ou bien, de 2016 à 2025, au moins 100 enfants en Suisse, 20 en Suisse romande, 300 au Canada ou 50 au Québec. Choix à la main, pour varier styles, origines et raretés. La plupart des prénoms typiques des années 1930-1980 et presque plus donnés sont laissés de côté.
 - **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026, 3 pour les 305 prénoms venus de Suisse et du Canada.

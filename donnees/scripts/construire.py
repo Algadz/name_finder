@@ -2,7 +2,7 @@
 import json
 from commun import *
 
-VERSION = 3
+VERSION = 4
 VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3}  # version où les notes d'un prénom sont entrées
 SEUIL_MIXTE = 0.075      # part du sexe minoritaire, 2016-2025
 MIN_RECENTES = 100       # naissances 2016-2025 en dessous desquelles le sexe se lit sur 1900-2025
@@ -42,6 +42,7 @@ ATTR = {  # code: (nom, sens de 0, sens de 9, obtention, certitude de départ)
  "rel": ("Religieux", "non perçu", "très perçu", "estimé", .6),
  "esp": ("Espièglerie", "posé", "malicieux", "estimé", .45),
  "mix": ("Mixité", "un seul genre", "vraiment mixte", "calculé", 1),
+ "des": ("Désuet", "toujours donné", "porté avant 1970, presque plus donné", "calculé", 1),
  "F": ("Français", "pas du tout", "très français", "estimé", .7),
  "A": ("Anglo-saxon", "pas du tout", "très anglo-saxon", "estimé", .7),
  "N": ("Nordique", "pas du tout", "nordique ou germanique", "estimé", .7),
@@ -83,6 +84,7 @@ def calculer(nom, S, tot, zones):
         "mar": borne(9 * min(1, part7099 / .7) * min(1, math.log10(pic7099 + 1) / 3.3)),
         "mix": borne(9 * min(1, minor / .3)),
     }
+    notes["des"] = borne((an(1900, 1969) / total if total else 0) * (9 - notes["fre"]))
     f, m = an(DER - 9, DER, "f"), an(DER - 9, DER, "m")
     if not total:  # absent du fichier INSEE : sous le seuil de publication, donc inconnu et non nul
         return notes, dict.fromkeys(("total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025"), ""), "x" if minor >= SEUIL_MIXTE else ("f" if f10 > m10 else "m")
@@ -90,6 +92,16 @@ def calculer(nom, S, tot, zones):
                  part_1970_1999=round(part7099, 3), part_filles_2016_2025=round(f / (f + m), 3) if f + m else "")
     sexe = "x" if minor >= SEUIL_MIXTE else ("f" if f10 > m10 else "m")
     return notes, faits, sexe
+
+def installe(S):
+    """De 0 à 1 : à quel point un prénom est porté par des adultes en France (naissances avant 2006, de 100 à 100 000)."""
+    n = sum(v for (s, a), v in S.items() if a < 2006)
+    return max(0, min(1, (math.log10(max(n, 100)) - 2) / 3))
+
+def ajuster_origines(note, S):
+    """Origine perçue en France : un prénom installé de longue date sonne moins étranger. Même règle pour toutes les origines."""
+    i = installe(S)
+    return {o: borne(max(note[o], 5.4 * i) if o == "F" else note[o] * (1 - .5 * i)) for o in ORIGINES}
 
 def ou_ailleurs(zones, recent_fr, tot, tot_zones):
     """La zone où un prénom rare en France est nettement plus donné (au moins 5 fois la part française), sinon rien."""
@@ -143,15 +155,19 @@ def main():
         absent = faits["total_1900_2025"] == ""
         j = dict(p["j"], voy={"v": 9, "n": 5, "c": 0}[p["finale"]])
         note = {a: calc[a] if a in calc else p["o"].get(a, 0) if a in ORIGINES else j[a] for a in ATTR}
+        ajust = ajuster_origines(note, S)
+        ajustees = {o for o in ORIGINES if ajust[o] != note[o]}
+        note |= ajust
         # une note estimée est moins sûre quand le prénom est rare ou d'usage récent en France
         malus = .1 if absent or faits["total_1900_2025"] < 5000 else 0
         for a, v in note.items():
             c = ATTR[a][4]
             est = ATTR[a][3] == "estimé"
-            L_notes.append([nom, a, v, round(c - malus, 2) if est else 0 if absent and a == "hau" else 1, "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION_LOT[p["lot"]]])
+            L_notes.append([nom, a, v, round(c - malus, 2) if est else 0 if absent and a == "hau" else 1, "estimation_ia_ajustee_insee" if a in ajustees else "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION_LOT[p["lot"]]])
         L_pren.append([nom, cle(nom), sexe, *faits.values(), "", ""])
         ailleurs = ou_ailleurs(zones, faits["moyenne_2023_2025"] or 0, tot, tot_zones)
-        fiches.append(dict(n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {})))
+        fiches.append(dict(n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
+                           **({"filles": faits["part_filles_2016_2025"]} if sexe == "x" and faits["part_filles_2016_2025"] != "" else {})))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)
     ecrire("faits/graphies.csv", ["prenom", "graphie", "type", "cle", "formes_insee", "total_1900_2025", "total_2023_2025"], L_graph)
     ecrire("faits/statistiques_insee.csv", ["prenom", "cle_graphie", "sexe", "annee", "nombre"], sorted(L_stat, key=lambda r: (cle(r[0]), r[1], r[2], r[3])))

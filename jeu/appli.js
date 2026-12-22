@@ -1,7 +1,7 @@
 import { creerMoteur, adapter, SEQUENCE, QUESTIONS, LIBELLES } from './moteur.js';
 
 const $ = id => document.getElementById(id);
-const CLE = 'jeu-prenoms-3';
+const CLE = 'jeu-prenoms-4';
 let moteur, signature, s = null, historique = [];
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);

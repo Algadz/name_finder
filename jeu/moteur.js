@@ -10,10 +10,18 @@ export const SEQUENCE = ['classe', 'aieul', 'D', 'compliment', 'ori', 'R', 'D', 
 
 const PRECIS = .012, INDIRECT = .035;
 
+// Poids d'une réaction : [note, bruit]. Un « non » est la réponse la plus courante, même pour un prénom du bon style :
+// il compte donc nettement moins qu'un « oui ». Un « presque » dit que la direction est bonne.
+const REACTION = { o: [1.3, .4], p: [.5, .8], n: [-.4, 1.5] };
+// Part minimale de filles (ou de garçons) pour proposer un prénom mixte.
+const PART_MIN = .075;
+// « Trop donné » : naissances par an à partir desquelles un prénom est pénalisé, si trois dans la classe gênent.
+const PLAFOND_CLASSE = 2500;
+
 // [code, titre, réponses [texte, effets], bruit]. « {Alma|Hugo} » : exemple pour une fille, pour un garçon.
 // Les questions indirectes (vacances, 8 ans) sont un pari sur les goûts : elles comptent moins.
 export const QUESTIONS = [
-  ['classe', 'Trois enfants portent le même prénom dans sa classe.', [['Ça me gênerait', { fre: -1 }], ['Peu importe', { fre: 0 }], ['Plutôt rassurant', { fre: .8 }]]],
+  ['classe', 'Trois enfants portent le même prénom dans sa classe.', [['Ça me gênerait', { fre: -.3 }], ['Peu importe', { fre: 0 }], ['Plutôt rassurant', { fre: .8 }]]],
   ['aieul', 'Un prénom d’arrière-grand-parent, c’est…', [['Charmant', { ret: 1 }], ['Ça dépend', { ret: 0 }], ['Vieillot', { ret: -1 }]]],
   ['compliment', 'Vous annoncez le prénom. Quelle réaction vous ferait le plus plaisir ?', [['« Que c’est élégant »', { chi: 1 }], ['« Jamais entendu, j’adore »', { fre: -.8 }], ['« Trop mignon »', { esp: .8, dou: .4 }], ['« Une valeur sûre »', { cla: 1 }]]],
   ['ori', 'Quels airs aimeriez-vous lui donner ?', [['Français', { F: 1 }], ['Anglo-saxon', { A: 1 }], ['Nordique', { N: 1 }], ['Du Sud', { M: 1 }], ['Celtique', { C: 1 }], ['Slave', { S: 1 }], ['Arabe', { R: 1 }], ['Hébraïque', { H: 1 }], ['Peu importe', Object.fromEntries(ORIGINES.map(o => [o, 0]))]]],
@@ -62,6 +70,7 @@ const MOTS = {
   cla: ['hors des classiques', 'classique'], mod: [null, 'moderne'], boh: ['sage', 'un brin bohème'], chi: ['sans chichi', 'chic'],
   dec: ['élégant', 'décontracté'], rom: [null, 'romanesque'], nat: [null, 'inspiré de la nature'], ant: [null, 'venu de l’Antiquité'],
   rel: ['sans lien religieux marqué', 'lié à une tradition religieuse'], esp: ['posé', 'malicieux'], mix: [null, 'mixte'],
+  des: [null, 'à redécouvrir'],
   F: [null, 'très français'], A: [null, 'à l’air anglo-saxon'], N: [null, 'à l’air nordique'], M: [null, 'à l’air du Sud'],
   C: [null, 'à l’air breton ou celtique'], S: [null, 'à l’air slave'], R: [null, 'à l’air arabe'], H: [null, 'à l’air hébraïque'],
 };
@@ -87,6 +96,15 @@ export function creerMoteur(base, liens = []) {
     x: p.v.map((a, j) => Math.max(-2.2, Math.min(2.2, (a - moy[j]) / ecart[j])) * (ORIGINES.includes(K[j]) ? .7 : 1)),
   }));
 
+  // Naissances par an pour le genre cherché : Max est donné surtout aux garçons, même s'il est mixte.
+  const part = (p, genre) => (genre === 'a' ? 1 : p.g === 'x' ? (genre === 'f' ? p.filles ?? .5 : 1 - (p.filles ?? .5)) : p.g === genre ? 1 : 0);
+  const naissances = (p, genre) => (p.moyenne_2023_2025 ?? 0) * part(p, genre);
+  // Point de départ : un prénom que des parents choisissent aujourd'hui a plus de chances de plaire. Plafonné à 300 par an.
+  const depart = (p, genre) => .3 * Math.min(1, Math.log10(1 + naissances(p, genre)) / 2.5);
+  // Au-dessus du plafond, le prénom recule ; juste en dessous, un peu ; en dessous de la moitié, pas du tout.
+  const tropDonne = (p, s) => (s.plafond ? .4 * Math.max(0, Math.min(1, 1 + Math.log2((naissances(p, s.o.genre) || 1) / s.plafond))) : 0);
+  const plafonner = (s, n) => { s.plafond = Math.min(s.plafond ?? Infinity, Math.max(n, 100)); };
+
   // Deux prénoms parents (Théo et Théodore) ne figurent pas dans la même liste.
   const paires = new Set(liens.flatMap(([a, b]) => [a + '|' + b, b + '|' + a]));
   const parents = (i, j) => {
@@ -101,14 +119,15 @@ export function creerMoteur(base, liens = []) {
     s.P = s.P.map((ligne, i) => ligne.map((q, j) => q - p[i] * p[j] / S));
   }
 
-  // Précise un « presque » : seul le critère en cause bouge. « con » (on connaît quelqu'un) n'apprend rien sur les goûts.
+  // « Presque » : le prénom va dans le bon sens, sauf sur le critère en cause.
+  // « Trop donné » ne vise que les prénoms aussi donnés que celui-ci, pas tous les prénoms connus.
+  const EN_CAUSE = { son: SON, sty: STYLE, fre: ['fre'], lon: ['lon'], epe: ['epe'] };
   function nuancer(s, i, r) {
-    const x = prenoms[i].x, garder = l => x.map((q, j) => (l.includes(K[j]) ? q : 0));
-    if (r === 'p') observer(s, x, .4, .6);
-    else if (r === 'son') observer(s, garder(SON), -.6, .1);
-    else if (r === 'sty') observer(s, garder(STYLE), -.6, .1);
-    else if (r === 'fre') observer(s, seul('fre'), -.36, PRECIS);
-    else if (r === 'lon') observer(s, seul('lon'), long(i) ? -.36 : .36, PRECIS);
+    const x = prenoms[i].x, cause = EN_CAUSE[r] ?? [];
+    observer(s, x.map((q, j) => (cause.includes(K[j]) ? 0 : q)), ...REACTION.p);
+    if (r === 'son' || r === 'sty') observer(s, x.map((q, j) => (cause.includes(K[j]) ? q : 0)), -.4, .4);
+    else if (r === 'fre') plafonner(s, naissances(prenoms[i], s.o.genre));
+    else if (r === 'lon') observer(s, seul('lon'), long(i) ? -.3 : .3, INDIRECT);
     else if (r === 'epe') observer(s, seul('epe'), .36, PRECIS);
   }
   const long = i => prenoms[i].x[rang.lon] > 0;
@@ -124,7 +143,7 @@ export function creerMoteur(base, liens = []) {
     const s = {
       o: { genre, anglais, allemand, famille, enTete, connus, exclus: [...connus, ...freres, ...lire(eviter)] },
       w: K.map(() => 0), P: K.map((_, i) => K.map((_, j) => (i === j ? 1 / D : 0))),
-      vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
+      plafond: null, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,
     };
     for (const i of s.o.connus) observer(s, prenoms[i].x, 1, .8);
@@ -143,11 +162,11 @@ export function creerMoteur(base, liens = []) {
 
   const possibles = s => prenoms.map((_, i) => i).filter(i => {
     const p = prenoms[i], o = s.o;
-    return (o.genre === 'a' || p.g === o.genre || p.g === 'x')
+    return part(p, o.genre) >= PART_MIN
       && (!o.anglais || p.v[rang.ang] >= 7) && (!o.allemand || p.v[rang.all] >= 7) && !o.exclus.includes(i);
   });
   const classement = s => possibles(s).filter(i => !s.refuses.includes(i))
-    .map(i => [i, produit(prenoms[i].x, s.w) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
+    .map(i => [i, produit(prenoms[i].x, s.w) + depart(prenoms[i], s.o.genre) - tropDonne(prenoms[i], s) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
 
   // Choisit la question qui départage le mieux les prénoms encore bien placés.
   function prochaineQuestion(s, hasard = Math.random) {
@@ -210,32 +229,40 @@ export function creerMoteur(base, liens = []) {
     if (q.t === 'S') {
       const [, titre, choix, bruit = PRECIS] = parCode[q.k], pris = [i].flat().map(z => choix[z]);
       for (const [, effets] of pris) for (const k in effets) observer(s, seul(k), effets[k] * .36, effets[k] ? bruit : Math.max(bruit, .02));
+      if (q.k === 'classe' && i === 0) plafonner(s, PLAFOND_CLASSE);
+      // Les airs non choisis reculent un peu : répondre « Français » écarte aussi les prénoms venus d'ailleurs.
+      if (q.k === 'ori' && Object.keys(pris[0][1]).length === 1) {
+        const voulues = pris.map(a => Object.keys(a[1])[0]);
+        for (const k of ORIGINES) if (!voulues.includes(k)) observer(s, seul(k), -.18, INDIRECT);
+      }
       s.posees.push(q.k);
       s.journal.push(`${titre} → ${pris.map(a => adapter(a[0], s.o.genre)).join(', ')}`);
     } else if (q.t === 'D') {
       const A = prenoms[q.a], B = prenoms[q.b];
       if (i < 2) observer(s, moins(A.x, B.x), i ? -1 : 1, .5);
-      else for (const p of [A, B]) observer(s, p.x, i === 2 ? .8 : -.8, .6);
+      else for (const p of [A, B]) observer(s, p.x, ...(i === 2 ? [.8, .6] : REACTION.n));
       s.vus.push(q.a, q.b);
       if (i === 3) s.refuses.push(q.a, q.b);
       s.journal.push(`${A.n} ou ${B.n} → ${[A.n, B.n, 'les deux', 'aucun'][i]}`);
     } else if (q.t === 'T') {
       const noms = q.l.map(z => prenoms[z].n);
       if (i < 3) for (const z of q.l) { if (z !== q.l[i]) observer(s, moins(prenoms[q.l[i]].x, prenoms[z].x), 1, .8); }
-      else for (const z of q.l) observer(s, prenoms[z].x, -.8, .8);
+      else for (const z of q.l) observer(s, prenoms[z].x, ...REACTION.n);
       s.vus.push(...q.l);
       if (i === 3) s.refuses.push(...q.l);
       s.journal.push(`${noms.join(', ')} → ${noms[i] ?? 'aucun'}`);
     } else if (q.t === 'R') {
       s.vus.push(q.a);
       if (i === 1) { s.question = { t: 'P', a: q.a }; return; } // même étape : on demande ce qui coince
-      observer(s, prenoms[q.a].x, i ? -1 : 1.2, .5);
-      if (i === 2) s.refuses.push(q.a);
+      observer(s, prenoms[q.a].x, ...REACTION[i ? 'n' : 'o']);
+      if (i) s.refuses.push(q.a);
+      else reagir(s, q.a, 'o'); // déjà aimé : coup de cœur, inutile de le remontrer
       s.journal.push(`${prenoms[q.a].n} ? → ${i ? 'non' : 'oui'}`);
     } else {
       const r = nuances(q.a)[i]?.[0] ?? 'p';
       nuancer(s, q.a, r);
-      if (r === 'con') s.refuses.push(q.a);
+      s.refuses.push(q.a);
+      s.reactions[q.a] = r;
       s.journal.push(`${prenoms[q.a].n} ? → ${LIBELLES[r]}`);
     }
     s.qn++;
@@ -263,7 +290,7 @@ export function creerMoteur(base, liens = []) {
       return true;
     };
     while (sortie.length < 6 && extraire(r, (u, pres) => u - .35 * pres));
-    const base = sortie.length, reste = r.slice(0, Math.max(6, Math.ceil(r.length * .3)));
+    const base = sortie.length, reste = r.slice(0, Math.max(6, Math.ceil(r.length * .1)));
     while (sortie.length < base + 2 && extraire(reste, (u, pres) => .25 * u - pres));
     return sortie.map((i, z) => ({ i, surprise: z >= base }));
   }
@@ -286,8 +313,7 @@ export function creerMoteur(base, liens = []) {
     for (const { i } of s.liste) {
       const r = s.reactions[i], x = prenoms[i].x;
       if (!r) continue;
-      if (r === 'o') observer(s, x, 1.3, .4);
-      else if (r === 'n') observer(s, x, -1, .5);
+      if (r === 'o' || r === 'n') observer(s, x, ...REACTION[r]);
       else nuancer(s, i, r);
       if (r !== 'o') s.refuses.push(i);
     }

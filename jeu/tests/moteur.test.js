@@ -88,11 +88,11 @@ test('un presque demande ce qui coince, sans avancer d’étape', () => {
   assert.ok(s.w[lon] < 0);
 });
 
-test('« on connaît quelqu’un » écarte le prénom sans toucher aux goûts', () => {
+test('« on connaît quelqu’un » écarte le prénom, mais en retient le style', () => {
   const s = m.nouvellePartie(), i = m.trouver('Jules');
   s.question = { t: 'P', a: i };
   m.repondre(s, m.nuances(i).findIndex(a => a[0] === 'con'));
-  assert.ok(s.w.every(q => q === 0) && s.refuses.includes(i));
+  assert.ok(m.classement(s).every(a => a[0] !== i) && s.w[base.attributs.indexOf('ret')] * m.prenoms[i].x[base.attributs.indexOf('ret')] > 0);
 });
 
 test('plusieurs airs peuvent être choisis ensemble', () => {
@@ -110,4 +110,49 @@ test('la fratrie oriente, les prénoms à éviter non, et aucun n’est proposé
 
 test('les prénoms cités en exemple suivent le genre cherché', () => {
   assert.deepEqual(['f', 'm', 'a'].map(g => adapter('comme {Alma|Hugo}', g)), ['comme Alma', 'comme Hugo', 'comme Alma ou Hugo']);
+});
+
+const reaction = (nom, i, options = { genre: 'f' }) => {
+  const s = m.nouvellePartie(options);
+  s.question = { t: 'R', a: m.trouver(nom) };
+  m.repondre(s, i);
+  return s;
+};
+const rang = (s, nom) => m.classement(s).findIndex(a => m.prenoms[a[0]].n === nom);
+const note = (nom, k) => m.prenoms[m.trouver(nom)].v[base.attributs.indexOf(k)];
+
+test('un non apprend nettement moins qu’un oui', () => {
+  const force = s => Math.hypot(...s.w);
+  assert.ok(force(reaction('Euphrasie', 2)) < .4 * force(reaction('Euphrasie', 0)));
+});
+
+test('« trop donné » garde le style et ne vise que les prénoms aussi donnés', () => {
+  const s = reaction('Louise', 1), avant = rang(s, 'Augustine');
+  m.repondre(s, m.nuances(m.trouver('Louise')).findIndex(a => a[0] === 'fre'));
+  assert.ok(rang(s, 'Augustine') < avant && s.w[base.attributs.indexOf('ret')] > 0);
+  assert.equal(s.w[base.attributs.indexOf('fre')], 0);
+  assert.ok(s.plafond > 0 && JSON.parse(JSON.stringify(s)).plafond === s.plafond);
+});
+
+test('un prénom mixte jamais donné à une fille n’est pas proposé pour une fille', () => {
+  const noms = genre => m.possibles(m.nouvellePartie({ genre })).map(i => m.prenoms[i].n);
+  assert.ok(!noms('f').includes('Gontran') && noms('m').includes('Gontran'));
+  assert.ok(noms('f').includes('Charlie') && noms('m').includes('Charlie'));
+});
+
+test('un prénom aimé pendant les questions devient coup de cœur et n’est pas remontré', () => {
+  const s = reaction('Zélie', 0), i = m.trouver('Zélie');
+  assert.ok(s.favoris.includes(i) && !m.composerListe(s).some(a => a.i === i));
+});
+
+test('désuet distingue les prénoms oubliés de ceux qui sont revenus', () => {
+  for (const n of ['Euphrasie', 'Yvonne', 'Odile']) assert.ok(note(n, 'des') >= 7, n);
+  for (const n of ['Victoire', 'Louise', 'Suzanne', 'Arlo']) assert.ok(note(n, 'des') <= 2, n);
+});
+
+test('« Français » fait reculer les airs non choisis', () => {
+  const s = m.nouvellePartie();
+  s.question = { t: 'S', k: 'ori' };
+  m.repondre(s, [0]);
+  assert.ok(s.w[base.attributs.indexOf('F')] > 0 && ['A', 'N', 'S', 'R'].every(k => s.w[base.attributs.indexOf(k)] < 0));
 });
