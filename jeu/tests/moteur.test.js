@@ -220,3 +220,24 @@ test('la finale est conseillée à 10 coups de cœur ou après deux listes sans'
   assert.equal(m.finaleConseillee(p), 'panne');
   assert.equal(m.demarrerFinale(avecFavoris(5)), false);
 });
+
+test('une réponse de goût n’élimine aucun prénom, et n’écarte pas tous les prénoms courants', () => {
+  for (const genre of ['f', 'm']) for (const [k, , choix] of QUESTIONS) choix.forEach((_, z) => {
+    const s = m.nouvellePartie({ genre }), n = m.classement(s).length;
+    s.question = { t: 'S', k };
+    m.repondre(s, k === 'ori' ? [z] : z);
+    const r = m.classement(s), courants = r.map((a, q) => [m.prenoms[a[0]], q]).filter(a => a[0].moyenne_2023_2025 >= 300);
+    assert.equal(r.length, n);
+    assert.ok(courants.filter(a => a[1] > n / 2).length < .25 * courants.length, `${genre} ${k} ${z}`);
+  });
+});
+
+test('la seconde chance ne dépend pas des réponses aux questions', () => {
+  const s = m.nouvellePartie({ genre: 'f' });
+  s.question = { t: 'S', k: 'ori' };
+  m.repondre(s, [6]);
+  assert.ok(s.sansQuestions.w.every(q => q === 0) && s.w.some(q => q !== 0));
+  assert.equal(m.composerListe(s).length, 8);
+  delete s.sansQuestions; // partie enregistrée avant cette règle
+  assert.equal(m.composerListe(s).length, 8);
+});

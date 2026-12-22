@@ -28,7 +28,7 @@ const FINALE_MIN = 6, FINALE_CONSEIL = 10, FINALE_RAPPEL = 5, FINALISTES = 5;
 export const QUESTIONS = [
   ['classe', 'Trois enfants portent le même prénom dans sa classe.', [['Ça me gênerait', { fre: -.3 }], ['Peu importe', { fre: 0 }], ['Plutôt rassurant', { fre: .8 }]]],
   ['aieul', 'Un prénom d’arrière-grand-parent, c’est…', [['Charmant', { ret: 1 }], ['Ça dépend', { ret: 0 }], ['Vieillot', { ret: -1 }]]],
-  ['compliment', 'Vous annoncez le prénom. Quelle réaction vous ferait le plus plaisir ?', [['« Que c’est élégant »', { chi: 1 }], ['« Jamais entendu, j’adore »', { fre: -.8 }], ['« Trop mignon »', { esp: .8, dou: .4 }], ['« Une valeur sûre »', { cla: 1 }]]],
+  ['compliment', 'Vous annoncez le prénom. Quelle réaction vous ferait le plus plaisir ?', [['« Que c’est élégant »', { chi: 1 }], ['« Jamais entendu, j’adore »', { fre: -.5 }], ['« Trop mignon »', { esp: .8, dou: .4 }], ['« Une valeur sûre »', { cla: 1 }]]],
   ['ori', 'Quels airs aimeriez-vous lui donner ?', [['Français', { F: 1 }], ['Anglo-saxon', { A: 1 }], ['Nordique', { N: 1 }], ['Du Sud', { M: 1 }], ['Celtique', { C: 1 }], ['Slave', { S: 1 }], ['Arabe', { R: 1 }], ['Hébraïque', { H: 1 }], ['Peu importe', Object.fromEntries(ORIGINES.map(o => [o, 0]))]]],
   ['huit', 'À 8 ans, vous imaginez votre enfant plutôt…', [['Genoux écorchés, baskets', { dec: .9, esp: .5 }], ['Un livre à la main', { rom: .8, chi: .5 }], ['Impossible à dire', { dec: 0, rom: 0 }]], INDIRECT],
   ['vac', 'Vos vacances idéales ?', [['Van et feu de camp', { boh: 1, dec: .5 }], ['Toujours la même maison, en famille', { cla: .8, chi: .4 }], ['Une grande ville', { mod: .9 }]], INDIRECT],
@@ -108,7 +108,7 @@ export function creerMoteur(base, liens = []) {
   const depart = (p, genre) => .3 * Math.min(1, Math.log10(1 + naissances(p, genre)) / 2.5);
   // Au-dessus du plafond, le prénom recule ; juste en dessous, un peu ; en dessous de la moitié, pas du tout.
   const tropDonne = (p, s) => (s.plafond ? .4 * Math.max(0, Math.min(1, 1 + Math.log2((naissances(p, s.o.genre) || 1) / s.plafond))) : 0);
-  const aimeRare = s => s.rare || [...s.o.connus, ...s.favoris].filter(i => naissances(prenoms[i], s.o.genre) < TRES_RARE).length >= 2;
+  const aimeRare = s => [...s.o.connus, ...s.favoris].filter(i => naissances(prenoms[i], s.o.genre) < TRES_RARE).length >= 2;
   const plafonner = (s, n) => { s.plafond = Math.min(s.plafond ?? Infinity, Math.max(n, 100)); };
 
   // Deux prénoms parents (Théo et Théodore) ne figurent pas dans la même liste.
@@ -118,11 +118,20 @@ export function creerMoteur(base, liens = []) {
     return paires.has(a.n + '|' + b.n) || a.cles[0].slice(0, 4) === b.cles[0].slice(0, 4);
   };
 
+  const depart0 = () => ({ w: K.map(() => 0), P: K.map((_, i) => K.map((_, j) => (i === j ? 1 / D : 0))) });
+
   // Mise à jour bayésienne : le joueur donne la note y à la direction x, avec un bruit R.
-  function observer(s, x, y, R) {
+  function juger(s, x, y, R) {
     const p = fois(s.P, x), S = produit(x, p) + R, e = (y - produit(x, s.w)) / S;
     s.w = s.w.map((q, i) => q + p[i] * e);
     s.P = s.P.map((ligne, i) => ligne.map((q, j) => q - p[i] * p[j] / S));
+  }
+
+  // Un avis sur de vrais prénoms compte aussi dans les goûts appris sans les questions : une réponse maladroite
+  // à une question ne peut donc pas faire disparaître un style (voir la seconde chance, dans composerListe).
+  function observer(s, x, y, R) {
+    juger(s, x, y, R);
+    juger(s.sansQuestions ??= depart0(), x, y, R);
   }
 
   // « Presque » : le prénom va dans le bon sens, sauf sur le critère en cause.
@@ -148,7 +157,7 @@ export function creerMoteur(base, liens = []) {
     const connus = lire(enTete), freres = lire(fratrie);
     const s = {
       o: { genre, anglais, allemand, famille, enTete, connus, exclus: [...connus, ...freres, ...lire(eviter)] },
-      w: K.map(() => 0), P: K.map((_, i) => K.map((_, j) => (i === j ? 1 / D : 0))),
+      ...depart0(), sansQuestions: depart0(),
       plafond: null, rare: false, sansCoup: 0, finale: null, finaleReportee: 0, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,
     };
@@ -172,7 +181,7 @@ export function creerMoteur(base, liens = []) {
       && (!o.anglais || p.v[rang.ang] >= 7) && (!o.allemand || p.v[rang.all] >= 7) && !o.exclus.includes(i);
   });
   const classement = s => {
-    const malus = aimeRare(s) ? 0 : MALUS_RARE;
+    const malus = aimeRare(s) ? 0 : s.rare ? MALUS_RARE / 2 : MALUS_RARE;
     return possibles(s).filter(i => !s.refuses.includes(i))
       .map(i => [i, produit(prenoms[i].x, s.w) + depart(prenoms[i], s.o.genre) - (naissances(prenoms[i], s.o.genre) < TRES_RARE ? malus : 0) - tropDonne(prenoms[i], s) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
   };
@@ -237,13 +246,13 @@ export function creerMoteur(base, liens = []) {
     const q = s.question;
     if (q.t === 'S') {
       const [, titre, choix, bruit = PRECIS] = parCode[q.k], pris = [i].flat().map(z => choix[z]);
-      for (const [, effets] of pris) for (const k in effets) observer(s, seul(k), effets[k] * .36, effets[k] ? bruit : Math.max(bruit, .02));
+      for (const [, effets] of pris) for (const k in effets) juger(s, seul(k), effets[k] * .36, effets[k] ? bruit : Math.max(bruit, .02));
       if (q.k === 'compliment' && i === 1) s.rare = true; // « Jamais entendu, j'adore »
       if (q.k === 'classe' && i === 0) plafonner(s, PLAFOND_CLASSE);
       // Les airs non choisis reculent un peu : répondre « Français » écarte aussi les prénoms venus d'ailleurs.
       if (q.k === 'ori' && Object.keys(pris[0][1]).length === 1) {
         const voulues = pris.map(a => Object.keys(a[1])[0]);
-        for (const k of ORIGINES) if (!voulues.includes(k)) observer(s, seul(k), -.18, INDIRECT);
+        for (const k of ORIGINES) if (!voulues.includes(k)) juger(s, seul(k), -.1, INDIRECT);
       }
       s.posees.push(q.k);
       s.journal.push(`${titre} → ${pris.map(a => adapter(a[0], s.o.genre)).join(', ')}`);
@@ -286,9 +295,10 @@ export function creerMoteur(base, liens = []) {
     return 1 - Math.sqrt(q / D) / 2;
   }
 
-  // 6 prénoms bien classés et variés, puis 2 surprises plus éloignées.
+  // 6 prénoms bien classés et variés, 1 surprise plus éloignée, puis 1 seconde chance : le mieux placé sans tenir compte des questions.
   function composerListe(s) {
-    const r = classement(s).filter(a => !s.montres.includes(a[0]) && !s.favoris.includes(a[0])), sortie = [];
+    const aMontrer = t => classement(t).filter(a => !s.montres.includes(a[0]) && !s.favoris.includes(a[0]) && !sortie.includes(a[0]));
+    const sortie = [], r = aMontrer(s);
     const extraire = (candidats, score) => {
       let mieux = -1, max = -Infinity;
       candidats.forEach((a, z) => {
@@ -301,7 +311,8 @@ export function creerMoteur(base, liens = []) {
     };
     while (sortie.length < 6 && extraire(r, (u, pres) => u - .35 * pres));
     const base = sortie.length, reste = r.slice(0, Math.max(6, Math.ceil(r.length * .1)));
-    while (sortie.length < base + 2 && extraire(reste, (u, pres) => .25 * u - pres));
+    extraire(reste, (u, pres) => .25 * u - pres);
+    extraire(aMontrer({ ...s, w: (s.sansQuestions ?? s).w }), (u, pres) => u - .35 * pres);
     return sortie.map((i, z) => ({ i, surprise: z >= base }));
   }
 

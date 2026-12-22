@@ -101,8 +101,8 @@ function avis([oui, presque, non], attribut) {
 const raisonsPresque = (liste, attribut, autre) => `<h3 style="text-align:center">${T.coince}</h3><div class="choix deux">${[...liste, [autre, T.jeNeSaisPas]].map(([k, mot]) => `<button data-${attribut}="${k}">${mot}</button>`).join('')}</div>`;
 
 function places() {
-  const r = moteur.classement(s), total = moteur.possibles(s).length, max = r[0]?.[1] ?? 0;
-  return s.qn ? T.enLice(r.filter(a => Math.exp((a[1] - max) / .45) > .15).length, total) : T.auDepart(total);
+  const total = moteur.possibles(s).length;
+  return s.qn ? T.enJeu(total) : T.auDepart(total);
 }
 
 const courant = () => s.liste.find(a => !s.reactions[a.i]);

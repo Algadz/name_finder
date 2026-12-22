@@ -12,7 +12,7 @@ export const T = {
   lesDeux: 'Les deux', aucunDeux: 'Aucun des deux', aucunTrois: 'Aucun des trois',
   oui: 'J’aime', presque: 'Presque', non: 'Non', jeNeSaisPas: 'Je ne sais pas',
   plusieurs: 'Plusieurs réponses possibles.', valider: 'Valider',
-  enLice: (n, total) => `${pl(n, 'prénom')} en bonne place sur ${total.toLocaleString('fr-FR')}`,
+  enJeu: n => `Vos réponses changent l’ordre des ${pl(n, 'prénom')}, sans en écarter aucun.`,
   auDepart: n => `${pl(n, 'prénom')} au départ`,
   avanceQuestions: (n, total) => `Question ${n} sur ${total}`,
 
