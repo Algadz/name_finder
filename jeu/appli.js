@@ -1,7 +1,7 @@
-import { creerMoteur, SEQUENCE, QUESTIONS } from './moteur.js';
+import { creerMoteur, adapter, SEQUENCE, QUESTIONS, LIBELLES } from './moteur.js';
 
 const $ = id => document.getElementById(id);
-const CLE = 'jeu-prenoms-2';
+const CLE = 'jeu-prenoms-3';
 let moteur, signature, s = null, historique = [];
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -35,11 +35,17 @@ function etape() {
   const ruban = i => `<span class="ruban">${nom(i)}</span>`;
   if (q.t === 'D') {
     $('question').innerHTML = `<h2 tabindex="-1">Plutôt lequel ?</h2><div class="duel">${bouton(ruban(q.a), 0)}${bouton(ruban(q.b), 1)}</div><div class="choix">${bouton('Les deux', 2)}${bouton('Aucun des deux', 3)}</div>`;
+  } else if (q.t === 'T') {
+    $('question').innerHTML = `<h2 tabindex="-1">Et parmi ces trois ?</h2><div class="duel trio">${q.l.map((i, z) => bouton(ruban(i), z)).join('')}</div><div class="choix">${bouton('Aucun des trois', 3)}</div>`;
+  } else if (q.t === 'P') {
+    $('question').innerHTML = `<h2 tabindex="-1">Qu’est-ce qui coince ?</h2><span class="ruban seul">${nom(q.a)}</span><div class="choix">${[...moteur.nuances(q.a).map(a => a[1]), 'Je ne sais pas'].map(bouton).join('')}</div>`;
   } else if (q.t === 'R') {
     $('question').innerHTML = `<h2 tabindex="-1">Et celui-ci ?</h2><span class="ruban seul">${nom(q.a)}</span><div class="choix">${['Oui', 'Presque', 'Non'].map(bouton).join('')}</div>`;
   } else {
     const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k);
-    $('question').innerHTML = `<h2 tabindex="-1">${titre}</h2><div class="choix">${choix.map((a, i) => bouton(a[0], i)).join('')}</div>`;
+const plusieurs = q.k === 'ori', dernier = choix.length - 1;
+    $('question').innerHTML = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? '<p>Plusieurs réponses possibles.</p>' : ''}<div class="choix">${choix.map((a, i) => (plusieurs && i < dernier
+      ? `<button data-multi="${i}" aria-pressed="false">${a[0]}</button>` : bouton(adapter(a[0], s.o.genre), i))).join('')}</div>${plusieurs ? '<button class="principal" id="valider" disabled>Valider</button>' : ''}`;
   }
   $('question').querySelector('h2').focus({ preventScroll: true });
   nuage();
@@ -92,7 +98,7 @@ function carte(i) {
   document.querySelector(`[data-n="${i}"]`).innerHTML = `<span class="ruban">${p.n}</span>${a.surprise ? '<span class="surprise">La surprise</span>' : ''}
 <p>${s.o.famille ? `<strong>${echapper(`${p.n} ${s.o.famille}`)}</strong><br>` : ''}${texte ? texte[0].toUpperCase() + texte.slice(1) + '.' : 'Un pas de côté par rapport à vos réponses.'}<br><small>${faits}.</small></p>
 <div class="rang">${bouton('o', 'J’aime', r === 'o')}${bouton('p', 'Presque', nuance)}${bouton('n', 'Non', r === 'n')}</div>
-${nuance ? `<div><p>Qu’est-ce qui coince ?</p><div class="rang nuance">${bouton('son', 'Le son', r === 'son')}${bouton('sty', 'Le style', r === 'sty')}${bouton('fre', 'Trop donné', r === 'fre')}${bouton('con', 'On connaît quelqu’un', r === 'con')}</div></div>` : ''}`;
+${nuance ? `<div><p>Qu’est-ce qui coince ?</p><div class="rang nuance">${moteur.nuances(i).map(([k, mot]) => bouton(k, mot, r === k)).join('')}</div></div>` : ''}`;
 }
 
 function coups() {
@@ -100,7 +106,6 @@ function coups() {
   $('favoris').innerHTML = s.favoris.map(i => `<span class="ruban">${nom(i)}</span>`).join('');
 }
 
-const LIBELLES = { o: 'aimé', p: 'presque', n: 'non', son: 'presque (le son)', sty: 'presque (le style)', fre: 'presque (trop donné)', con: 'presque (quelqu’un de connu)' };
 const texteBilan = () => `Le jeu des prénoms, bilan
 Recherche : ${{ f: 'fille', m: 'garçon', a: 'peu importe' }[s.o.genre]}${s.o.anglais ? ', anglais' : ''}${s.o.allemand ? ', allemand' : ''}
 Déjà en tête : ${s.o.enTete || 'aucun'}
@@ -113,11 +118,18 @@ ${Object.entries(s.reactions).map(([i, r]) => `${nom(i)} : ${LIBELLES[r]}`).join
 Réponses
 ${s.journal.join('\n')}`;
 
+const choisis = () => [...document.querySelectorAll('[data-multi][aria-pressed=true]')].map(b => +b.dataset.multi);
 $('question').onclick = e => {
-  const b = e.target.closest('[data-i]');
+  const m = e.target.closest('[data-multi]');
+  if (m) {
+    m.setAttribute('aria-pressed', m.getAttribute('aria-pressed') !== 'true');
+    $('valider').disabled = !choisis().length;
+    return;
+  }
+  const b = e.target.closest('[data-i], #valider');
   if (!b) return;
   historique.push(JSON.stringify(s));
-  moteur.repondre(s, +b.dataset.i);
+  moteur.repondre(s, b.id ? choisis() : +b.dataset.i);
   etape();
 };
 $('retour').onclick = () => {
@@ -167,6 +179,7 @@ $('formulaire').onsubmit = e => {
     genre: document.querySelector('[name=genre]:checked').value,
     anglais: $('anglais').checked, allemand: $('allemand').checked,
     famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
+    fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
   });
   etape();
 };
