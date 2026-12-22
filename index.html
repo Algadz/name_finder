@@ -56,13 +56,15 @@
 
 <section id="resultats" hidden>
   <div><h2 id="titre-resultats" tabindex="-1"></h2><p id="aide"></p></div>
+  <div id="proposition" class="carte" hidden><p id="proposition-texte"></p><div class="rang"><button class="principal" id="proposition-oui">Départager</button><button id="proposition-non">Plus tard</button></div></div>
   <div id="liste"></div>
   <div class="rang"><button class="principal" id="affiner">Affiner avec mes réactions</button><button id="copier">Copier mon bilan</button><button class="discret" id="rejouer">Nouvelle partie</button></div>
   <p id="message" role="status" hidden></p>
   <textarea id="bilan" class="champ" rows="9" readonly hidden aria-label="Bilan"></textarea>
-  <div id="coups" hidden><h2>Vos coups de cœur</h2><div id="favoris"></div></div>
+  <div id="coups" hidden><h2>Vos coups de cœur</h2><div id="favoris"></div><p><button id="departager" hidden>Départager mes coups de cœur</button></p></div>
   <small>Naissances en France : INSEE, Fichier des prénoms, édition 2025. Suisse : Office fédéral de la statistique, STATPOP 2025. Canada : adapté de Statistique Canada, tableau 17-10-0147-01, 2026 ; cela ne constitue pas une approbation de ce produit par Statistique Canada. Québec : Retraite Québec, Banque de prénoms, licence CC BY 4.0, données regroupées. Le style et le son de chaque prénom sont des estimations.</small>
 </section>
+<section id="finale" hidden></section>
 </main>
 </body>
 </html>

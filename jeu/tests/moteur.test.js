@@ -156,3 +156,67 @@ test('« Français » fait reculer les airs non choisis', () => {
   m.repondre(s, [0]);
   assert.ok(s.w[base.attributs.indexOf('F')] > 0 && ['A', 'N', 'S', 'R'].every(k => s.w[base.attributs.indexOf(k)] < 0));
 });
+
+test('un prénom très rare recule, sauf si le joueur aime la rareté', () => {
+  const s = m.nouvellePartie({ genre: 'f' }), avant = rang(s, 'Gersende');
+  s.question = { t: 'S', k: 'compliment' };
+  m.repondre(s, 1);
+  assert.ok(s.rare && rang(s, 'Gersende') < avant);
+});
+
+const NOMS = 'Pia Victoria Élisabeth Roxane Juliette Gina Maxine Alice Adèle Albane Rose Valentine Olympe Victoire Ninon Clémence Charlotte Faustine Joy Grace Charlie Valentina Billie Lison Zoé Angèle Romy Nina Flora Louise Suzanne'.split(' ');
+const avecFavoris = n => {
+  const s = m.nouvellePartie({ genre: 'f' });
+  for (const x of NOMS.slice(0, n)) m.reagir(s, m.trouver(x), 'o');
+  return s;
+};
+
+test('la finale garde de 3 à 5 prénoms, et l’état survit à une sauvegarde', () => {
+  for (let n = 6; n <= 31; n++) {
+    let s = avecFavoris(n), k = 0;
+    const h = graine(n);
+    assert.ok(m.demarrerFinale(s));
+    const prevu = m.avancementFinale(s).total;
+    while (m.duelFinale(s)) {
+      s = JSON.parse(JSON.stringify(s));
+      m.choisirFinale(s, h() < .5 ? 0 : 1);
+      k++;
+    }
+    assert.equal(k, prevu);
+    assert.ok(k < n);
+    const l = m.finalistes(s);
+    assert.ok(l.length >= 3 && l.length <= 5, `${n} : ${l.length}`);
+    assert.ok(l.every(i => s.favoris.includes(i)));
+    assert.equal(s.favoris.length, n);
+  }
+});
+
+test('garder toujours les deux finit quand même, sans rejouer un duel', () => {
+  const s = avecFavoris(8), vus = new Set();
+  m.demarrerFinale(s);
+  while (m.duelFinale(s)) {
+    const c = [...m.duelFinale(s)].sort().join();
+    assert.ok(!vus.has(c));
+    vus.add(c);
+    m.choisirFinale(s, 2);
+  }
+  assert.equal(m.finalistes(s).length, 5);
+});
+
+test('la finale est conseillée à 10 coups de cœur ou après deux listes sans', () => {
+  assert.equal(m.finaleConseillee(avecFavoris(9)), null);
+  const s = avecFavoris(10);
+  assert.equal(m.finaleConseillee(s), 'assez');
+  m.reporterFinale(s);
+  assert.equal(m.finaleConseillee(s), null);
+  for (const x of NOMS.slice(10, 15)) m.reagir(s, m.trouver(x), 'o');
+  assert.equal(m.finaleConseillee(s), 'assez');
+  const p = avecFavoris(6);
+  for (let t = 0; t < 2; t++) {
+    p.liste = m.composerListe(p);
+    for (const { i } of p.liste) m.reagir(p, i, 'n');
+    m.affiner(p);
+  }
+  assert.equal(m.finaleConseillee(p), 'panne');
+  assert.equal(m.demarrerFinale(avecFavoris(5)), false);
+});

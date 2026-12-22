@@ -8,7 +8,8 @@ const STYLE = ['ret', 'mar', 'cla', 'mod', 'boh', 'chi', 'dec', 'rom'];
 // Étapes d'une partie : code d'une question toujours posée, S = question tirée, D = duel, T = trio, R = réaction à un prénom.
 export const SEQUENCE = ['classe', 'aieul', 'D', 'compliment', 'ori', 'R', 'D', 'S', 'D', 'S', 'R', 'T', 'S', 'D', 'R'];
 
-const PRECIS = .012, INDIRECT = .035;
+// Bruit d'une réponse aux questions. Assez large pour que les réactions aux prénoms l'emportent ensuite.
+const PRECIS = .05, INDIRECT = .1;
 
 // Poids d'une réaction : [note, bruit]. Un « non » est la réponse la plus courante, même pour un prénom du bon style :
 // il compte donc nettement moins qu'un « oui ». Un « presque » dit que la direction est bonne.
@@ -17,6 +18,10 @@ const REACTION = { o: [1.3, .4], p: [.5, .8], n: [-.4, 1.5] };
 const PART_MIN = .075;
 // « Trop donné » : naissances par an à partir desquelles un prénom est pénalisé, si trois dans la classe gênent.
 const PLAFOND_CLASSE = 2500;
+// En dessous de ce nombre de naissances par an, un prénom recule, sauf si le joueur montre qu'il aime la rareté.
+const TRES_RARE = 50, MALUS_RARE = .25;
+// Étape finale : duels entre coups de cœur, jusqu'à en garder FINALISTES au plus.
+const FINALE_MIN = 6, FINALE_CONSEIL = 10, FINALE_RAPPEL = 5, FINALISTES = 5;
 
 // [code, titre, réponses [texte, effets], bruit]. « {Alma|Hugo} » : exemple pour une fille, pour un garçon.
 // Les questions indirectes (vacances, 8 ans) sont un pari sur les goûts : elles comptent moins.
@@ -103,6 +108,7 @@ export function creerMoteur(base, liens = []) {
   const depart = (p, genre) => .3 * Math.min(1, Math.log10(1 + naissances(p, genre)) / 2.5);
   // Au-dessus du plafond, le prénom recule ; juste en dessous, un peu ; en dessous de la moitié, pas du tout.
   const tropDonne = (p, s) => (s.plafond ? .4 * Math.max(0, Math.min(1, 1 + Math.log2((naissances(p, s.o.genre) || 1) / s.plafond))) : 0);
+  const aimeRare = s => s.rare || [...s.o.connus, ...s.favoris].filter(i => naissances(prenoms[i], s.o.genre) < TRES_RARE).length >= 2;
   const plafonner = (s, n) => { s.plafond = Math.min(s.plafond ?? Infinity, Math.max(n, 100)); };
 
   // Deux prénoms parents (Théo et Théodore) ne figurent pas dans la même liste.
@@ -143,7 +149,7 @@ export function creerMoteur(base, liens = []) {
     const s = {
       o: { genre, anglais, allemand, famille, enTete, connus, exclus: [...connus, ...freres, ...lire(eviter)] },
       w: K.map(() => 0), P: K.map((_, i) => K.map((_, j) => (i === j ? 1 / D : 0))),
-      plafond: null, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
+      plafond: null, rare: false, sansCoup: 0, finale: null, finaleReportee: 0, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,
     };
     for (const i of s.o.connus) observer(s, prenoms[i].x, 1, .8);
@@ -165,8 +171,11 @@ export function creerMoteur(base, liens = []) {
     return part(p, o.genre) >= PART_MIN
       && (!o.anglais || p.v[rang.ang] >= 7) && (!o.allemand || p.v[rang.all] >= 7) && !o.exclus.includes(i);
   });
-  const classement = s => possibles(s).filter(i => !s.refuses.includes(i))
-    .map(i => [i, produit(prenoms[i].x, s.w) + depart(prenoms[i], s.o.genre) - tropDonne(prenoms[i], s) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
+  const classement = s => {
+    const malus = aimeRare(s) ? 0 : MALUS_RARE;
+    return possibles(s).filter(i => !s.refuses.includes(i))
+      .map(i => [i, produit(prenoms[i].x, s.w) + depart(prenoms[i], s.o.genre) - (naissances(prenoms[i], s.o.genre) < TRES_RARE ? malus : 0) - tropDonne(prenoms[i], s) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
+  };
 
   // Choisit la question qui départage le mieux les prénoms encore bien placés.
   function prochaineQuestion(s, hasard = Math.random) {
@@ -229,6 +238,7 @@ export function creerMoteur(base, liens = []) {
     if (q.t === 'S') {
       const [, titre, choix, bruit = PRECIS] = parCode[q.k], pris = [i].flat().map(z => choix[z]);
       for (const [, effets] of pris) for (const k in effets) observer(s, seul(k), effets[k] * .36, effets[k] ? bruit : Math.max(bruit, .02));
+      if (q.k === 'compliment' && i === 1) s.rare = true; // « Jamais entendu, j'adore »
       if (q.k === 'classe' && i === 0) plafonner(s, PLAFOND_CLASSE);
       // Les airs non choisis reculent un peu : répondre « Français » écarte aussi les prénoms venus d'ailleurs.
       if (q.k === 'ori' && Object.keys(pris[0][1]).length === 1) {
@@ -317,10 +327,63 @@ export function creerMoteur(base, liens = []) {
       else nuancer(s, i, r);
       if (r !== 'o') s.refuses.push(i);
     }
+    s.sansCoup = s.liste.some(a => s.reactions[a.i] === 'o') ? 0 : s.sansCoup + 1;
     s.montres.push(...s.liste.map(a => a.i));
     s.tour++;
     s.liste = composerListe(s);
   }
 
-  return { prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, parents, nuances };
+  // Étape finale. Tout l'état est dans s.finale, sérialisable.
+  // À chaque tour, chaque prénom joue une fois contre celui qui lui ressemble le plus, et le perdant sort :
+  // on tranche d'abord entre quasi-doublons, ce qui garde des styles variés parmi les finalistes.
+  const finalePossible = s => s.favoris.length >= FINALE_MIN;
+  /** Raison de proposer la finale maintenant : 'assez' (10 coups de cœur), 'panne' (2 listes sans coup de cœur), ou null. */
+  function finaleConseillee(s) {
+    if (!finalePossible(s) || (s.finaleReportee && s.favoris.length < s.finaleReportee + FINALE_RAPPEL)) return null;
+    return s.favoris.length >= FINALE_CONSEIL ? 'assez' : s.sansCoup >= 2 ? 'panne' : null;
+  }
+  /** « Plus tard » : la proposition revient après 5 coups de cœur de plus. */
+  const reporterFinale = s => { s.finaleReportee = s.favoris.length; };
+
+  function preparerTour(f) {
+    const paires = [], libres = new Set(f.restants);
+    f.restants.flatMap((a, z) => f.restants.slice(z + 1).map(b => [a, b, proximite(a, b)]))
+      .filter(([a, b]) => !f.joues.some(([c, d]) => (a === c && b === d) || (a === d && b === c)))
+      .sort((p, q) => q[2] - p[2])
+      .forEach(([a, b]) => { if (libres.has(a) && libres.has(b)) { libres.delete(a); libres.delete(b); paires.push([a, b]); } });
+    f.tour++;
+    f.aJouer = f.restants.length > FINALISTES ? paires : [];
+  }
+  function demarrerFinale(s) {
+    if (!finalePossible(s)) return false;
+    s.finale = { depart: [...s.favoris], restants: [...s.favoris], aJouer: [], joues: [], victoires: {}, tour: 0 };
+    preparerTour(s.finale);
+    reporterFinale(s);
+    return true;
+  }
+  /** Le duel en cours [a, b], ou null quand la finale est terminée. */
+  const duelFinale = s => s.finale?.aJouer[0] ?? null;
+  /** choix : 0 ou 1 pour garder ce prénom, 2 pour garder les deux. */
+  function choisirFinale(s, choix) {
+    const f = s.finale, duel = f.aJouer.shift();
+    f.joues.push(duel);
+    if (choix < 2) {
+      f.victoires[duel[choix]] = (f.victoires[duel[choix]] ?? 0) + 1;
+      f.restants = f.restants.filter(i => i !== duel[1 - choix]);
+    }
+    if (!f.aJouer.length) preparerTour(f);
+  }
+  /** Avancement : duels joués, et estimation du total. */
+  function avancementFinale(s) {
+    const f = s.finale;
+    let n = f.restants.length - f.aJouer.length, total = f.joues.length + f.aJouer.length;
+    while (f.aJouer.length && n > FINALISTES) { total += Math.floor(n / 2); n = Math.ceil(n / 2); }
+    return { faits: f.joues.length, total };
+  }
+  /** Les prénoms retenus, au plus 5, du plus souvent choisi au moins souvent, puis selon les goûts appris. */
+  const finalistes = s => [...s.finale.restants]
+    .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
+    .slice(0, FINALISTES);
+
+  return { finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, parents, nuances };
 }

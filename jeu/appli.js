@@ -1,7 +1,7 @@
 import { creerMoteur, adapter, SEQUENCE, QUESTIONS, LIBELLES } from './moteur.js';
 
 const $ = id => document.getElementById(id);
-const CLE = 'jeu-prenoms-4';
+const CLE = 'jeu-prenoms-5';
 let moteur, signature, s = null, historique = [];
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -15,11 +15,12 @@ function relire() {
   } catch { return null; }
 }
 function montrer(id) {
-  for (const q of ['accueil', 'partie', 'resultats']) $(q).hidden = q !== id;
+  for (const q of ['accueil', 'partie', 'resultats', 'finale']) $(q).hidden = q !== id;
   scrollTo(0, 0);
 }
 
 function etape() {
+  if (s.finale) return finale();
   if (s.qn >= SEQUENCE.length) {
     s.liste ??= moteur.composerListe(s);
     garder();
@@ -76,6 +77,23 @@ function nuage() {
   $('restants').textContent = s.qn ? `${places} prénom${pl} bien placé${pl} sur ${total}` : `${total} prénoms au départ`;
 }
 
+// Duels entre coups de cœur, puis les prénoms retenus.
+function finale() {
+  garder();
+  montrer('finale');
+  const duel = moteur.duelFinale(s), ruban = i => `<span class="ruban">${nom(i)}</span>`;
+  if (duel) {
+    const { faits, total } = moteur.avancementFinale(s);
+    $('finale').innerHTML = `<h2 tabindex="-1">Lequel gardez-vous ?</h2><p>Duel ${faits + 1} sur ${total} environ</p>
+<div class="duel"><button data-f="0">${ruban(duel[0])}</button><button data-f="1">${ruban(duel[1])}</button></div>
+<div class="choix"><button data-f="2">Garder les deux</button><button class="discret" data-quitter>Retour à ma liste</button></div>`;
+  } else {
+    $('finale').innerHTML = `<h2 tabindex="-1">Vos finalistes</h2><div class="choix">${moteur.finalistes(s).map(ruban).join('')}</div>
+<div class="choix"><button class="principal" data-quitter>Retour à ma liste</button><button data-refaire>Refaire les duels</button></div>`;
+  }
+  $('finale').querySelector('h2').focus({ preventScroll: true });
+}
+
 function resultats() {
   montrer('resultats');
   const l = s.liste.length;
@@ -103,6 +121,10 @@ ${nuance ? `<div><p>Qu’est-ce qui coince ?</p><div class="rang nuance">${moteu
 }
 
 function coups() {
+  const conseil = moteur.finaleConseillee(s);
+  $('proposition').hidden = !conseil;
+  $('proposition-texte').textContent = conseil === 'panne' ? 'Deux listes sans coup de cœur : et si vous départagiez vos favoris ?' : `Déjà ${s.favoris.length} coups de cœur : et si vous les départagiez ?`;
+  $('departager').hidden = !!conseil || !moteur.finalePossible(s);
   $('coups').hidden = !s.favoris.length;
   $('favoris').innerHTML = s.favoris.map(i => `<span class="ruban">${nom(i)}</span>`).join('');
 }
@@ -111,7 +133,7 @@ const texteBilan = () => `Le jeu des prénoms, bilan
 Recherche : ${{ f: 'fille', m: 'garçon', a: 'peu importe' }[s.o.genre]}${s.o.anglais ? ', anglais' : ''}${s.o.allemand ? ', allemand' : ''}
 Déjà en tête : ${s.o.enTete || 'aucun'}
 Coups de cœur : ${s.favoris.map(nom).join(', ') || 'aucun'}
-Listes vues : ${s.tour}
+Listes vues : ${s.tour}${s.finalistes ? `\nFinalistes : ${s.finalistes.map(nom).join(', ')}` : ''}
 
 Réactions
 ${Object.entries(s.reactions).map(([i, r]) => `${nom(i)} : ${LIBELLES[r]}`).join('\n') || 'aucune'}
@@ -156,6 +178,18 @@ $('affiner').onclick = () => {
   moteur.affiner(s);
   garder();
   resultats();
+};
+$('proposition-oui').onclick = $('departager').onclick = () => { if (moteur.demarrerFinale(s)) finale(); };
+$('proposition-non').onclick = () => { moteur.reporterFinale(s); garder(); coups(); };
+$('finale').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.f) {
+    moteur.choisirFinale(s, +b.dataset.f);
+    if (!moteur.duelFinale(s)) s.finalistes = moteur.finalistes(s);
+    finale();
+  } else if ('refaire' in b.dataset) { moteur.demarrerFinale(s); finale(); }
+  else { s.finale = null; garder(); resultats(); }
 };
 $('copier').onclick = async () => {
   const m = $('message'), t = texteBilan();
