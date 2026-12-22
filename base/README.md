@@ -7,7 +7,7 @@ Base `name-finder`. Elle contient deux sortes de tables :
 
 ## Mettre à jour
 
-À chaque changement sur `main`, GitHub contrôle les données, puis met D1 à jour. Il faut deux secrets dans le dépôt : `CLOUDFLARE_API_TOKEN` (droit Compte > D1 > Modifier) et `CLOUDFLARE_ACCOUNT_ID`.
+À chaque changement sur `main`, GitHub contrôle les données, puis met D1 à jour. Il faut un secret dans le dépôt : `CLOUDFLARE_API_TOKEN` ou `TOKENNAMEFINDER` (droit Compte > D1 > Modifier). `CLOUDFLARE_ACCOUNT_ID` est facultatif : sans lui, le compte est retrouvé à partir de la clé.
 
 À la main, après `npm ci` :
 
