@@ -1,0 +1,30 @@
+code,nom,sens_0,sens_9,obtention
+lon,Longueur,très court,très long,calculé
+dou,Douceur,sons durs,sons doux,estimé
+voy,Finale voyelle,consonne entendue,voyelle entendue (5 = nasale),estimé
+epe,Facile à épeler,toujours à épeler,évident,estimé
+ang,Facile en anglais,déformé,naturel,estimé
+all,Facile en allemand,déformé,naturel,estimé
+ret,Rétro,aucun parfum d'autrefois,arrière-grands-parents,estimé
+mar,Marqué 1970-1999,pas marqué,très marqué,calculé
+hau,En hausse,en chute,en forte hausse,calculé
+fre,Fréquence,rarissime,parmi les plus donnés,calculé
+cla,Classique,hors tradition,valeur sûre,estimé
+mod,Moderne,ancien,contemporain,estimé
+boh,Bohème,sage,"libre, artiste",estimé
+chi,Chic,sans prétention,très chic,estimé
+dec,Décontracté,solennel,très détendu,estimé
+rom,Romanesque,neutre,héros de roman,estimé
+nat,Nature,aucun lien,évoque la nature,estimé
+ant,Antique,aucun lien,Grèce ou Rome antique,estimé
+rel,Religieux,non perçu,très perçu,estimé
+esp,Espièglerie,posé,malicieux,estimé
+mix,Mixité,un seul genre,vraiment mixte,calculé
+F,Français,pas du tout,très français,estimé
+A,Anglo-saxon,pas du tout,très anglo-saxon,estimé
+N,Nordique,pas du tout,nordique ou germanique,estimé
+M,Méditerranéen,pas du tout,très méditerranéen,estimé
+C,Celtique,pas du tout,breton ou celtique,estimé
+S,Slave,pas du tout,très slave,estimé
+R,Arabe,pas du tout,arabe,estimé
+H,Hébraïque,pas du tout,hébraïque,estimé
