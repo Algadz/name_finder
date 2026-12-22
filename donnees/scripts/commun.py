@@ -25,11 +25,12 @@ def lire_prenoms():
         d = dict(zip(JUGES_PROTO, map(int, "".join(b))))
         fin = {0: "c", 9: "v"}.get(d["voy"], "n")
         out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=d, o=origines(o), lot="prototype"))
-    for l in (SRC / "nouveaux_prenoms.txt").read_text().splitlines():
-        if l.startswith("#") or not l.strip():
-            continue
-        p, sx, fin, *b, o = l.split()
-        out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=dict(zip(JUGES_NOUV, map(int, "".join(b)))), o=origines(o), lot="ajout"))
+    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement")):
+        for l in (SRC / fichier).read_text().splitlines():
+            if l.startswith("#") or not l.strip():
+                continue
+            p, sx, fin, *b, o = l.split()
+            out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=dict(zip(JUGES_NOUV, map(int, "".join(b)))), o=origines(o), lot=lot))
     return out
 
 def lire_graphies():

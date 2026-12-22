@@ -2,8 +2,10 @@
 import json
 from commun import *
 
-VERSION = 1
+VERSION = 2
+VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2}  # version où les notes d'un prénom sont entrées
 SEUIL_MIXTE = 0.075      # part du sexe minoritaire, 2016-2025
+MIN_RECENTES = 100       # naissances 2016-2025 en dessous desquelles le sexe se lit sur 1900-2025
 MIN_NAISSANCES = 50      # total 1900-2025 pour entrer dans la base
 DER = 2025
 
@@ -46,6 +48,8 @@ def calculer(nom, S, tot):
     recent = an(DER - 2, DER) / 3
     total = an(1900, DER)
     f10, m10 = an(DER - 9, DER, "f"), an(DER - 9, DER, "m")
+    if f10 + m10 < MIN_RECENTES:  # trop peu pour conclure : toute la période
+        f10, m10 = an(1900, DER, "f"), an(1900, DER, "m")
     minor = min(f10, m10) / (f10 + m10) if f10 + m10 else 0
     # tendance : part des naissances 2023-2025 comparée à 2015-2017, amortie pour les petits effectifs
     k = 20
@@ -60,8 +64,9 @@ def calculer(nom, S, tot):
         "mar": borne(9 * min(1, part7099 / .7) * min(1, math.log10(pic7099 + 1) / 3.3)),
         "mix": borne(9 * min(1, minor / .3)),
     }
+    f, m = an(DER - 9, DER, "f"), an(DER - 9, DER, "m")
     faits = dict(total_1900_2025=total, moyenne_2023_2025=round(recent), annee_pic=pic,
-                 part_1970_1999=round(part7099, 3), part_filles_2016_2025=round(f10 / (f10 + m10), 3) if f10 + m10 else "")
+                 part_1970_1999=round(part7099, 3), part_filles_2016_2025=round(f / (f + m), 3) if f + m else "")
     sexe = "x" if minor >= SEUIL_MIXTE else ("f" if f10 > m10 else "m")
     return notes, faits, sexe
 
@@ -101,7 +106,7 @@ def main():
         for a, v in note.items():
             c = ATTR[a][4]
             est = ATTR[a][3] == "estimé"
-            L_notes.append([nom, a, v, round(c - malus, 2) if est else 1, "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION])
+            L_notes.append([nom, a, v, round(c - malus, 2) if est else 1, "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION_LOT[p["lot"]]])
         L_pren.append([nom, cle(nom), sexe, *faits.values(), "", ""])
         fiches.append(dict(n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: faits[k] for k in ("moyenne_2023_2025", "annee_pic")}))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)

@@ -45,19 +45,29 @@ function etape() {
   nuage();
 }
 
+// Au-delà de 300 prénoms, chaque lettre du nuage en représente plusieurs : elle montre le mieux placé.
+const LETTRES = 300;
 function nuage() {
-  const possibles = moteur.possibles(s), r = moteur.classement(s), max = r[0]?.[1] ?? 0, scores = new Map(r);
-  const c = $('nuage');
-  if (c.childElementCount !== possibles.length) c.innerHTML = possibles.map(i => `<span>${nom(i)[0]}</span>`).join('');
+  const r = moteur.classement(s), total = moteur.possibles(s).length, max = r[0]?.[1] ?? 0;
+  const parLettre = Math.ceil(moteur.prenoms.length / LETTRES), lettres = new Map();
   let places = 0;
-  possibles.forEach((i, z) => {
-    const q = scores.has(i) ? Math.exp((scores.get(i) - max) / .45) : 0;
+  for (const [i, score] of r) {
+    const q = Math.exp((score - max) / .45), z = Math.floor(i / parLettre);
     if (q > .15) places++;
-    c.children[z].style.opacity = .16 + .84 * Math.min(1, q * 1.3);
-    c.children[z].style.transform = `scale(${(.65 + .7 * q).toFixed(2)})`;
-  });
+    if (!lettres.has(z)) lettres.set(z, [i, q]);
+  }
+  const c = $('nuage'), taille = Math.ceil(moteur.prenoms.length / parLettre);
+  if (c.childElementCount !== taille) c.innerHTML = '<span></span>'.repeat(taille);
+  for (let z = 0; z < taille; z++) {
+    const [i, q] = lettres.get(z) ?? [-1, 0], e = c.children[z];
+    e.hidden = i < 0;
+    if (i < 0) continue;
+    if (e.textContent !== nom(i)[0]) e.textContent = nom(i)[0];
+    e.style.opacity = .16 + .84 * Math.min(1, q * 1.3);
+    e.style.transform = `scale(${(.65 + .7 * q).toFixed(2)})`;
+  }
   const pl = places > 1 ? 's' : '';
-  $('restants').textContent = s.qn ? `${places} prénom${pl} bien placé${pl} sur ${possibles.length}` : `${possibles.length} prénoms au départ`;
+  $('restants').textContent = s.qn ? `${places} prénom${pl} bien placé${pl} sur ${total}` : `${total} prénoms au départ`;
 }
 
 function resultats() {

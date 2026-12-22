@@ -1,390 +1,1883 @@
 prenom,graphie,type,cle,formes_insee,total_1900_2025,total_2023_2025
 Aaron,Aaron,retenue,aaron,AARON AARÔN AARÖN AÄRON,39850,5780
 Aaron,Aron,meme_son,aron,ARON ARÔN,2775,400
+Abby,Abby,retenue,abby,ABBY,3200,650
+Abby,Aby,meme_son,aby,ABY,1040,175
+Abby,Abbie,meme_son,abbie,ABBIE,425,100
+Abdallah,Abdallah,retenue,abdallah,ABDALLAH,6705,460
+Abel,Abel,retenue,abel,ABEL,29565,1905
+Abigaël,Abigaël,retenue,abigael,ABIGAEL ABIGAËL,3125,330
+Abigaël,Abigaëlle,meme_son,abigaelle,ABIGAELLE ABIGAËLLE,3550,460
+Abigaël,Abygaël,meme_son,abygael,ABYGAEL ABYGAËL,780,55
+Abigaël,Avigaïl,meme_son,avigail,AVIGAIL AVIGAÏL,255,45
+Abigail,Abigail,retenue,abigail,ABIGAIL ABIGAÏL,3090,375
+Abigail,Abygail,meme_son,abygail,ABYGAIL ABYGAÏL,320,35
+Abraham,Abraham,retenue,abraham,ABRAHAM,2865,195
 Achille,Achille,retenue,achille,ACHILLE,19195,2220
 Achille,Achile,meme_son,achile,ACHILE,200,15
+Ada,Ada,retenue,ada,ADA,1635,375
 Adam,Adam,retenue,adam,ADAM ADÂM ÂDAM,85465,8860
+Adama,Adama,retenue,adama,ADAMA,4350,570
+Adel,Adel,retenue,adel,ADEL ADÈL ADÉL,9820,640
+Adélaïde,Adélaïde,retenue,adelaide,ADELAIDE ADELAÏDE ADÉLAIDE ADÉLAÏDE,13025,435
 Adèle,Adèle,retenue,adele,ADELE ADÈLE ADÉLE,53495,5920
+Adélie,Adélie,retenue,adelie,ADELIE ADÉLIE,3080,235
+Adelin,Adelin,retenue,adelin,ADELIN,830,20
+Adeline,Adeline,retenue,adeline,ADELINE ADÉLINE,54580,130
+Adem,Adem,retenue,adem,ADEM ADÈM ADÉM ADËM,13915,1785
+Adonis,Adonis,retenue,adonis,ADONIS,2455,495
+Adrian,Adrian,retenue,adrian,ADRIAN ADRIÀN,6570,655
+Adrian,Adryan,meme_son,adryan,ADRYAN,305,40
+Adriana,Adriana,retenue,adriana,ADRIANA,3695,365
+Adriana,Adrianna,meme_son,adrianna,ADRIANNA,425,65
+Adriano,Adriano,retenue,adriano,ADRIANO,2885,230
+Adriel,Adriel,retenue,adriel,ADRIEL ADRIËL,1560,545
 Adrien,Adrien,retenue,adrien,ADRIEN,139415,1185
+Adrien,Hadrien,meme_son,hadrien,HADRIEN,7145,215
+Adrienne,Adrienne,retenue,adrienne,ADRIENNE,34925,20
+Aela,Aela,retenue,aela,AELA AÉLA AËLA,1230,225
+Agatha,Agatha,retenue,agatha,AGATHA,820,110
 Agathe,Agathe,retenue,agathe,AGATHE,62335,5685
+Aglaé,Aglaé,retenue,aglae,AGLAE AGLAÉ AGLAË,2055,80
+Agnès,Agnès,retenue,agnes,AGNES AGNÈS AGNÉS,113565,250
+Ahmed,Ahmed,retenue,ahmed,AHMED,23535,1235
+Ahmed,Ahmet,meme_son,ahmet,AHMET,2795,100
+Ahmed,Ahmad,meme_son,ahmad,AHMAD,1595,320
+Aïcha,Aïcha,retenue,aicha,AICHA AÎCHA AÏCHA,20270,2080
+Aïcha,Aïsha,meme_son,aisha,AISHA AÏSHA,2480,710
+Aïda,Aïda,retenue,aida,AIDA AÏDA,4550,490
+Aïko,Aïko,retenue,aiko,AIKO AÏKO,410,65
+Aimé,Aimé,retenue,aime,AIME AIMÉ,40705,465
+Aimée,Aimée,retenue,aimee,AIMEE AIMÉE,28875,475
+Ainhoa,Ainhoa,retenue,ainhoa,AINHOA AÏNHOA,1765,155
+Aïssata,Aïssata,retenue,aissata,AISSATA AÏSSATA,3265,390
+Aïssata,Aissatou,meme_son,aissatou,AISSATOU AÏSSATOU,3025,425
+Akira,Akira,retenue,akira,AKIRA,330,80
+Akram,Akram,retenue,akram,AKRAM,2550,260
+Aksil,Aksil,retenue,aksil,AKSIL,1080,185
+Alaïa,Alaïa,retenue,alaia,ALAIA ALAÏA,860,310
+Alain,Alain,retenue,alain,ALAIN,506965,60
+Alan,Alan,retenue,alan,ALAN ALÂN,21105,355
+Alan,Allan,meme_son,allan,ALLAN,17765,110
+Alan,Alann,meme_son,alann,ALANN,735,5
+Alana,Alana,retenue,alana,ALANA,2755,315
+Alana,Alanna,meme_son,alanna,ALANNA,240,45
+Alana,Allana,meme_son,allana,ALLANA,115,25
+Alaric,Alaric,retenue,alaric,ALARIC,1050,130
 Alba,Alba,retenue,alba,ALBA,17050,8110
 Alban,Alban,retenue,alban,ALBAN,29495,1120
 Albane,Albane,retenue,albane,ALBANE,15710,2855
+Albéric,Albéric,retenue,alberic,ALBERIC ALBÉRIC,1995,25
 Albert,Albert,retenue,albert,ALBERT,204385,135
+Albin,Albin,retenue,albin,ALBIN,5945,295
+Alcide,Alcide,retenue,alcide,ALCIDE,3665,10
+Alda,Alda,retenue,alda,ALDA,520,5
+Aldegonde,Aldegonde,retenue,aldegonde,ALDEGONDE,90,0
+Aldo,Aldo,retenue,aldo,ALDO,3695,70
+Aldric,Aldric,retenue,aldric,ALDRIC,1160,25
+Alec,Alec,retenue,alec,ALEC,2055,275
+Alec,Alek,meme_son,alek,ALEK,435,70
+Alec,Aleck,meme_son,aleck,ALECK,205,45
+Alejandro,Alejandro,retenue,alejandro,ALEJANDRO,755,80
+Alessandro,Alessandro,retenue,alessandro,ALESSANDRO,4180,280
+Alessia,Alessia,retenue,alessia,ALESSIA ALÉSSIA,3535,335
+Alessia,Alésia,meme_son,alesia,ALESIA ALÉSIA,440,50
+Alessio,Alessio,retenue,alessio,ALESSIO ALESSÏO ALÉSSIO ALËSSIO,10945,2835
+Alex,Alex,retenue,alex,ALEX,32600,515
+Alexandra,Alexandra,retenue,alexandra,ALEXANDRA,93530,260
 Alexandre,Alexandre,retenue,alexandre,ALEXANDRE,306225,2145
 Alexandre,Aleksandre,meme_son,aleksandre,ALEKSANDRE,130,5
+Alexandrine,Alexandrine,retenue,alexandrine,ALEXANDRINE,14070,0
+Alexeï,Alexeï,retenue,alexei,ALEXEI ALEXEÏ,305,20
 Alexis,Alexis,retenue,alexis,ALEXIS ALÉXIS,151010,830
+Alexis,Alexy,meme_son,alexy,ALEXY,4705,40
+Alfred,Alfred,retenue,alfred,ALFRED,65930,90
+Ali,Ali,retenue,ali,ALI,31640,2430
 Alice,Alice,retenue,alice,ALICE,210790,6585
+Alicia,Alicia,retenue,alicia,ALICIA,52995,1435
+Alicia,Alycia,meme_son,alycia,ALYCIA,5965,165
+Alicia,Alyssia,meme_son,alyssia,ALYSSIA,4285,85
+Alicia,Alissia,meme_son,alissia,ALISSIA,1055,20
 Aliénor,Aliénor,retenue,alienor,ALIENOR ALIÉNOR,6110,1010
+Alina,Alina,retenue,alina,ALINA ALÎNA,3200,520
+Alina,Alyna,meme_son,alyna,ALYNA,490,125
+Aline,Aline,retenue,aline,ALINE,91360,560
+Aline,Alyne,meme_son,alyne,ALYNE,205,20
+Aliocha,Aliocha,retenue,aliocha,ALIOCHA,485,180
+Alistair,Alistair,retenue,alistair,ALISTAIR,795,65
+Alistair,Alister,meme_son,alister,ALISTER,225,15
 Alix,Alix,retenue,alix,ALIX,41290,3930
 Alix,Alyx,meme_son,alyx,ALYX,325,75
+Aliyah,Aliyah,retenue,aliyah,ALIYAH ALÏYAH,7055,1425
+Aliyah,Aliya,meme_son,aliya,ALIYA ALÏYA ÂLIYA,7460,1075
+Aliyah,Aaliyah,meme_son,aaliyah,AALIYAH,4205,980
+Aliyah,Alyah,meme_son,alyah,ALYAH,2430,565
+Alizée,Alizée,retenue,alizee,ALIZEE ALIZÉE,14390,610
+Allison,Allison,retenue,allison,ALLISON,5520,15
+Allison,Alison,meme_son,alison,ALISON,16015,60
+Allison,Alisson,meme_son,alisson,ALISSON,4400,30
+Allison,Alyson,meme_son,alyson,ALYSON,3055,50
 Alma,Alma,retenue,alma,ALMA,14660,7220
+Aloïs,Aloïs,retenue,alois,ALOIS ALOÏS,8445,955
+Aloïs,Aloys,meme_son,aloys,ALOYS ALOŸS,1530,130
+Alonzo,Alonzo,retenue,alonzo,ALONZO,1065,80
+Alonzo,Alonso,meme_son,alonso,ALONSO,395,30
+Alpha,Alpha,retenue,alpha,ALPHA,1185,265
 Alphonse,Alphonse,retenue,alphonse,ALPHONSE,43795,270
+Alphonsine,Alphonsine,retenue,alphonsine,ALPHONSINE,13315,5
+Alva,Alva,retenue,alva,ALVA,145,50
+Alvaro,Alvaro,retenue,alvaro,ALVARO ÀLVARO,900,125
+Alya,Alya,retenue,alya,ALYA,12865,3695
+Alya,Alia,meme_son,alia,ALIA ALÏA,5335,850
+Alyssa,Alyssa,retenue,alyssa,ALYSSA,11475,380
+Alyssa,Alissa,meme_son,alissa,ALISSA,2155,65
+Amadou,Amadou,retenue,amadou,AMADOU,3600,445
+Amadou,Ahmadou,meme_son,ahmadou,AHMADOU,395,80
+Amaël,Amaël,retenue,amael,AMAEL AMAËL,2990,690
+Amalia,Amalia,retenue,amalia,AMALIA AMALÏA AMÀLIA,4940,1005
+Amanda,Amanda,retenue,amanda,AMANDA,6800,160
+Amandine,Amandine,retenue,amandine,AMANDINE,96200,225
+Amani,Amani,retenue,amani,AMANI,1945,395
+Amaury,Amaury,retenue,amaury,AMAURY,21035,1010
+Amaya,Amaya,retenue,amaya,AMAYA,3065,860
+Amayas,Amayas,retenue,amayas,AMAYAS,380,75
+Amber,Amber,retenue,amber,AMBER,640,110
 Ambre,Ambre,retenue,ambre,AMBRE,65235,8805
+Ambrine,Ambrine,retenue,ambrine,AMBRINE,2710,80
 Ambroise,Ambroise,retenue,ambroise,AMBROISE,9090,885
+Ambroisine,Ambroisine,retenue,ambroisine,AMBROISINE,1790,0
+Amédée,Amédée,retenue,amedee,AMEDEE AMÉDÉE,8565,40
+Amel,Amel,retenue,amel,AMEL,12640,295
+Amel,Amal,meme_son,amal,AMAL,3805,170
+Amelia,Amelia,retenue,amelia,AMELIA AMÈLIA AMÉLIA,17350,2215
+Amelia,Amelya,meme_son,amelya,AMELYA AMÉLYA AMËLYA,1680,390
+Amélie,Amélie,retenue,amelie,AMELIE AMÉLIE,99050,305
+Amélie,Amely,meme_son,amely,AMELY AMÉLY,435,10
+Amicie,Amicie,retenue,amicie,AMICIE,755,90
 Amina,Amina,retenue,amina,AMINA,15695,1330
+Aminata,Aminata,retenue,aminata,AMINATA,9635,1220
+Amine,Amine,retenue,amine,AMINE AMINÉ AMÎNE AMÏNE,26615,1240
+Amine,Amin,meme_son,amin,AMIN AMÎN,3780,155
 Amir,Amir,retenue,amir,AMIR AMÎR AMÏR,20555,3265
 Amir,Ameer,meme_son,ameer,AMEER,15,10
+Amira,Amira,retenue,amira,AMIRA AMÏRA,10370,1460
+Amos,Amos,retenue,amos,AMOS,470,85
+Amy,Amy,retenue,amy,AMY,4525,490
+Amy,Ami,meme_son,ami,AMI,295,30
+Anaé,Anaé,retenue,anae,ANAE ANAÉ ANAË,11365,1290
+Anaé,Annaé,meme_son,annae,ANNAE ANNAÉ ANNAË,495,75
+Anaël,Anaël,retenue,anael,ANAEL ANAËL,4695,220
+Anaëlle,Anaëlle,retenue,anaelle,ANAELLE ANAÉLLE ANAËLLE,26160,865
+Anaëlle,Annaëlle,meme_son,annaelle,ANNAELLE ANNAËLLE,5965,200
+Anahita,Anahita,retenue,anahita,ANAHITA,240,20
 Anaïs,Anaïs,retenue,anais,ANAIS ANAÎS ANAÏS,137720,1345
+Anas,Anas,retenue,anas,ANAS ANÂS,13175,2120
+Anastasia,Anastasia,retenue,anastasia,ANASTASIA,9090,920
+Anastasia,Anastasya,meme_son,anastasya,ANASTASYA,170,35
 Anatole,Anatole,retenue,anatole,ANATOLE,10880,765
+Anaya,Anaya,retenue,anaya,ANAYA,2290,770
+Anaya,Anaïa,meme_son,anaia,ANAIA ANAÏA,795,295
+Anaya,Anayah,meme_son,anayah,ANAYAH,530,325
+André,André,retenue,andre,ANDRE ANDRÉ,713190,320
 Andréa,Andréa,retenue,andrea,ANDREA ANDRÉA,67070,6760
+Andreas,Andreas,retenue,andreas,ANDREAS ANDREÀS ANDRÈAS ANDRÉAS,5020,600
+Andreï,Andreï,retenue,andrei,ANDREI ANDREÏ,925,100
+Andrés,Andrés,retenue,andres,ANDRES ANDRÈS ANDRÉS,1190,125
+Andrew,Andrew,retenue,andrew,ANDREW,4160,215
+Andria,Andria,retenue,andria,ANDRIA,710,140
+Andy,Andy,retenue,andy,ANDY,12675,255
+Anémone,Anémone,retenue,anemone,ANEMONE ANÉMONE,195,10
 Ange,Ange,retenue,ange,ANGE,22850,1035
+Angèle,Angèle,retenue,angele,ANGELE ANGÈLE ANGÉLE,72695,520
+Angelina,Angelina,retenue,angelina,ANGELINA ANGÈLINA ANGÉLINA,23385,750
+Angélique,Angélique,retenue,angelique,ANGELIQUE ANGÈLIQUE ANGÉLIQUE,92140,65
+Angelo,Angelo,retenue,angelo,ANGELO ANGÈLO ANGÉLO ÂNGELO,13925,490
+Angus,Angus,retenue,angus,ANGUS,415,15
+Anicet,Anicet,retenue,anicet,ANICET,2440,25
+Anis,Anis,retenue,anis,ANIS ANÎS ANÏS,10785,515
+Anissa,Anissa,retenue,anissa,ANISSA ANÏSSA,19545,290
+Anissa,Annissa,meme_son,annissa,ANNISSA,310,0
 Anna,Anna,retenue,anna,ANNA,128120,6160
 Anna,Ana,meme_son,ana,ANA,13300,1140
 Anna,Hanna,meme_son,hanna,HANNA HANNÂ,10070,1415
 Anna,Hannah,meme_son,hannah,HANNAH,5805,690
+Annabelle,Annabelle,retenue,annabelle,ANNABELLE,18825,195
+Annabelle,Anabelle,meme_son,anabelle,ANABELLE,2580,20
+Annabelle,Annabel,meme_son,annabel,ANNABEL,2390,15
+Annabelle,Anabel,meme_son,anabel,ANABEL,640,5
+Annaïg,Annaïg,retenue,annaig,ANNAIG ANNAÏG,1090,15
+Anne,Anne,retenue,anne,ANNE,364010,180
+Anne,Ann,meme_son,ann,ANN,590,5
+Anne-Sophie,Anne-Sophie,retenue,anne-sophie,ANNE-SOPHIE,32590,20
+Annie,Annie,retenue,annie,ANNIE,210225,65
+Annika,Annika,retenue,annika,ANNIKA,80,5
+Anouchka,Anouchka,retenue,anouchka,ANOUCHKA,1590,35
 Anouk,Anouk,retenue,anouk,ANOUK,11080,730
 Anouk,Anouck,meme_son,anouck,ANOUCK,3075,105
 Anselme,Anselme,retenue,anselme,ANSELME,4205,145
+Anthony,Anthony,retenue,anthony,ANTHONY,173785,265
+Anthony,Antony,meme_son,antony,ANTONY,17605,30
+Anthony,Anthonny,meme_son,anthonny,ANTHONNY,200,0
 Antoine,Antoine,retenue,antoine,ANTOINE,285415,3115
+Antoinette,Antoinette,retenue,antoinette,ANTOINETTE,72545,30
 Anton,Anton,retenue,anton,ANTON ANTÔN,5365,345
+Antonella,Antonella,retenue,antonella,ANTONELLA,1445,80
+Antonia,Antonia,retenue,antonia,ANTONIA,10450,190
+Antonin,Antonin,retenue,antonin,ANTONIN,42275,895
+Antonin,Anthonin,meme_son,anthonin,ANTHONIN,1305,40
+Antonio,Antonio,retenue,antonio,ANTONIO ANTÔNIO,20885,305
+Anya,Anya,retenue,anya,ANYA,2450,620
+Anya,Ania,meme_son,ania,ANIA ANÏA,2280,330
+Anya,Hania,meme_son,hania,HANIA HANÏA,1360,145
+Aodren,Aodren,retenue,aodren,AODREN,555,60
 Apolline,Apolline,retenue,apolline,APOLLINE,21320,2235
 Apolline,Appoline,meme_son,appoline,APPOLINE,2175,75
 Apolline,Apoline,meme_son,apoline,APOLINE,625,60
+Apollonie,Apollonie,retenue,apollonie,APOLLONIE,370,0
+April,April,retenue,april,APRIL,2060,405
+Aram,Aram,retenue,aram,ARAM,400,65
+Aras,Aras,retenue,aras,ARAS,495,150
 Archibald,Archibald,retenue,archibald,ARCHIBALD,1085,250
+Archie,Archie,retenue,archie,ARCHIE,195,95
+Arès,Arès,retenue,ares,ARES ARÈS ARÉS,655,445
 Aria,Aria,retenue,aria,ARIA ARÏA,5810,2140
 Aria,Arya,meme_son,arya,ARYA,5780,2145
+Ariana,Ariana,retenue,ariana,ARIANA,1605,365
+Ariana,Arianna,meme_son,arianna,ARIANNA,405,100
+Ariana,Aryana,meme_son,aryana,ARYANA,200,50
 Ariane,Ariane,retenue,ariane,ARIANE,11920,920
 Ariel,Ariel,retenue,ariel,ARIEL,2675,305
+Aris,Aris,retenue,aris,ARIS,1300,370
 Aristide,Aristide,retenue,aristide,ARISTIDE,8360,185
+Arjun,Arjun,retenue,arjun,ARJUN,155,35
+Arlette,Arlette,retenue,arlette,ARLETTE,78570,15
+Arlo,Arlo,retenue,arlo,ARLO,290,160
+Arman,Arman,retenue,arman,ARMAN,705,80
+Armance,Armance,retenue,armance,ARMANCE,1645,105
 Armand,Armand,retenue,armand,ARMAND,67880,1275
+Armande,Armande,retenue,armande,ARMANDE,11070,0
+Armel,Armel,retenue,armel,ARMEL,7290,310
+Armelle,Armelle,retenue,armelle,ARMELLE,26500,65
+Armen,Armen,retenue,armen,ARMEN,295,35
+Arnaud,Arnaud,retenue,arnaud,ARNAUD,134765,115
+Arnold,Arnold,retenue,arnold,ARNOLD,2600,20
+Arsène,Arsène,retenue,arsene,ARSENE ARSÈNE ARSÉNE,20530,1115
+Artémis,Artémis,retenue,artemis,ARTEMIS ARTÉMIS,475,135
 Arthur,Arthur,retenue,arthur,ARTHUR,141335,8875
+Arwen,Arwen,retenue,arwen,ARWEN ARWËN,2025,190
+Asher,Asher,retenue,asher,ASHER,200,70
+Ashley,Ashley,retenue,ashley,ASHLEY,5840,300
+Ashley,Ashlee,meme_son,ashlee,ASHLEE,5,0
+Aslan,Aslan,retenue,aslan,ASLAN ASLÂN,945,335
+Asma,Asma,retenue,asma,ASMA ASMÂ,10330,1005
+Asma,Asmaa,meme_son,asmaa,ASMAA ASMAÂ ASMÂA,2010,115
+Assa,Assa,retenue,assa,ASSA,2400,260
 Assia,Assia,retenue,assia,ASSIA ASSÏA,22120,2035
 Assia,Asya,meme_son,asya,ASYA,2050,295
 Astrid,Astrid,retenue,astrid,ASTRID,18070,470
+Athanase,Athanase,retenue,athanase,ATHANASE,1620,90
+Athéna,Athéna,retenue,athena,ATHENA ATHÈNA ATHÉNA,3525,1160
+Athénaïs,Athénaïs,retenue,athenais,ATHENAIS ATHENAÏS ATHÉNAIS ATHÉNAÏS,4265,540
+Atlas,Atlas,retenue,atlas,ATLAS,240,140
+Aubane,Aubane,retenue,aubane,AUBANE,970,65
+Aubin,Aubin,retenue,aubin,AUBIN,8065,735
+Aubry,Aubry,retenue,aubry,AUBRY,410,5
+Aude,Aude,retenue,aude,AUDE,31635,85
+Audrey,Audrey,retenue,audrey,AUDREY,141740,70
+Audrey,Audray,meme_son,audray,AUDRAY,265,0
+Audric,Audric,retenue,audric,AUDRIC,1930,15
+August,August,retenue,august,AUGUST,175,40
+Augusta,Augusta,retenue,augusta,AUGUSTA,17380,10
 Auguste,Auguste,retenue,auguste,AUGUSTE,87820,2490
 Augustin,Augustin,retenue,augustin,AUGUSTIN,48620,3455
 Augustine,Augustine,retenue,augustine,AUGUSTINE,41645,675
+Aure,Aure,retenue,aure,AURE,770,80
+Aurel,Aurel,retenue,aurel,AUREL AURÈL,1265,145
 Aurèle,Aurèle,retenue,aurele,AURELE AURÈLE,3775,680
+Aurélia,Aurélia,retenue,aurelia,AURELIA AURÉLIA,17715,100
+Aurélia,Orélia,meme_son,orelia,ORELIA ORÉLIA,120,10
 Aurélie,Aurélie,retenue,aurelie,AURELIE AURÉLIE,182730,50
+Aurélien,Aurélien,retenue,aurelien,AURELIEN AURÉLIEN,80650,310
+Aurélio,Aurélio,retenue,aurelio,AURELIO AURÉLIO,730,45
+Aurian,Aurian,retenue,aurian,AURIAN,245,5
+Aurora,Aurora,retenue,aurora,AURORA,1115,130
+Aurore,Aurore,retenue,aurore,AURORE,67685,980
+Austin,Austin,retenue,austin,AUSTIN,450,130
+Auxence,Auxence,retenue,auxence,AUXENCE,1400,140
 Ava,Ava,retenue,ava,AVA,11515,3285
 Ava,Hava,meme_son,hava,HAVA,1030,135
+Avril,Avril,retenue,avril,AVRIL,1025,125
+Awa,Awa,retenue,awa,AWA,4250,615
 Axel,Axel,retenue,axel,AXEL AXËL,89905,2965
+Axel,Aksel,meme_son,aksel,AKSEL,3110,425
+Axel,Axell,meme_son,axell,AXELL,125,0
+Axelle,Axelle,retenue,axelle,AXELLE,25565,545
 Aya,Aya,retenue,aya,AYA ÂYA,20930,2620
 Aya,Haya,meme_son,haya,HAYA,830,105
+Ayana,Ayana,retenue,ayana,AYANA,2055,415
+Ayana,Ayanna,meme_son,ayanna,AYANNA,615,120
 Ayden,Ayden,retenue,ayden,AYDEN AYDÈN AYDËN AŸDEN,17085,5460
 Ayden,Aiden,meme_son,aiden,AIDEN AÏDEN,3625,685
 Ayden,Aydenn,meme_son,aydenn,AYDENN,250,85
+Ayla,Ayla,retenue,ayla,AYLA,4030,1745
+Ayla,Aïla,meme_son,aila,AILA AÏLA,195,55
+Aylan,Aylan,retenue,aylan,AYLAN AYLÄN AŸLAN,8410,3265
+Aylan,Aylann,meme_son,aylann,AYLANN,385,205
+Aylan,Eylan,meme_son,eylan,EYLAN,210,80
+Aylin,Aylin,retenue,aylin,AYLIN,3485,420
+Aylin,Ayline,meme_son,ayline,AYLINE AYLÏNE,4145,1225
+Aylin,Ayleen,meme_son,ayleen,AYLEEN,815,170
+Aylin,Eylin,meme_son,eylin,EYLIN,35,5
+Aymar,Aymar,retenue,aymar,AYMAR,610,35
+Aymen,Aymen,retenue,aymen,AYMEN AYMÈN,10030,1090
+Aymen,Ayman,meme_son,ayman,AYMAN AYMÂN,4320,395
+Aymen,Aymane,meme_son,aymane,AYMANE,2865,185
+Aymen,Eymen,meme_son,eymen,EYMEN,2065,330
+Aymen,Aïmen,meme_son,aimen,AIMEN AÏMEN,900,20
+Aymeric,Aymeric,retenue,aymeric,AYMERIC AYMÉRIC,22515,160
+Aymeric,Emeric,meme_son,emeric,EMERIC ÉMERIC,9330,40
+Aymeric,Aymerick,meme_son,aymerick,AYMERICK,1905,15
+Aymeric,Emerick,meme_son,emerick,EMERICK ÉMERICK,1835,15
+Ayoub,Ayoub,retenue,ayoub,AYOUB AYOÛB,19630,1645
+Ayoub,Ayyoub,meme_son,ayyoub,AYYOUB,420,45
+Azélie,Azélie,retenue,azelie,AZELIE AZÉLIE,1110,215
+Azenor,Azenor,retenue,azenor,AZENOR AZÉNOR,425,60
+Aziliz,Aziliz,retenue,aziliz,AZILIZ,1145,65
+Aziliz,Azilis,meme_son,azilis,AZILIS,690,35
+Aziliz,Azylis,meme_son,azylis,AZYLIS,235,30
+Aziz,Aziz,retenue,aziz,AZIZ,4020,135
+Azur,Azur,retenue,azur,AZUR,285,95
+Bachir,Bachir,retenue,bachir,BACHIR,2480,85
+Bakary,Bakary,retenue,bakary,BAKARY,1830,190
+Bakary,Bakari,meme_son,bakari,BAKARI,395,20
 Balthazar,Balthazar,retenue,balthazar,BALTHAZAR,2420,325
 Baptiste,Baptiste,retenue,baptiste,BAPTISTE,108090,1610
+Baptistine,Baptistine,retenue,baptistine,BAPTISTINE,4170,10
+Barbara,Barbara,retenue,barbara,BARBARA,26200,95
 Barnabé,Barnabé,retenue,barnabe,BARNABE BARNABÉ,1940,45
+Barthélemy,Barthélemy,retenue,barthelemy,BARTHELEMY BARTHÉLEMY BARTHÉLÉMY,7635,125
 Basile,Basile,retenue,basile,BASILE,19350,3055
+Bastian,Bastian,retenue,bastian,BASTIAN BASTIÀN,2665,55
+Bastien,Bastien,retenue,bastien,BASTIEN,56285,570
+Bathilde,Bathilde,retenue,bathilde,BATHILDE,575,10
+Baudouin,Baudouin,retenue,baudouin,BAUDOUIN,1505,75
+Baya,Baya,retenue,baya,BAYA,2225,295
+Béatrice,Béatrice,retenue,beatrice,BEATRICE BÉATRICE,131670,170
+Beatrix,Beatrix,retenue,beatrix,BEATRIX BÉATRIX,3155,0
+Beatriz,Beatriz,retenue,beatriz,BEATRIZ BÉATRIZ,945,55
+Bella,Bella,retenue,bella,BELLA BÉLLA,2020,230
+Bénédicte,Bénédicte,retenue,benedicte,BENEDICTE BÉNEDICTE BÉNÉDICTE,34980,40
 Benjamin,Benjamin,retenue,benjamin,BENJAMIN,152645,835
+Benoît,Benoît,retenue,benoit,BENOIT BENOÎT,126735,145
+Bérangère,Bérangère,retenue,berangere,BERANGERE BERANGÈRE BÉRANGERE BÉRANGÈRE,7655,0
 Bérénice,Bérénice,retenue,berenice,BERENICE BÉRÉNICE,11755,320
+Bernard,Bernard,retenue,bernard,BERNARD,469300,25
+Berthe,Berthe,retenue,berthe,BERTHE,70770,5
+Bertille,Bertille,retenue,bertille,BERTILLE,5855,325
+Beryl,Beryl,retenue,beryl,BERYL BÉRYL,1260,125
+Beryl,Béryle,meme_son,beryle,BERYLE BÉRYLE,25,0
+Bethsabée,Bethsabée,retenue,bethsabee,BETHSABEE BETHSABÉE,120,5
+Bettina,Bettina,retenue,bettina,BETTINA,2895,10
+Betty,Betty,retenue,betty,BETTY,14920,25
+Bianca,Bianca,retenue,bianca,BIANCA,3620,640
 Bilal,Bilal,retenue,bilal,BILAL BILÂL,15555,735
 Billie,Billie,retenue,billie,BILLIE,3270,1260
+Billy,Billy,retenue,billy,BILLY,2870,200
+Binta,Binta,retenue,binta,BINTA,1795,205
+Bjorn,Bjorn,retenue,bjorn,BJORN BJÖRN,615,125
+Blaise,Blaise,retenue,blaise,BLAISE,4705,65
 Blanche,Blanche,retenue,blanche,BLANCHE,40695,570
+Blandine,Blandine,retenue,blandine,BLANDINE,27930,90
+Bleuenn,Bleuenn,retenue,bleuenn,BLEUENN,1735,130
+Boaz,Boaz,retenue,boaz,BOAZ,85,20
+Bogdan,Bogdan,retenue,bogdan,BOGDAN,635,75
+Boniface,Boniface,retenue,boniface,BONIFACE,1155,5
+Bonnie,Bonnie,retenue,bonnie,BONNIE,985,135
+Boris,Boris,retenue,boris,BORIS,15900,45
+Bosco,Bosco,retenue,bosco,BOSCO,400,130
+Boubacar,Boubacar,retenue,boubacar,BOUBACAR,1790,225
+Boubacar,Boubakar,meme_son,boubakar,BOUBAKAR,600,15
+Bradley,Bradley,retenue,bradley,BRADLEY,2600,185
+Brandon,Brandon,retenue,brandon,BRANDON,11160,85
+Brendan,Brendan,retenue,brendan,BRENDAN,1705,0
+Brendan,Brandan,meme_son,brandan,BRANDAN,15,0
+Briac,Briac,retenue,briac,BRIAC,1645,90
+Brian,Brian,retenue,brian,BRIAN,8120,75
+Brian,Bryan,meme_son,bryan,BRYAN,25445,410
+Brian,Bryann,meme_son,bryann,BRYANN,215,10
+Brice,Brice,retenue,brice,BRICE,28390,30
+Brieuc,Brieuc,retenue,brieuc,BRIEUC,2765,105
 Brune,Brune,retenue,brune,BRUNE,3330,640
+Bruno,Bruno,retenue,bruno,BRUNO,220860,95
+Caleb,Caleb,retenue,caleb,CALEB,1235,380
+Calista,Calista,retenue,calista,CALISTA,2025,125
+Calista,Callista,meme_son,callista,CALLISTA,505,10
+Calixte,Calixte,retenue,calixte,CALIXTE,3495,205
+Callie,Callie,retenue,callie,CALLIE,1800,185
+Callie,Calie,meme_son,calie,CALIE,5750,495
+Callie,Cali,meme_son,cali,CALI,2610,200
+Callie,Kali,meme_son,kali,KALI KÂLI KÂLÎ,990,85
+Calvin,Calvin,retenue,calvin,CALVIN,4455,55
+Calypso,Calypso,retenue,calypso,CALYPSO,1735,190
+Camélia,Camélia,retenue,camelia,CAMELIA CAMÈLIA CAMÉLIA,11915,1295
+Camélia,Kamélia,meme_son,kamelia,KAMELIA KAMÉLIA,3610,435
+Camélia,Kamelya,meme_son,kamelya,KAMELYA KAMÉLYA KAMËLYA,775,165
+Cameron,Cameron,retenue,cameron,CAMERON,5930,500
+Cameron,Kameron,meme_son,kameron,KAMERON,1255,155
+Cameron,Camron,meme_son,camron,CAMRON,605,25
+Camilla,Camilla,retenue,camilla,CAMILLA,1230,110
+Camilla,Kamila,meme_son,kamila,KAMILA KAMÏLA KÂMILA,3360,770
+Camilla,Camila,meme_son,camila,CAMILA,2965,590
+Camilla,Kamilla,meme_son,kamilla,KAMILLA,210,45
 Camille,Camille,retenue,camille,CAMILLE,292690,5025
+Camilo,Camilo,retenue,camilo,CAMILO,425,75
+Candice,Candice,retenue,candice,CANDICE,23955,630
+Candide,Candide,retenue,candide,CANDIDE,950,15
 Capucine,Capucine,retenue,capucine,CAPUCINE,28330,2340
 Carla,Carla,retenue,carla,CARLA,27200,430
 Carla,Karla,meme_son,karla,KARLA,1350,45
+Carlo,Carlo,retenue,carlo,CARLO,1875,25
+Carlos,Carlos,retenue,carlos,CARLOS,10685,55
+Carmen,Carmen,retenue,carmen,CARMEN,31680,400
+Carole,Carole,retenue,carole,CAROLE,105820,10
+Carolina,Carolina,retenue,carolina,CAROLINA,1505,100
+Carolina,Karolina,meme_son,karolina,KAROLINA,335,20
+Caroline,Caroline,retenue,caroline,CAROLINE,156570,115
+Casimir,Casimir,retenue,casimir,CASIMIR,7225,10
+Cassandra,Cassandra,retenue,cassandra,CASSANDRA,24710,175
+Cassandra,Kassandra,meme_son,kassandra,KASSANDRA,4670,45
 Cassandre,Cassandre,retenue,cassandre,CASSANDRE,14070,510
+Cassandre,Kassandre,meme_son,kassandre,KASSANDRE,460,10
+Cassian,Cassian,retenue,cassian,CASSIAN,380,120
+Cassie,Cassie,retenue,cassie,CASSIE,5185,605
+Cassie,Cassy,meme_son,cassy,CASSY,2410,165
+Cassie,Kassy,meme_son,kassy,KASSY,1175,110
+Cassiopée,Cassiopée,retenue,cassiopee,CASSIOPEE CASSIOPÉE,1460,225
+Cassius,Cassius,retenue,cassius,CASSIUS,125,10
+Castille,Castille,retenue,castille,CASTILLE,2020,535
+Cataleya,Cataleya,retenue,cataleya,CATALEYA CATALEŸA CATALÈYA CATALÉYA CATALËYA,4455,1270
+Cataleya,Kataleya,meme_son,kataleya,KATALEYA KATALÉYA KATALËYA,1840,575
+Cataleya,Katalya,meme_son,katalya,KATALYA,330,85
+Cataleya,Catalya,meme_son,catalya,CATALYA,300,75
+Catalina,Catalina,retenue,catalina,CATALINA,1700,270
+Catalina,Katalina,meme_son,katalina,KATALINA,510,90
+Catherine,Catherine,retenue,catherine,CATHERINE CATHÉRINE,394885,85
 Cécile,Cécile,retenue,cecile,CECILE CÉCILE,178065,115
+Cecilia,Cecilia,retenue,cecilia,CECILIA CÉCILIA,20390,130
+Cédric,Cédric,retenue,cedric,CEDRIC CÈDRIC CÉDRIC,152745,75
+Cédric,Cedrick,meme_son,cedrick,CEDRICK CÉDRICK,2075,0
 Céleste,Céleste,retenue,celeste,CELESTE CÉLESTE CÉLÈSTE,15070,2485
 Célestin,Célestin,retenue,celestin,CELESTIN CÉLESTIN,14070,785
+Célestine,Célestine,retenue,celestine,CELESTINE CÉLESTINE CÉLÉSTINE,15970,640
+Célia,Célia,retenue,celia,CELIA CÈLIA CÉLIA,63045,1465
+Célia,Célya,meme_son,celya,CELYA CÉLYA,3380,140
+Célia,Selya,meme_son,selya,SELYA SÉLYA,440,40
 Célian,Célian,retenue,celian,CELIAN CÉLIAN,5900,255
 Célian,Célyan,meme_son,celyan,CELYAN CÉLYAN,1165,80
+Célian,Selyan,meme_son,selyan,SELYAN SÉLYAN,1820,140
+Célimène,Célimène,retenue,celimene,CELIMENE,70,0
 Céline,Céline,retenue,celine,CELINE CÉLINE,240105,695
+Cerise,Cerise,retenue,cerise,CERISE,1270,40
+César,César,retenue,cesar,CESAR CÉSAR,12980,1210
+Césarine,Césarine,retenue,cesarine,CESARINE CÉSARINE,1695,0
+Cézanne,Cézanne,retenue,cezanne,CEZANNE CÉZANNE,205,75
 Charles,Charles,retenue,charles,CHARLES,245770,2695
 Charlie,Charlie,retenue,charlie,CHARLIE,38295,7985
 Charlie,Charly,meme_son,charly,CHARLY,26760,2780
+Charline,Charline,retenue,charline,CHARLINE,34340,685
+Charlize,Charlize,retenue,charlize,CHARLIZE,2255,465
+Charlize,Charlyze,meme_son,charlyze,CHARLYZE,105,25
 Charlotte,Charlotte,retenue,charlotte,CHARLOTTE,155075,3330
 Charlotte,Charlote,meme_son,charlote,,0,0
+Cheikh,Cheikh,retenue,cheikh,CHEIKH,1600,250
+Cheikh,Cheick,meme_son,cheick,CHEICK,1215,210
+Chelsea,Chelsea,retenue,chelsea,CHELSEA,2560,205
+Chelsea,Chelsy,meme_son,chelsy,CHELSY,1110,85
 Chiara,Chiara,retenue,chiara,CHIARA,10870,935
+Chjara,Chjara,retenue,chjara,CHJARA,400,50
 Chloé,Chloé,retenue,chloe,CHLOE CHLOÈ CHLOÉ CHLOË CHLÖÉ,167330,4320
 Chloé,Cloé,meme_son,cloe,CLOE CLOÉ CLOË,18070,240
+Chris,Chris,retenue,chris,CHRIS,5730,195
+Christelle,Christelle,retenue,christelle,CHRISTELLE,155720,30
+Christelle,Christel,meme_son,christel,CHRISTEL,21640,0
+Christelle,Christèle,meme_son,christele,CHRISTÈLE,13110,0
+Christelle,Cristelle,meme_son,cristelle,CRISTELLE,2090,0
+Christian,Christian,retenue,christian,CHRISTIAN,405870,190
+Christine,Christine,retenue,christine,CHRISTINE,280640,40
+Christine,Cristine,meme_son,cristine,CRISTINE,255,0
+Christophe,Christophe,retenue,christophe,CHRISTOPHE,376070,60
+Christophe,Cristophe,meme_son,cristophe,CRISTOPHE,125,0
+Christopher,Christopher,retenue,christopher,CHRISTOPHER,38560,80
+Cindy,Cindy,retenue,cindy,CINDY,64135,25
+Cindy,Sindy,meme_son,sindy,SINDY,2060,0
+Cindy,Cyndie,meme_son,cyndie,CYNDIE,1740,0
+Circé,Circé,retenue,circe,CIRCE CIRCÉ,430,50
 Claire,Claire,retenue,claire,CLAIRE,160380,330
 Clara,Clara,retenue,clara,CLARA,100990,1650
 Clara,Klara,meme_son,klara,KLARA,2145,55
+Clarisse,Clarisse,retenue,clarisse,CLARISSE,30210,395
+Clarisse,Clarysse,meme_son,clarysse,CLARYSSE,745,40
+Clark,Clark,retenue,clark,CLARK,325,60
 Claude,Claude,retenue,claude,CLAUDE,468330,45
+Claudia,Claudia,retenue,claudia,CLAUDIA,20685,90
+Cléa,Cléa,retenue,clea,CLEA CLÉA CLËA,11950,715
+Cléa,Klea,meme_son,klea,KLEA KLÉA,745,80
+Clélia,Clélia,retenue,clelia,CLELIA CLÉLIA,6820,120
 Clémence,Clémence,retenue,clemence,CLEMENCE CLÉMENCE,90125,2005
 Clément,Clément,retenue,clement,CLEMENT CLÉMENT,180580,1820
 Clémentine,Clémentine,retenue,clementine,CLEMENTINE CLÉMENTINE,38510,415
+Cléo,Cléo,retenue,cleo,CLEO CLÉO,7640,1205
+Clio,Clio,retenue,clio,CLIO,360,5
+Clotaire,Clotaire,retenue,clotaire,CLOTAIRE,4260,45
+Clotilde,Clotilde,retenue,clotilde,CLOTILDE,27585,215
+Clotilde,Clothilde,meme_son,clothilde,CLOTHILDE,6005,65
+Clovis,Clovis,retenue,clovis,CLOVIS,10890,245
+Clyde,Clyde,retenue,clyde,CLYDE,395,15
 Colette,Colette,retenue,colette,COLETTE,175550,480
 Colette,Collette,meme_son,collette,COLLETTE,1100,0
+Colin,Colin,retenue,colin,COLIN,6760,450
+Coline,Coline,retenue,coline,COLINE,23165,675
+Coline,Colyne,meme_son,colyne,COLYNE,1420,20
+Colombe,Colombe,retenue,colombe,COLOMBE,4505,205
 Côme,Côme,retenue,come,COME CÔME,18680,3620
+Connor,Connor,retenue,connor,CONNOR,480,115
+Connor,Conor,meme_son,conor,CONOR,330,70
 Constance,Constance,retenue,constance,CONSTANCE,29175,1815
+Constant,Constant,retenue,constant,CONSTANT,15385,210
+Constantin,Constantin,retenue,constantin,CONSTANTIN,4130,215
+Consuelo,Consuelo,retenue,consuelo,CONSUELO,460,0
+Coralie,Coralie,retenue,coralie,CORALIE,55405,80
 Corentin,Corentin,retenue,corentin,CORENTIN,59630,365
+Corentine,Corentine,retenue,corentine,CORENTINE,1640,5
+Cornélia,Cornélia,retenue,cornelia,CORNELIA CORNÉLIA,580,10
+Cosette,Cosette,retenue,cosette,COSETTE,1560,0
+Cosme,Cosme,retenue,cosme,COSME,350,20
+Coumba,Coumba,retenue,coumba,COUMBA,2435,220
+Curtis,Curtis,retenue,curtis,CURTIS,2330,125
+Curtis,Kurtis,meme_son,kurtis,KURTIS,765,45
+Cynthia,Cynthia,retenue,cynthia,CYNTHIA,22550,45
 Cyprien,Cyprien,retenue,cyprien,CYPRIEN,10775,65
+Cyriaque,Cyriaque,retenue,cyriaque,CYRIAQUE,2270,50
+Cyrielle,Cyrielle,retenue,cyrielle,CYRIELLE,11575,90
+Cyril,Cyril,retenue,cyril,CYRIL,88440,45
+Cyril,Cyrille,meme_son,cyrille,CYRILLE,38440,15
+Cyril,Cyrill,meme_son,cyrill,CYRILL,410,0
+Cyrus,Cyrus,retenue,cyrus,CYRUS,390,35
+Dagmar,Dagmar,retenue,dagmar,DAGMAR,65,0
 Dahlia,Dahlia,retenue,dahlia,DAHLIA,1570,245
+Dahlia,Dalia,meme_son,dalia,DALIA,2500,280
+Dahlia,Dalya,meme_son,dalya,DALYA,920,115
+Daisy,Daisy,retenue,daisy,DAISY,4875,60
+Damian,Damian,retenue,damian,DAMIAN DAMIÀN,1980,300
+Damian,Damyan,meme_son,damyan,DAMYAN,125,15
+Damien,Damien,retenue,damien,DAMIEN,126420,165
+Danaé,Danaé,retenue,danae,DANAE DANAÉ DANAË,1985,155
+Danica,Danica,retenue,danica,DANICA,65,0
 Daniel,Daniel,retenue,daniel,DANIEL,437855,1170
+Daniela,Daniela,retenue,daniela,DANIELA DANIÈLA DANIÉLA,2895,105
+Daniela,Daniella,meme_son,daniella,DANIELLA,2050,95
+Danielle,Danielle,retenue,danielle,DANIELLE DANIÈLLE,158090,25
+Dante,Dante,retenue,dante,DANTE DANTÉ,1200,75
+Dany,Dany,retenue,dany,DANY,26145,160
+Dany,Danny,meme_son,danny,DANNY,3455,75
+Dany,Dani,meme_son,dani,DANI,850,80
 Daphné,Daphné,retenue,daphne,DAPHNE DAPHNÉ,10340,670
 Daphné,Daphnée,meme_son,daphnee,DAPHNEE DAPHNÉE,2520,70
+Daria,Daria,retenue,daria,DARIA,1605,155
+Dario,Dario,retenue,dario,DARIO,3630,515
+Darius,Darius,retenue,darius,DARIUS,2370,245
+Darren,Darren,retenue,darren,DARREN,1320,85
+Darwin,Darwin,retenue,darwin,DARWIN,240,80
+Daryl,Daryl,retenue,daryl,DARYL,1785,150
 David,David,retenue,david,DAVID,316315,1350
+Dean,Dean,retenue,dean,DEAN,1110,120
 Déborah,Déborah,retenue,deborah,DEBORAH DÉBORAH,30930,155
 Déborah,Debora,meme_son,debora,DEBORA DÉBORA,1855,55
+Defne,Defne,retenue,defne,DEFNE DEFNÉ DÉFNÉ,680,120
+Délia,Délia,retenue,delia,DELIA DÉLIA,2935,300
+Delphine,Delphine,retenue,delphine,DELPHINE DÉLPHINE,127710,45
+Demba,Demba,retenue,demba,DEMBA,1755,170
+Denis,Denis,retenue,denis,DENIS DÉNIS,153205,120
+Denis,Denys,meme_son,denys,DENYS DÉNYS,1600,15
+Denis,Dennis,meme_son,dennis,DENNIS,530,15
+Denise,Denise,retenue,denise,DENISE,263380,35
+Deniz,Deniz,retenue,deniz,DENIZ DÉNIZ,2155,125
+Derya,Derya,retenue,derya,DERYA,1010,20
+Désiré,Désiré,retenue,desire,DESIRE DÉSIRÉ,18935,25
+Destiny,Destiny,retenue,destiny,DESTINY,490,75
+Diana,Diana,retenue,diana,DIANA,10230,855
 Diane,Diane,retenue,diane,DIANE,24580,2065
 Diego,Diego,retenue,diego,DIEGO DIÈGO DIÉGO DIËGO,23115,1715
 Dimitri,Dimitri,retenue,dimitri,DIMITRI,38795,180
 Dimitri,Dimitry,meme_son,dimitry,DIMITRY,1895,20
 Dimitri,Dmitri,meme_son,dmitri,DMITRI,15,0
+Dina,Dina,retenue,dina,DINA DÎNA DÏNA,10035,1185
+Dina,Dinah,meme_son,dinah,DINAH,545,50
+Diogo,Diogo,retenue,diogo,DIOGO,1395,155
+Djamila,Djamila,retenue,djamila,DJAMILA,7025,140
+Django,Django,retenue,django,DJANGO,405,15
+Djeneba,Djeneba,retenue,djeneba,DJENEBA DJENÉBA DJÉNEBA DJÉNÉBA,1455,190
+Djibril,Djibril,retenue,djibril,DJIBRIL DJIBRÎL DJÎBRIL,9125,1070
+Djibril,Jibril,meme_son,jibril,JIBRIL JIBRÎL,3730,380
+Dolores,Dolores,retenue,dolores,DOLORES DOLORÈS DOLORÉS,11260,50
 Dominique,Dominique,retenue,dominique,DOMINIQUE,409980,35
 Domitille,Domitille,retenue,domitille,DOMITILLE,4000,105
+Donatella,Donatella,retenue,donatella,DONATELLA,305,5
+Donatien,Donatien,retenue,donatien,DONATIEN,3705,10
+Donovan,Donovan,retenue,donovan,DONOVAN,7435,65
+Donovan,Donovann,meme_son,donovann,DONOVANN,135,5
+Dora,Dora,retenue,dora,DORA,2130,35
+Dorian,Dorian,retenue,dorian,DORIAN,33945,200
+Dorian,Doryan,meme_son,doryan,DORYAN,1580,15
+Dorian,Doriann,meme_son,doriann,DORIANN,255,5
+Dorothée,Dorothée,retenue,dorothee,DOROTHEE DOROTHÉE,19640,5
+Dorothy,Dorothy,retenue,dorothy,DOROTHY,380,5
+Dounia,Dounia,retenue,dounia,DOUNIA DOUNÏA,9440,170
+Driss,Driss,retenue,driss,DRISS,4910,90
+Duncan,Duncan,retenue,duncan,DUNCAN,1445,35
 Dylan,Dylan,retenue,dylan,DYLAN,68920,575
 Dylan,Dilan,meme_son,dilan,DILAN,1465,15
+Edda,Edda,retenue,edda,EDDA,230,10
+Eddy,Eddy,retenue,eddy,EDDY,24895,105
+Eddy,Eddie,meme_son,eddie,EDDIE,4455,20
+Eddy,Edy,meme_son,edy,EDY,410,5
 Eden,Eden,retenue,eden,EDEN EDÈN EDÉN EDËN ÉDEN ËDEN,45050,9050
 Eden,Édène,meme_son,edene,EDENE EDÈNE EDÉNE ÉDÈNE,745,80
 Edgar,Edgar,retenue,edgar,EDGAR,9345,430
+Edgar,Edgard,meme_son,edgard,EDGARD,6675,25
+Édith,Édith,retenue,edith,EDITH ÉDITH,57285,185
+Edmée,Edmée,retenue,edmee,EDMEE EDMÉE,4505,60
 Edmond,Edmond,retenue,edmond,EDMOND,54780,125
+Edna,Edna,retenue,edna,EDNA,355,30
+Édouard,Édouard,retenue,edouard,EDOUARD ÉDOUARD,81050,1100
+Edward,Edward,retenue,edward,EDWARD,3405,175
+Edwige,Edwige,retenue,edwige,EDWIGE,21215,20
+Edwin,Edwin,retenue,edwin,EDWIN,3280,95
 Églantine,Églantine,retenue,eglantine,EGLANTINE ÉGLANTINE,5875,50
+Eileen,Eileen,retenue,eileen,EILEEN EÏLEEN,2040,195
+Elaïa,Elaïa,retenue,elaia,ELAIA ELAÏA ÉLAÏA,2515,460
+Éléa,Éléa,retenue,elea,ELEA ELÈA ELÉA ELËA ÉLEA ÉLÉA,15860,1040
+Eleanor,Eleanor,retenue,eleanor,ELEANOR ELÉANOR ÉLEANOR ÉLÉANOR,3080,480
+Eleanor,Eleanore,meme_son,eleanore,ELEANORE ELÉANORE ÉLÉANORE,3250,670
 Elena,Elena,retenue,elena,ELENA ELÈNA ELÉNA ÉLENA ÉLÈNA ÉLÉNA,41190,5365
 Elena,Helena,meme_son,helena,HELENA HELÉNA HÈLÉNA HÉLENA HÉLÈNA HÉLÉNA,21055,1510
+Eleni,Eleni,retenue,eleni,ELENI ELÉNI,150,15
 Éléonore,Éléonore,retenue,eleonore,ELEONORE ELÈONORE ELÉONORE ÉLEONORE ÉLÈONORE ÉLÉONORE,29685,2385
+Eli,Eli,retenue,eli,ELI ÉLI,2730,580
+Eli,Ely,meme_son,ely,ELY ÉLY,1995,285
+Élia,Élia,retenue,elia,ELIA ELÏA ÉLIA ÉLÏA,11905,1215
+Élia,Elya,meme_son,elya,ELYA ÉLYA ËLYA,8395,2025
+Élia,Hélia,meme_son,helia,HELIA HÉLIA,1135,165
+Élia,Elyah,meme_son,elyah,ELYAH ÉLYAH,670,140
+Eliam,Eliam,retenue,eliam,ELIAM ELÏAM ÉLIAM,1085,275
+Élian,Élian,retenue,elian,ELIAN ÉLIAN,4040,255
+Eliana,Eliana,retenue,eliana,ELIANA ELÏANA ÉLIANA,3935,775
+Eliana,Elyana,meme_son,elyana,ELYANA ÉLYANA,2970,860
+Eliana,Elyanna,meme_son,elyanna,ELYANNA ÉLYANNA,575,185
+Éliane,Éliane,retenue,eliane,ELIANE ÉLIANE,114185,95
 Elias,Elias,retenue,elias,ELIAS ELÏAS ÉLIAS,17600,1655
 Elias,Ilias,meme_son,ilias,ILIAS,3615,90
 Elias,Ilyas,meme_son,ilyas,ILYAS ILYÂS,8625,1165
+Elias,Elyas,meme_son,elyas,ELYAS ÉLYAS,4650,645
+Eliaz,Eliaz,retenue,eliaz,ELIAZ ÉLIAZ,835,85
+Élie,Élie,retenue,elie,ELIE ÉLIE,48580,1600
+Elif,Elif,retenue,elif,ELIF ÉLIF,5275,450
+Elijah,Elijah,retenue,elijah,ELIJAH ELÏJAH ÉLIJAH,4455,865
+Elina,Elina,retenue,elina,ELINA ÉLINA ÉLÏNA,16360,1475
+Elina,Elyna,meme_son,elyna,ELYNA ÉLYNA ËLYNA,5535,1015
+Éline,Éline,retenue,eline,ELINE ÉLINE,12790,1645
+Éline,Elyne,meme_son,elyne,ELYNE ÉLYNE,5750,590
+Éline,Hélyne,meme_son,helyne,HELYNE HÉLYNE,120,5
 Elio,Elio,retenue,elio,ELIO ELÏO ÈLIO ÉLIO ÉLÏO,19950,6885
+Elio,Elyo,meme_son,elyo,ELYO ÉLYO ËLYO,4985,2075
+Elio,Hélio,meme_son,helio,HELIO HÉLIO,1625,540
+Elio,Helyo,meme_son,helyo,HELYO HÉLYO,130,50
+Élior,Élior,retenue,elior,ELIOR ÉLIOR,600,225
+Eliora,Eliora,retenue,eliora,ELIORA ÉLIORA,700,260
 Eliott,Eliott,retenue,eliott,ELIOTT ÉLIOTT,31075,4360
 Eliott,Elliot,meme_son,elliot,ELLIOT ÉLLIOT,9315,700
 Eliott,Elliott,meme_son,elliott,ELLIOTT ÉLLIOTT,2825,295
 Eliott,Eliot,meme_son,eliot,ELIOT ÉLIOT,13095,915
+Elisa,Elisa,retenue,elisa,ELISA ÉLISA,58235,1135
+Elisa,Eliza,meme_son,eliza,ELIZA ÉLIZA,2215,165
+Elisa,Elissa,meme_son,elissa,ELISSA ÉLISSA,1755,145
+Elisa,Elyssa,meme_son,elyssa,ELYSSA ÉLYSSA,1715,185
 Élisabeth,Élisabeth,retenue,elisabeth,ELISABETH ÉLISABETH,163565,645
 Élisabeth,Élizabeth,meme_son,elizabeth,ELIZABETH ÉLIZABETH,4935,195
 Élise,Élise,retenue,elise,ELISE ELISÉ ÉLISE,126480,2565
+Élisée,Élisée,retenue,elisee,ELISEE ELISÉE ÉLISÉE,2230,50
+Elke,Elke,retenue,elke,ELKE,110,5
 Ella,Ella,retenue,ella,ELLA ÉLLA ËLLA,11530,2160
 Ella,Ela,meme_son,ela,ELA ELÂ ÉLA,2975,430
+Ellie,Ellie,retenue,ellie,ELLIE ÉLLIE,6415,1805
+Ellie,Elly,meme_son,elly,ELLY,1340,190
+Elma,Elma,retenue,elma,ELMA,860,135
+Éloane,Éloane,retenue,eloane,ELOANE ÉLOANE,3155,140
+Éloane,Eloanne,meme_son,eloanne,ELOANNE ÉLOANNE,225,10
+Élodie,Élodie,retenue,elodie,ELODIE ÉLODIE,160565,105
+Éloi,Éloi,retenue,eloi,ELOI ELOÏ ÉLOI,11200,620
+Elora,Elora,retenue,elora,ELORA ÉLORA,4000,160
+Elouan,Elouan,retenue,elouan,ELOUAN ÉLOUAN,8080,275
+Elouan,Elouann,meme_son,elouann,ELOUANN ÉLOUANN,1110,50
 Elsa,Elsa,retenue,elsa,ELSA,49195,1220
+Elvio,Elvio,retenue,elvio,ELVIO,105,10
+Elvire,Elvire,retenue,elvire,ELVIRE,4320,25
+Elvis,Elvis,retenue,elvis,ELVIS,2425,40
+Émeline,Émeline,retenue,emeline,EMELINE ÉMELINE,35090,125
+Emeraude,Emeraude,retenue,emeraude,EMERAUDE ÉMERAUDE,900,80
+Emil,Emil,retenue,emil,EMIL ÉMIL,1080,155
 Émile,Émile,retenue,emile,EMILE ÉMILE,172135,2600
+Emilia,Emilia,retenue,emilia,EMILIA ÉMILIA,10400,845
 Émilie,Émilie,retenue,emilie,EMILIE ÉMILIE,199550,1000
+Émilien,Émilien,retenue,emilien,EMILIEN ÉMILIEN,25015,285
+Emilio,Emilio,retenue,emilio,EMILIO ÉMILIO,6435,1565
+Emily,Emily,retenue,emily,EMILY ÉMILY,5830,345
+Emir,Emir,retenue,emir,EMIR EMÏR ÈMIR ÉMIR,4945,685
 Emma,Emma,retenue,emma,EMMA ÉMMA,176300,7520
 Emma,Ema,meme_son,ema,EMA ÉMA,6295,285
 Emmanuel,Emmanuel,retenue,emmanuel,EMMANUEL EMMANUËL,136960,535
+Emmanuelle,Emmanuelle,retenue,emmanuelle,EMMANUELLE ÉMMANUELLE,80430,95
+Emmeline,Emmeline,retenue,emmeline,EMMELINE,1815,10
+Emmett,Emmett,retenue,emmett,EMMETT,210,50
+Emna,Emna,retenue,emna,EMNA ÈMNA ÉMNA,6200,1115
+Emre,Emre,retenue,emre,EMRE EMRÉ,2880,50
+Emy,Emy,retenue,emy,EMY ÉMY ËMY,20340,3030
+Emy,Emmy,meme_son,emmy,EMMY ÉMMY,15445,1280
+Emy,Émie,meme_son,emie,EMIE ÉMIE,5115,505
+Emy,Emmie,meme_son,emmie,EMMIE ÉMMIE,3185,180
+Eneko,Eneko,retenue,eneko,ENEKO ENÉKO ÉNÉKO,1185,135
+Enguerrand,Enguerrand,retenue,enguerrand,ENGUERRAND,1890,60
+Enola,Enola,retenue,enola,ENOLA ÉNOLA,10465,1035
 Enora,Enora,retenue,enora,ENORA ÉNORA,16800,790
 Enzo,Enzo,retenue,enzo,ENZO,120810,2585
+Éole,Éole,retenue,eole,EOLE ÉOLE,340,40
+Éphraïm,Éphraïm,retenue,ephraim,EPHRAIM EPHRAÏM ÉPHRAÏM,810,105
+Erell,Erell,retenue,erell,ERELL ÉRELL,1620,95
+Eren,Eren,retenue,eren,EREN ÉREN,2760,540
 Éric,Éric,retenue,eric,ERIC ÉRIC,321180,160
 Éric,Erik,meme_son,erik,ERIK ÉRIK,3120,65
+Erika,Erika,retenue,erika,ERIKA ÉRIKA,10480,125
+Erika,Erica,meme_son,erica,ERICA ÉRICA,1765,55
+Erika,Ericka,meme_son,ericka,ERICKA,1340,10
+Erin,Erin,retenue,erin,ERIN ÉRIN,2555,125
+Erin,Érine,meme_son,erine,ERINE ÉRINE,3600,115
+Erin,Eryn,meme_son,eryn,ERYN ÉRYN,690,45
 Ernest,Ernest,retenue,ernest,ERNEST,54710,610
+Ernest,Erneste,meme_son,erneste,ERNESTE,135,0
+Ernestine,Ernestine,retenue,ernestine,ERNESTINE,15555,30
 Erwan,Erwan,retenue,erwan,ERWAN,40660,485
 Erwan,Erwann,meme_son,erwann,ERWANN,7645,95
+Erwin,Erwin,retenue,erwin,ERWIN,2835,50
+Erwin,Ervin,meme_son,ervin,ERVIN,515,15
+Esma,Esma,retenue,esma,ESMA ÉSMA,3885,520
+Esmée,Esmée,retenue,esmee,ESMEE ESMÉE ESMËE ÉSMÉE,5345,3435
+Esmée,Esmé,meme_son,esme,ESME ESMÉ ÉSMÉ,415,180
+Esmeralda,Esmeralda,retenue,esmeralda,ESMERALDA ESMÉRALDA,1665,120
+Espérance,Espérance,retenue,esperance,ESPERANCE ESPÉRANCE,2030,60
+Esteban,Esteban,retenue,esteban,ESTEBAN ESTEBÀN ESTÈBAN ESTÉBAN ESTÉBÀN ÉSTÉBAN,33285,1345
+Estelle,Estelle,retenue,estelle,ESTELLE,74695,285
 Esther,Esther,retenue,esther,ESTHER,19275,585
+Estrella,Estrella,retenue,estrella,ESTRELLA ESTRÉLLA,555,40
 Ethan,Ethan,retenue,ethan,ETHAN ETHÂN ETHÄN ÉTHAN ÉTHÂN,76405,5190
 Ethan,Etan,meme_son,etan,ETAN ETÂN ÉTAN,1650,25
 Étienne,Étienne,retenue,etienne,ETIENNE ÉTIENNE,86240,360
+Ettore,Ettore,retenue,ettore,ETTORE,235,25
+Eudes,Eudes,retenue,eudes,EUDES,645,10
+Eudoxie,Eudoxie,retenue,eudoxie,EUDOXIE,795,0
 Eugène,Eugène,retenue,eugene,EUGENE EUGÈNE,106810,295
 Eugénie,Eugénie,retenue,eugenie,EUGENIE EUGÈNIE EUGÉNIE,71370,415
+Eulalia,Eulalia,retenue,eulalia,EULALIA,110,0
+Eulalie,Eulalie,retenue,eulalie,EULALIE,6135,115
+Euphémie,Euphémie,retenue,euphemie,EUPHEMIE EUPHÉMIE,330,0
+Euphrasie,Euphrasie,retenue,euphrasie,EUPHRASIE,2115,0
+Eurydice,Eurydice,retenue,eurydice,EURYDICE,615,20
+Eustache,Eustache,retenue,eustache,EUSTACHE,1355,5
 Eva,Eva,retenue,eva,EVA ÈVA ÉVA,98515,6005
 Evan,Evan,retenue,evan,EVAN EVÄN ÉVAN,49395,2430
+Evan,Evann,meme_son,evann,EVANN ÉVANN,5080,200
+Évangéline,Évangéline,retenue,evangeline,EVANGELINE EVANGÉLINE ÉVANGELINE ÉVANGÉLINE,1055,75
+Évariste,Évariste,retenue,evariste,EVARISTE ÉVARISTE,1780,15
+Eve,Eve,retenue,eve,EVE ÈVE ÉVE,17235,690
+Évelyne,Évelyne,retenue,evelyne,EVELYNE ÉVELYNE,128375,55
+Évelyne,Éveline,meme_son,eveline,EVELINE ÉVELINE,17800,15
+Evy,Evy,retenue,evy,EVY ÉVY,2770,500
+Evy,Evie,meme_son,evie,EVIE ÉVIE,1100,170
+Evy,Evi,meme_son,evi,EVI ÉVI,130,20
+Ewan,Ewan,retenue,ewan,EWAN ÉWAN,6750,165
+Ewan,Ewann,meme_son,ewann,EWANN,875,25
 Ewen,Ewen,retenue,ewen,EWEN EWËN ÉWEN,14385,1325
 Ewen,Ewenn,meme_son,ewenn,EWENN ÉWENN ËWENN,2430,230
+Ézéchiel,Ézéchiel,retenue,ezechiel,EZECHIEL EZECHIËL EZÉCHIEL ÉZECHIEL ÉZÉCHIEL,2220,525
+Ezekiel,Ezekiel,retenue,ezekiel,EZEKIEL EZEKIËL EZÉKIEL ÉZEKIEL ÉZÉKIEL,2110,625
+Ezekiel,Ezequiel,meme_son,ezequiel,EZEQUIEL EZÉQUIEL ÉZÉQUIEL,775,140
+Ezekiel,Ezeckiel,meme_son,ezeckiel,EZECKIEL EZÉCKIEL ÉZECKIEL ÉZÉCKIEL,285,100
+Ezio,Ezio,retenue,ezio,EZIO EZÏO ÈZIO ÉZIO ÉZÏO,10225,3535
+Ezio,Ezyo,meme_son,ezyo,EZYO ÉZYO ËZYO,485,280
+Ezio,Ezzio,meme_son,ezzio,EZZIO,430,110
+Ezra,Ezra,retenue,ezra,EZRA ÉZRA,3655,1395
+Fabian,Fabian,retenue,fabian,FABIAN,4360,40
+Fabien,Fabien,retenue,fabien,FABIEN,110975,50
+Fabio,Fabio,retenue,fabio,FABIO FÀBIO,8810,395
+Fabrice,Fabrice,retenue,fabrice,FABRICE,134620,25
+Fabrizio,Fabrizio,retenue,fabrizio,FABRIZIO,730,10
+Fanélie,Fanélie,retenue,fanelie,FANELIE FANÉLIE,530,0
+Fanny,Fanny,retenue,fanny,FANNY,80475,145
+Fanny,Fany,meme_son,fany,FANY,2070,0
+Fanny,Fannie,meme_son,fannie,FANNIE,1180,5
+Fanta,Fanta,retenue,fanta,FANTA,3420,550
+Fantin,Fantin,retenue,fantin,FANTIN,460,0
+Farah,Farah,retenue,farah,FARAH,9860,350
+Farès,Farès,retenue,fares,FARES FARÈS FARÉS,9700,675
+Farès,Faress,meme_son,faress,FARESS,210,10
+Farid,Farid,retenue,farid,FARID,18220,60
+Fatiha,Fatiha,retenue,fatiha,FATIHA,9155,70
 Fatima,Fatima,retenue,fatima,FATIMA FÂTIMA,31025,1525
+Fatoumata,Fatoumata,retenue,fatoumata,FATOUMATA,11930,1590
+Faustin,Faustin,retenue,faustin,FAUSTIN,2620,80
+Faustine,Faustine,retenue,faustine,FAUSTINE,22020,955
+Fausto,Fausto,retenue,fausto,FAUSTO,225,5
+Félicie,Félicie,retenue,felicie,FELICIE FÉLICIE,12415,130
+Félicien,Félicien,retenue,felicien,FELICIEN FÉLICIEN,7440,75
+Félicienne,Félicienne,retenue,felicienne,FELICIENNE FÉLICIENNE,2145,0
+Félicité,Félicité,retenue,felicite,FELICITE FÉLICITÉ,4145,50
 Félix,Félix,retenue,felix,FELIX FÉLIX,53155,1580
+Ferdinand,Ferdinand,retenue,ferdinand,FERDINAND,16370,110
+Fergus,Fergus,retenue,fergus,FERGUS,55,10
 Fernand,Fernand,retenue,fernand,FERNAND,118680,50
+Fernando,Fernando,retenue,fernando,FERNANDO,4765,25
+Ferréol,Ferréol,retenue,ferreol,FERREOL FERRÉOL,505,50
+Finn,Finn,retenue,finn,FINN,330,85
+Finn,Fynn,meme_son,fynn,FYNN,30,15
+Fiona,Fiona,retenue,fiona,FIONA,11310,45
+Fiorella,Fiorella,retenue,fiorella,FIORELLA,470,10
+Firmin,Firmin,retenue,firmin,FIRMIN,8935,100
+Flavia,Flavia,retenue,flavia,FLAVIA,1365,55
+Flavian,Flavian,retenue,flavian,FLAVIAN,855,0
 Flavie,Flavie,retenue,flavie,FLAVIE,19005,160
+Flavien,Flavien,retenue,flavien,FLAVIEN,14735,65
+Flavio,Flavio,retenue,flavio,FLAVIO FLÀVIO,4020,185
 Fleur,Fleur,retenue,fleur,FLEUR,5835,280
 Flora,Flora,retenue,flora,FLORA,22190,725
+Flore,Flore,retenue,flore,FLORE,12425,220
+Florence,Florence,retenue,florence,FLORENCE,148105,45
+Florent,Florent,retenue,florent,FLORENT,69875,90
+Florentin,Florentin,retenue,florentin,FLORENTIN,7095,55
+Florentine,Florentine,retenue,florentine,FLORENTINE,4220,0
 Florian,Florian,retenue,florian,FLORIAN,127880,145
+Floriane,Floriane,retenue,floriane,FLORIANE,19675,35
+Florie,Florie,retenue,florie,FLORIE,2640,15
+Florimond,Florimond,retenue,florimond,FLORIMOND,1430,5
+Fortuné,Fortuné,retenue,fortune,FORTUNE FORTUNÉ,2845,0
+Fouad,Fouad,retenue,fouad,FOUAD,5275,35
+Foucauld,Foucauld,retenue,foucauld,FOUCAULD,895,120
+France,France,retenue,france,FRANCE,30170,100
+Francesca,Francesca,retenue,francesca,FRANCESCA,3590,95
+Francesco,Francesco,retenue,francesco,FRANCESCO,3055,85
+Francis,Francis,retenue,francis,FRANCIS FRANÇIS,166350,50
+Francisco,Francisco,retenue,francisco,FRANCISCO,7545,95
+Franck,Franck,retenue,franck,FRANCK,177730,45
+Franck,Frank,meme_son,frank,FRANK,11605,15
+Franck,Franc,meme_son,franc,FRANC,1570,0
 François,François,retenue,francois,FRANCOIS FRANÇOIS,399305,270
+Françoise,Françoise,retenue,francoise,FRANCOISE FRANÇOISE,401520,25
+Freddy,Freddy,retenue,freddy,FREDDY,16580,20
+Freddy,Fredy,meme_son,fredy,FREDY FRÉDY,2525,0
+Frédéric,Frédéric,retenue,frederic,FREDERIC FRÉDÉRIC,328270,40
+Frédéric,Frédérick,meme_son,frederick,FREDERICK FRÉDÉRICK,4865,10
 Freya,Freya,retenue,freya,FREYA FRÉYA,765,240
 Freya,Freyja,meme_son,freyja,FREYJA,335,105
+Frida,Frida,retenue,frida,FRIDA,1405,55
+Friedrich,Friedrich,retenue,friedrich,FRIEDRICH,115,0
+Fulbert,Fulbert,retenue,fulbert,FULBERT,1095,0
+Fulgence,Fulgence,retenue,fulgence,FULGENCE,190,0
 Gabin,Gabin,retenue,gabin,GABIN,54495,6200
 Gabriel,Gabriel,retenue,gabriel,GABRIEL GABRIÈL GABRIËL GABRÏEL,212285,13785
 Gabriel,Gabryel,meme_son,gabryel,GABRYEL GABRYËL,1000,125
+Gabriella,Gabriella,retenue,gabriella,GABRIELLA GABRIËLLA,4560,820
+Gabriella,Gabriela,meme_son,gabriela,GABRIELA GABRIÈLA GABRIÉLA,2640,425
 Gabrielle,Gabrielle,retenue,gabrielle,GABRIELLE GABRIËLLE,104340,2660
 Gabrielle,Gabriele,meme_son,gabriele,GABRIELE GABRIÈLE,1075,60
+Gaby,Gaby,retenue,gaby,GABY,5110,370
+Gaby,Gabi,meme_son,gabi,GABI,445,95
+Gaby,Gabie,meme_son,gabie,GABIE,435,105
+Gad,Gad,retenue,gad,GAD,405,30
 Gaël,Gaël,retenue,gael,GAEL GAÊL GAËL,36900,945
+Gaëlle,Gaëlle,retenue,gaelle,GAELLE GAÊLLE GAËLLE,60460,170
+Gaëtan,Gaëtan,retenue,gaetan,GAETAN GAÉTAN GAËTAN,54170,210
 Gaïa,Gaïa,retenue,gaia,GAIA GAÏA,3300,520
 Garance,Garance,retenue,garance,GARANCE,14240,1490
+Gareth,Gareth,retenue,gareth,GARETH,95,15
+Gary,Gary,retenue,gary,GARY,5565,60
 Gaspard,Gaspard,retenue,gaspard,GASPARD,29515,3850
 Gaspard,Gaspar,meme_son,gaspar,GASPAR,1110,65
+Gaston,Gaston,retenue,gaston,GASTON,94695,870
+Gatien,Gatien,retenue,gatien,GATIEN,3380,80
+Gauthier,Gauthier,retenue,gauthier,GAUTHIER,18035,495
+Gauthier,Gautier,meme_son,gautier,GAUTIER,8930,80
+Gédéon,Gédéon,retenue,gedeon,GEDEON GÉDÉON,630,30
+Gemma,Gemma,retenue,gemma,GEMMA,815,125
+Geneviève,Geneviève,retenue,genevieve,GENEVIEVE GENEVIÈVE,186160,20
+Gennaro,Gennaro,retenue,gennaro,GENNARO,660,120
+Geoffroy,Geoffroy,retenue,geoffroy,GEOFFROY,8970,15
+Geoffroy,Geoffroi,meme_son,geoffroi,GEOFFROI,115,0
+Geoffroy,Joffroy,meme_son,joffroy,JOFFROY,25,0
 Georges,Georges,retenue,georges,GEORGES,406550,875
+Georgette,Georgette,retenue,georgette,GEORGETTE,152865,0
+Géraud,Géraud,retenue,geraud,GERAUD GÉRAUD,2545,10
+Gerda,Gerda,retenue,gerda,GERDA,225,0
+Germain,Germain,retenue,germain,GERMAIN,33000,120
+Germaine,Germaine,retenue,germaine,GERMAINE,211020,5
+Gersende,Gersende,retenue,gersende,GERSENDE,845,0
+Gervais,Gervais,retenue,gervais,GERVAIS,5085,0
+Ghislain,Ghislain,retenue,ghislain,GHISLAIN,12260,10
+Ghislain,Guislain,meme_son,guislain,GUISLAIN,525,0
+Ghita,Ghita,retenue,ghita,GHITA,365,100
+Ghjulia,Ghjulia,retenue,ghjulia,GHJULIA,835,105
+Gianni,Gianni,retenue,gianni,GIANNI,9545,1050
+Gianni,Giani,meme_son,giani,GIANI,1085,75
+Gianni,Gianny,meme_son,gianny,GIANNY,675,110
+Gildas,Gildas,retenue,gildas,GILDAS,7995,5
+Gino,Gino,retenue,gino,GINO,6715,210
+Giorgia,Giorgia,retenue,giorgia,GIORGIA,700,380
+Giorgia,Georgia,meme_son,georgia,GEORGIA,1750,265
+Giorgio,Giorgio,retenue,giorgio,GIORGIO,600,95
+Giovanna,Giovanna,retenue,giovanna,GIOVANNA,2065,85
+Giovanni,Giovanni,retenue,giovanni,GIOVANNI,12285,540
+Giovanni,Giovanny,meme_son,giovanny,GIOVANNY,1190,60
+Giovanni,Giovani,meme_son,giovani,GIOVANI,1180,35
+Gisèle,Gisèle,retenue,gisele,GISELE GISÈLE,137400,195
 Giulia,Giulia,retenue,giulia,GIULIA GIULÏA GIÙLIA GÏULIA,21060,5035
+Giuliana,Giuliana,retenue,giuliana,GIULIANA,2095,395
+Giulio,Giulio,retenue,giulio,GIULIO,1280,305
+Glenn,Glenn,retenue,glenn,GLENN,1825,85
+Gloria,Gloria,retenue,gloria,GLORIA,4075,385
+Godefroy,Godefroy,retenue,godefroy,GODEFROY,1215,0
+Gontran,Gontran,retenue,gontran,GONTRAN,1505,0
+Gonzalo,Gonzalo,retenue,gonzalo,GONZALO,190,10
+Goran,Goran,retenue,goran,GORAN,950,10
+Goulven,Goulven,retenue,goulven,GOULVEN,1625,0
 Grace,Grace,retenue,grace,GRACE GRÂCE,4465,310
+Gratien,Gratien,retenue,gratien,GRATIEN,1595,0
+Graziella,Graziella,retenue,graziella,GRAZIELLA,7595,15
+Graziella,Graciella,meme_son,graciella,GRACIELLA,145,20
+Grégoire,Grégoire,retenue,gregoire,GREGOIRE GRÉGOIRE,27590,230
+Grégory,Grégory,retenue,gregory,GREGORY GRÉGORY,91755,65
+Grégory,Grégori,meme_son,gregori,GREGORI GRÉGORI,425,0
+Greta,Greta,retenue,greta,GRETA,355,10
+Guénolé,Guénolé,retenue,guenole,GUENOLE GUÉNOLÉ,935,10
+Guilhem,Guilhem,retenue,guilhem,GUILHEM GUILHÈM,8360,105
 Guillaume,Guillaume,retenue,guillaume,GUILLAUME,222980,160
+Guillemette,Guillemette,retenue,guillemette,GUILLEMETTE,4035,30
+Gunther,Gunther,retenue,gunther,GUNTHER,455,0
+Gurvan,Gurvan,retenue,gurvan,GURVAN,2000,5
+Gurvan,Gurvann,meme_son,gurvann,GURVANN,130,0
 Gustave,Gustave,retenue,gustave,GUSTAVE,38325,1225
+Gwenaël,Gwenaël,retenue,gwenael,GWENAEL GWENAËL GWÉNAEL GWÉNAËL,9865,55
 Gwenaëlle,Gwenaëlle,retenue,gwenaelle,GWENAELLE GWENAËLLE GWENÄELLE GWÉNAELLE GWÉNAËLLE GWËNAELLE,22945,65
+Gwendal,Gwendal,retenue,gwendal,GWENDAL,5910,20
+Gwendoline,Gwendoline,retenue,gwendoline,GWENDOLINE,20365,40
+Gwendoline,Gwendolyne,meme_son,gwendolyne,GWENDOLYNE,805,5
 Gwenn,Gwenn,retenue,gwenn,GWENN,1870,25
 Gwenn,Gwen,meme_son,gwen,GWEN,965,40
+Gwenola,Gwenola,retenue,gwenola,GWENOLA GWÉNOLA GWËNOLA,3400,0
+Hadassa,Hadassa,retenue,hadassa,HADASSA,430,75
+Hafsa,Hafsa,retenue,hafsa,HAFSA,5470,905
+Hailey,Hailey,retenue,hailey,HAILEY HAÏLEY,1825,455
+Hajar,Hajar,retenue,hajar,HAJAR HÂJAR,5510,380
+Hakim,Hakim,retenue,hakim,HAKIM,10275,220
+Halima,Halima,retenue,halima,HALIMA,6330,450
+Halina,Halina,retenue,halina,HALINA,375,25
+Hamza,Hamza,retenue,hamza,HAMZA,17270,1440
 Hana,Hana,retenue,hana,HANA HÂNA,6770,1070
 Hana,Hanaa,meme_son,hanaa,HANAA HANAÂ HANÂA,900,125
+Hanaé,Hanaé,retenue,hanae,HANAE HANAÉ HANAË,8240,880
+Hanane,Hanane,retenue,hanane,HANANE,4730,60
+Hans,Hans,retenue,hans,HANS,2215,25
+Harold,Harold,retenue,harold,HAROLD,3715,50
+Harold,Arold,meme_son,arold,AROLD,150,15
+Haroun,Haroun,retenue,haroun,HAROUN HAROÛN HÂROUN,6205,1525
+Harper,Harper,retenue,harper,HARPER,460,130
+Harry,Harry,retenue,harry,HARRY,6270,465
+Hassan,Hassan,retenue,hassan,HASSAN,5980,435
+Hassan,Hasan,meme_son,hasan,HASAN,2105,90
+Hayden,Hayden,retenue,hayden,HAYDEN HAŸDEN,6070,950
+Hazel,Hazel,retenue,hazel,HAZEL,735,245
+Heaven,Heaven,retenue,heaven,HEAVEN,810,145
 Hector,Hector,retenue,hector,HECTOR HÉCTOR,10085,1140
+Hédi,Hédi,retenue,hedi,HEDI HÈDI HÉDI,4235,265
+Heidi,Heidi,retenue,heidi,HEIDI HEÏDI,3020,95
 Hélène,Hélène,retenue,helene,HELENE HÉLÈNE,282205,450
+Helga,Helga,retenue,helga,HELGA,670,30
+Hélios,Hélios,retenue,helios,HELIOS HÉLIOS,1950,550
 Héloïse,Héloïse,retenue,heloise,HELOISE HELOÏSE HÉLOISE HÉLOÏSE,29605,1720
+Héloïse,Éloïse,meme_son,eloise,ELOISE ELOÎSE ELOÏSE ÉLOISE ÉLOÏSE,36710,1590
+Hendrix,Hendrix,retenue,hendrix,HENDRIX,155,10
 Henri,Henri,retenue,henri,HENRI,407495,1105
 Henri,Henry,meme_son,henry,HENRY,12205,260
+Henriette,Henriette,retenue,henriette,HENRIETTE,126870,10
+Henrik,Henrik,retenue,henrik,HENRIK,355,0
+Hermance,Hermance,retenue,hermance,HERMANCE,2190,30
+Hermès,Hermès,retenue,hermes,HERMES HERMÈS,370,35
+Hermine,Hermine,retenue,hermine,HERMINE,4770,95
+Hermione,Hermione,retenue,hermione,HERMIONE,890,65
+Hiba,Hiba,retenue,hiba,HIBA,2535,325
+Hicham,Hicham,retenue,hicham,HICHAM,5910,95
+Hicham,Hichem,meme_son,hichem,HICHEM,2655,25
+Hilaire,Hilaire,retenue,hilaire,HILAIRE,4785,25
+Hilda,Hilda,retenue,hilda,HILDA,1355,40
+Hina,Hina,retenue,hina,HINA,1065,255
+Hind,Hind,retenue,hind,HIND HÎND HÏND,4470,340
+Hippolyte,Hippolyte,retenue,hippolyte,HIPPOLYTE,11210,370
+Hiro,Hiro,retenue,hiro,HIRO,140,30
+Hoël,Hoël,retenue,hoel,HOEL HOËL,535,15
 Homère,Homère,retenue,homere,HOMERE,230,0
+Honoré,Honoré,retenue,honore,HONORE HONORÉ,8860,165
+Honorine,Honorine,retenue,honorine,HONORINE,8325,125
+Hope,Hope,retenue,hope,HOPE,795,255
+Horace,Horace,retenue,horace,HORACE,720,30
 Hortense,Hortense,retenue,hortense,HORTENSE,15410,1245
+Houda,Houda,retenue,houda,HOUDA,2890,70
+Hubert,Hubert,retenue,hubert,HUBERT,65955,25
 Hugo,Hugo,retenue,hugo,HUGO,156485,5340
 Hugo,Ugo,meme_son,ugo,UGO,11245,245
+Hugues,Hugues,retenue,hugues,HUGUES,25855,65
+Hyacinthe,Hyacinthe,retenue,hyacinthe,HYACINTHE,4755,65
+Iago,Iago,retenue,iago,IAGO,220,30
+Ian,Ian,retenue,ian,IAN,2135,105
+Iban,Iban,retenue,iban,IBAN,2120,55
 Ibrahim,Ibrahim,retenue,ibrahim,IBRAHIM IBRAHÎM IBRAHÏM IBRÂHIM IBRÂHÎM,26880,4820
+Ibrahima,Ibrahima,retenue,ibrahima,IBRAHIMA,4240,640
+Icare,Icare,retenue,icare,ICARE,105,15
+Ida,Ida,retenue,ida,IDA,14825,90
+Idriss,Idriss,retenue,idriss,IDRISS IDRÎSS IDRÏSS,10150,1455
+Idriss,Idris,meme_son,idris,IDRIS IDRÎS,4145,440
+Idriss,Idrys,meme_son,idrys,IDRYS,140,15
+Ignace,Ignace,retenue,ignace,IGNACE,3635,20
+Igor,Igor,retenue,igor,IGOR,3320,30
+Igor,Ygor,meme_son,ygor,YGOR,15,0
+Ilan,Ilan,retenue,ilan,ILAN,14375,505
+Ilan,Ylan,meme_son,ylan,YLAN,5850,180
+Ilan,Illan,meme_son,illan,ILLAN,2105,105
+Ilan,Ilann,meme_son,ilann,ILANN,1935,55
+Ilana,Ilana,retenue,ilana,ILANA,4245,100
+Ilana,Illana,meme_son,illana,ILLANA,460,10
+Iliana,Iliana,retenue,iliana,ILIANA,3445,155
+Iliana,Ilyana,meme_son,ilyana,ILYANA,7805,1020
+Iliana,Yliana,meme_son,yliana,YLIANA,1080,105
+Ilona,Ilona,retenue,ilona,ILONA,13695,475
+Ilona,Illona,meme_son,illona,ILLONA,1235,20
+Ilona,Hilona,meme_son,hilona,HILONA,580,160
+Ilyan,Ilyan,retenue,ilyan,ILYAN,9145,1630
+Ilyan,Ilian,meme_son,ilian,ILIAN,5825,235
+Ilyan,Ylian,meme_son,ylian,YLIAN,895,45
 Ilyès,Ilyès,retenue,ilyes,ILYES ILYÈS ILYÉS ILYËS,24430,2075
 Ilyès,Ilies,meme_son,ilies,ILIES ILIÈS ILIÉS,3755,30
 Ilyès,Eliès,meme_son,elies,ELIES ELIÈS ÉLIÈS,1710,25
+Iman,Iman,retenue,iman,IMAN,3335,135
+Imane,Imane,retenue,imane,IMANE IMÂNE,12630,440
+Imane,Imène,meme_son,imene,IMENE IMÈNE IMÉNE,4950,105
+Imane,Imen,meme_son,imen,IMEN IMÈN IMÉN,3890,140
+Imani,Imani,retenue,imani,IMANI,780,240
 Imran,Imran,retenue,imran,IMRAN IMRÀN IMRÂN IMRÄN ÎMRAN,20380,5615
+Imran,Imrane,meme_son,imrane,IMRANE IMRÂNE ÎMRANE,6235,540
+Inaya,Inaya,retenue,inaya,INAYA INAŸA INÂYA INÄYA ÏNAYA,28750,5890
+Inaya,Inayah,meme_son,inayah,INAYAH,1425,425
+Inaya,Innaya,meme_son,innaya,INNAYA,490,105
 Inès,Inès,retenue,ines,INES INÈS INÉS INÊS INËS,118460,3305
 Ingrid,Ingrid,retenue,ingrid,INGRID,27900,15
+Iphigénie,Iphigénie,retenue,iphigenie,IPHIGENIE IPHIGÉNIE,100,0
 Irène,Irène,retenue,irene,IRENE IRÈNE IRÉNÉ,84315,245
+Irina,Irina,retenue,irina,IRINA,3590,365
+Irina,Iryna,meme_son,iryna,IRYNA,245,45
 Iris,Iris,retenue,iris,IRIS IRÏS,25930,5755
+Irma,Irma,retenue,irma,IRMA,13155,40
 Isaac,Isaac,retenue,isaac,ISAAC ISAÂC ISAÄC ISÂAC ÏSAAC,29605,7820
 Isaac,Isaak,meme_son,isaak,ISAAK,950,185
+Isabella,Isabella,retenue,isabella,ISABELLA,1850,180
+Isabella,Isabela,meme_son,isabela,ISABELA,165,25
+Isabelle,Isabelle,retenue,isabelle,ISABELLE,378370,185
+Isadora,Isadora,retenue,isadora,ISADORA,715,135
+Isaiah,Isaiah,retenue,isaiah,ISAIAH ISAÏAH,4820,1880
+Isaiah,Isayah,meme_son,isayah,ISAYAH,550,210
+Isaïe,Isaïe,retenue,isaie,ISAIE ISAÏE,1170,135
+Isaline,Isaline,retenue,isaline,ISALINE,2745,75
+Isaline,Ysaline,meme_son,ysaline,YSALINE,1470,75
+Isao,Isao,retenue,isao,ISAO,755,345
+Isaure,Isaure,retenue,isaure,ISAURE,5440,790
+Isaure,Ysaure,meme_son,ysaure,YSAURE,170,10
+Isidore,Isidore,retenue,isidore,ISIDORE,6525,80
+Isis,Isis,retenue,isis,ISIS,3285,360
+Isla,Isla,retenue,isla,ISLA,165,30
 Ismaël,Ismaël,retenue,ismael,ISMAEL ISMAÉL ISMAÊL ISMAËL,28610,3825
 Ismaël,Ismail,meme_son,ismail,ISMAIL ISMAÎL ISMAÏL ISMÂÏL,11750,1990
+Ismène,Ismène,retenue,ismene,ISMENE ISMÈNE,190,0
+Issa,Issa,retenue,issa,ISSA ISSÂ ÎSSA ÎSSÂ ÏSSA,11945,2500
+Issam,Issam,retenue,issam,ISSAM ISSÂM ÏSSAM,7005,700
 Ivan,Ivan,retenue,ivan,IVAN IVÀN,10030,250
 Ivan,Yvan,meme_son,yvan,YVAN,27420,95
+Ivar,Ivar,retenue,ivar,IVAR,155,55
+Ivy,Ivy,retenue,ivy,IVY ÏVY,1600,470
+Ivy,Aivy,meme_son,aivy,AIVY AÏVY,315,95
+Iyad,Iyad,retenue,iyad,IYAD IYÂD,4595,790
+Izia,Izia,retenue,izia,IZIA IZÏA,4710,770
+Izia,Isia,meme_son,isia,ISIA ISÏA,1050,210
+Jacinthe,Jacinthe,retenue,jacinthe,JACINTHE,815,75
+Jack,Jack,retenue,jack,JACK,14470,170
+Jackson,Jackson,retenue,jackson,JACKSON,935,75
+Jacob,Jacob,retenue,jacob,JACOB,4005,460
+Jacqueline,Jacqueline,retenue,jacqueline,JACQUELINE,372425,35
 Jacques,Jacques,retenue,jacques,JACQUES,483475,435
+Jad,Jad,retenue,jad,JAD JÂD,4355,815
+Jad,Djad,meme_son,djad,DJAD,70,0
 Jade,Jade,retenue,jade,JADE JÂDE,110610,8900
+Jadwiga,Jadwiga,retenue,jadwiga,JADWIGA,320,0
+Jakub,Jakub,retenue,jakub,JAKUB,160,0
 James,James,retenue,james,JAMES,27795,1100
+Jamie,Jamie,retenue,jamie,JAMIE,745,105
+Jan,Jan,retenue,jan,JAN,1715,45
+Jane,Jane,retenue,jane,JANE,8585,150
+Jannah,Jannah,retenue,jannah,JANNAH,4115,1810
+Jannah,Jana,meme_son,jana,JANA,5355,765
+Jannah,Janna,meme_son,janna,JANNA,4715,860
+Jannah,Janah,meme_son,janah,JANAH,315,100
+Jasmine,Jasmine,retenue,jasmine,JASMINE,11430,1095
+Jason,Jason,retenue,jason,JASON,21260,205
 Jasper,Jasper,retenue,jasper,JASPER,185,25
+Javier,Javier,retenue,javier,JAVIER,890,15
+Jayden,Jayden,retenue,jayden,JAYDEN JAŸDEN,5990,1610
+Jayden,Djayden,meme_son,djayden,DJAYDEN,430,125
+Jayden,Jaiden,meme_son,jaiden,JAIDEN JAÏDEN,185,55
 Jean,Jean,retenue,jean,JEAN,1910805,1670
+Jean-Baptiste,Jean-Baptiste,retenue,jean-baptiste,JEAN-BAPTISTE,49280,105
+Jean-Pierre,Jean-Pierre,retenue,jean-pierre,JEAN-PIERRE,215420,20
 Jeanne,Jeanne,retenue,jeanne,JEANNE,567375,4780
+Jelena,Jelena,retenue,jelena,JELENA JÉLÉNA,600,50
+Jenna,Jenna,retenue,jenna,JENNA JÉNNA,8400,980
+Jenna,Jennah,meme_son,jennah,JENNAH JENNÂH,5065,1445
+Jenna,Djenna,meme_son,djenna,DJENNA DJÉNNA,1785,260
+Jenna,Djennah,meme_son,djennah,DJENNAH,615,215
+Jennifer,Jennifer,retenue,jennifer,JENNIFER JÉNNIFER,65495,35
+Jennifer,Jennyfer,meme_son,jennyfer,JENNYFER,2955,10
+Jennifer,Jenifer,meme_son,jenifer,JENIFER,1080,0
+Jens,Jens,retenue,jens,JENS,55,0
+Jérémie,Jérémie,retenue,jeremie,JEREMIE JÉREMIE JÉRÈMIE JÉRÉMIE,31665,75
+Jérémie,Jérémy,meme_son,jeremy,JEREMY JERÉMY JÉREMY JÉRÈMY JÉRÉMY,134595,140
+Jérôme,Jérôme,retenue,jerome,JEROME JERÔME JÉROME JÉRÔME JÉRÖME,208480,35
+Jessica,Jessica,retenue,jessica,JESSICA JÉSSICA,71050,110
+Jessy,Jessy,retenue,jessy,JESSY,17280,200
+Jessy,Jessie,meme_son,jessie,JESSIE,6175,40
+Jim,Jim,retenue,jim,JIM,2960,150
+Jimmy,Jimmy,retenue,jimmy,JIMMY,36175,155
+Jimmy,Jimy,meme_son,jimy,JIMY,485,5
 Joachim,Joachim,retenue,joachim,JOACHIM,15105,410
+Joan,Joan,retenue,joan,JOAN,8370,235
+Joaquim,Joaquim,retenue,joaquim,JOAQUIM,4700,155
+Jocelyn,Jocelyn,retenue,jocelyn,JOCELYN,12620,25
+Jocelyn,Josselin,meme_son,josselin,JOSSELIN,5635,25
+Jocelyn,Jocelin,meme_son,jocelin,JOCELIN,710,5
+Jodie,Jodie,retenue,jodie,JODIE,2020,105
+Jodie,Jody,meme_son,jody,JODY,910,35
+Joe,Joe,retenue,joe,JOE JOÉ JOË,2870,110
+Joël,Joël,retenue,joel,JOEL JOËL,146960,165
+Joëlle,Joëlle,retenue,joelle,JOELLE JOËLLE,93740,20
+Joey,Joey,retenue,joey,JOEY,4090,245
+Johan,Johan,retenue,johan,JOHAN,35520,420
+Johan,Yohan,meme_son,yohan,YOHAN,24950,210
+Johan,Johann,meme_son,johann,JOHANN,19525,115
+Johanna,Johanna,retenue,johanna,JOHANNA,27640,265
+Johanna,Joanna,meme_son,joanna,JOANNA,8250,165
+Johanna,Joana,meme_son,joana,JOANA,4900,215
+Johanna,Johana,meme_son,johana,JOHANA,3440,30
+John,John,retenue,john,JOHN,14540,170
+Johnny,Johnny,retenue,johnny,JOHNNY,15375,25
+Johnny,Johny,meme_son,johny,JOHNY,2195,0
+Johnny,Jonny,meme_son,jonny,JONNY,325,0
+Jolan,Jolan,retenue,jolan,JOLAN,2035,40
+Jolan,Jolann,meme_son,jolann,JOLANN,215,15
+Jolan,Jolhan,meme_son,jolhan,JOLHAN,95,5
+Jonah,Jonah,retenue,jonah,JONAH,2095,315
+Jonas,Jonas,retenue,jonas,JONAS,10025,735
+Jonathan,Jonathan,retenue,jonathan,JONATHAN,105525,215
 Jordan,Jordan,retenue,jordan,JORDAN,55580,295
+Jordi,Jordi,retenue,jordi,JORDI,1455,15
+Joris,Joris,retenue,joris,JORIS,16395,105
+José,José,retenue,jose,JOSE JOSÉ,59235,160
 Joseph,Joseph,retenue,joseph,JOSEPH,380600,2290
 Joseph,Josef,meme_son,josef,JOSEF,365,20
 Joséphine,Joséphine,retenue,josephine,JOSEPHINE JOSÉPHINE,99575,1630
+Joshua,Joshua,retenue,joshua,JOSHUA,12145,740
+Josué,Josué,retenue,josue,JOSUE JOSUÉ,4515,130
+Joy,Joy,retenue,joy,JOY,10005,1820
+Joyce,Joyce,retenue,joyce,JOYCE,5430,575
+Juan,Juan,retenue,juan,JUAN,9405,190
+Jude,Jude,retenue,jude,JUDE,2565,625
+Judicaël,Judicaël,retenue,judicael,JUDICAEL JUDICAËL,2885,30
+Judicaël,Judikaël,meme_son,judikael,JUDIKAEL JUDIKAËL,445,5
 Judith,Judith,retenue,judith,JUDITH,13875,1665
+Judy,Judy,retenue,judy,JUDY,530,90
+Judy,Judie,meme_son,judie,JUDIE,210,25
 Jules,Jules,retenue,jules,JULES,176030,9095
 Julia,Julia,retenue,julia,JULIA JÙLIA JÜLIA,82575,5420
+Julian,Julian,retenue,julian,JULIAN JULIÀN JÙLIAN JÜLIAN,19200,670
+Julian,Julyan,meme_son,julyan,JULYAN JÙLYAN JÜLYAN,1055,70
+Julian,Jullian,meme_son,jullian,JULLIAN,585,15
+Juliana,Juliana,retenue,juliana,JULIANA JÙLIANA,5460,325
+Juliane,Juliane,retenue,juliane,JULIANE,3275,15
 Julie,Julie,retenue,julie,JULIE,215495,550
 Julien,Julien,retenue,julien,JULIEN,345200,370
+Julienne,Julienne,retenue,julienne,JULIENNE,30025,15
 Juliette,Juliette,retenue,juliette,JULIETTE,175225,4560
+Juline,Juline,retenue,juline,JULINE,4095,155
+Julio,Julio,retenue,julio,JULIO JÙLIO,2530,260
 June,June,retenue,june,JUNE JÜNE,3500,985
+Junior,Junior,retenue,junior,JUNIOR,1800,160
+Justin,Justin,retenue,justin,JUSTIN,22455,465
+Justine,Justine,retenue,justine,JUSTINE,94910,500
+Kadiatou,Kadiatou,retenue,kadiatou,KADIATOU,2155,455
+Kadiatou,Kadidiatou,meme_son,kadidiatou,KADIDIATOU,805,75
+Kahina,Kahina,retenue,kahina,KAHINA KAHÏNA,4230,120
+Kai,Kai,retenue,kai,KAI KAÏ,390,145
+Kaïs,Kaïs,retenue,kais,KAIS KAÏS,21815,3245
+Kaïs,Kays,meme_son,kays,KAYS KAŸS,2090,360
+Kaïs,Qaïs,meme_son,qais,QAIS QAÏS,225,35
+Kalina,Kalina,retenue,kalina,KALINA,250,25
+Kamel,Kamel,retenue,kamel,KAMEL,13995,75
+Kamil,Kamil,retenue,kamil,KAMIL KAMÎL KAMÏL KÂMIL,5780,1040
+Karen,Karen,retenue,karen,KAREN,13940,20
 Karim,Karim,retenue,karim,KARIM,39290,370
+Karima,Karima,retenue,karima,KARIMA,11480,60
+Karine,Karine,retenue,karine,KARINE KARINÉ,121120,20
+Karine,Carine,meme_son,carine,CARINE,46070,10
+Karine,Karyne,meme_son,karyne,KARYNE,270,0
+Karl,Karl,retenue,karl,KARL,10670,210
+Karl,Carl,meme_son,carl,CARL,5620,175
 Kaspar,Kaspar,retenue,kaspar,KASPAR,10,0
 Kaspar,Caspar,meme_son,caspar,CASPAR,50,0
 Kaspar,Kasper,meme_son,kasper,KASPER,20,0
+Kassim,Kassim,retenue,kassim,KASSIM KASSÏM KÂSSIM,5520,1480
+Kassim,Qassim,meme_son,qassim,QASSIM QASSÎM QASSÏM QÂSSIM,2925,790
+Kassim,Kacim,meme_son,kacim,KACIM,260,25
+Kassim,Kasim,meme_son,kasim,KASIM,145,15
+Kate,Kate,retenue,kate,KATE,955,70
+Katell,Katell,retenue,katell,KATELL,3835,30
+Kathleen,Kathleen,retenue,kathleen,KATHLEEN,5185,30
+Katia,Katia,retenue,katia,KATIA,31145,45
+Katia,Katya,meme_son,katya,KATYA,580,15
+Kayden,Kayden,retenue,kayden,KAYDEN KAYDËN KAŸDEN,5640,2475
+Kayden,Kaiden,meme_son,kaiden,KAIDEN KAÏDEN,425,150
+Kayden,Caiden,meme_son,caiden,CAÏDEN,15,0
+Kayla,Kayla,retenue,kayla,KAYLA KAŸLA,4370,1115
+Kayla,Keyla,meme_son,keyla,KEYLA KÉYLA KËYLA,1535,280
+Kayla,Kaïla,meme_son,kaila,KAILA KAÏLA,1065,170
+Kayla,Keila,meme_son,keila,KEILA KEÏLA KÉÏLA,760,90
+Keanu,Keanu,retenue,keanu,KEANU,245,25
+Keith,Keith,retenue,keith,KEITH,220,5
+Kelly,Kelly,retenue,kelly,KELLY KÉLLY,25770,235
+Kenan,Kenan,retenue,kenan,KENAN KÉNAN KËNAN,4340,830
+Kenan,Keenan,meme_son,keenan,KEENAN,325,35
+Kenji,Kenji,retenue,kenji,KENJI KENJÏ,1725,25
+Kenny,Kenny,retenue,kenny,KENNY KÉNNY,7540,165
+Kenny,Kenni,meme_son,kenni,KENNI,5,0
 Kenza,Kenza,retenue,kenza,KENZA KÉNZA,20045,805
 Kenza,Kenzah,meme_son,kenzah,KENZAH,45,5
+Kenzo,Kenzo,retenue,kenzo,KENZO,15950,825
+Kerem,Kerem,retenue,kerem,KEREM,1180,150
+Keren,Keren,retenue,keren,KEREN KÉREN,1520,105
 Kevin,Kevin,retenue,kevin,KEVIN KÈVIN KÉVIN,167235,325
 Kevin,Kevyn,meme_son,kevyn,KEVYN KÉVYN,780,0
+Khadija,Khadija,retenue,khadija,KHADIJA KHADÎJA,10730,1185
+Khadija,Khadidja,meme_son,khadidja,KHADIDJA,2555,210
+Khadija,Kadija,meme_son,kadija,KADIJA,1070,70
+Khaled,Khaled,retenue,khaled,KHALED,3205,95
+Khalil,Khalil,retenue,khalil,KHALIL KHALÎL,4975,690
+Khalil,Kalil,meme_son,kalil,KALIL,410,50
+Kiara,Kiara,retenue,kiara,KIARA KÏARA,6615,1240
+Kiara,Kyara,meme_son,kyara,KYARA,2830,500
+Kieran,Kieran,retenue,kieran,KIERAN KIÉRAN,1290,80
 Killian,Killian,retenue,killian,KILLIAN,21960,25
 Killian,Kilian,meme_son,kilian,KILIAN,10745,50
 Killian,Kylian,meme_son,kylian,KYLIAN,31085,775
 Killian,Kyllian,meme_son,kyllian,KYLLIAN,9110,75
+Kim,Kim,retenue,kim,KIM,6610,105
+Kimberley,Kimberley,retenue,kimberley,KIMBERLEY,6860,50
+Kimberley,Kimberly,meme_son,kimberly,KIMBERLY,2225,55
+Kirsten,Kirsten,retenue,kirsten,KIRSTEN,280,0
+Klaus,Klaus,retenue,klaus,KLAUS,240,15
+Konrad,Konrad,retenue,konrad,KONRAD,220,30
+Kristina,Kristina,retenue,kristina,KRISTINA,1050,20
+Kristina,Christina,meme_son,christina,CHRISTINA,7855,60
+Kristina,Cristina,meme_son,cristina,CRISTINA,2915,20
+Kyle,Kyle,retenue,kyle,KYLE,2195,270
+Ladislas,Ladislas,retenue,ladislas,LADISLAS,1025,15
+Laetitia,Laetitia,retenue,laetitia,LAETITIA LAÉTITIA LAÊTITIA LAËTITIA,143460,105
+Lambert,Lambert,retenue,lambert,LAMBERT,2195,5
+Lamia,Lamia,retenue,lamia,LAMIA LAMÏA,4115,110
+Lamine,Lamine,retenue,lamine,LAMINE,2535,365
+Lana,Lana,retenue,lana,LANA,28060,1845
+Lana,Lahna,meme_son,lahna,LAHNA,2780,325
+Lana,Lanna,meme_son,lanna,LANNA,850,45
+Lancelot,Lancelot,retenue,lancelot,LANCELOT,1640,80
+Landry,Landry,retenue,landry,LANDRY,3775,30
+Lara,Lara,retenue,lara,LARA,12460,1085
+Lars,Lars,retenue,lars,LARS,160,10
+Laszlo,Laszlo,retenue,laszlo,LASZLO,600,50
 Laura,Laura,retenue,laura,LAURA,149380,575
 Laure,Laure,retenue,laure,LAURE,83820,210
+Lauren,Lauren,retenue,lauren,LAUREN,4075,30
+Laurène,Laurène,retenue,laurene,LAURENE LAURÈNE LAURÉNE,8840,65
+Laurène,Laurenne,meme_son,laurenne,LAURENNE,195,0
+Laurent,Laurent,retenue,laurent,LAURENT,328540,55
+Laurie,Laurie,retenue,laurie,LAURIE,29795,25
+Laurie,Laury,meme_son,laury,LAURY,5195,5
+Laurie,Lorie,meme_son,lorie,LORIE,2395,5
+Laurie,Lory,meme_son,lory,LORY,1220,10
+Laurine,Laurine,retenue,laurine,LAURINE,25330,85
+Laurine,Laureen,meme_son,laureen,LAUREEN,5085,10
+Laurine,Lauryne,meme_son,lauryne,LAURYNE,4420,20
+Lavinia,Lavinia,retenue,lavinia,LAVINIA,370,50
+Layana,Layana,retenue,layana,LAYANA LAŸANA,4780,895
+Lazare,Lazare,retenue,lazare,LAZARE LAZARÉ,3800,415
 Léa,Léa,retenue,lea,LEA LÈA LÉA LËA,217100,4125
+Léana,Léana,retenue,leana,LEANA LÈANA LÉANA LËANA,21475,1250
 Léandre,Léandre,retenue,leandre,LEANDRE LÉANDRE,21205,3605
+Leandro,Leandro,retenue,leandro,LEANDRO LÉANDRO LËANDRO,10625,1645
+Leïa,Leïa,retenue,leia,LEIA LEÏA LÉIA LÉÏA,5670,995
+Leïa,Leya,meme_son,leya,LEYA LEŸA LÈYA LÉYA LËYA,4465,1860
+Leïa,Leyah,meme_son,leyah,LEYAH LÉYAH LËYAH,505,235
+Leif,Leif,retenue,leif,LEIF LEÏF,70,30
 Leïla,Leïla,retenue,leila,LEILA LEÏLA LÉÏLA LËILA,31060,1230
 Leïla,Leyla,meme_son,leyla,LEYLA LËYLA,3860,585
 Leïla,Layla,meme_son,layla,LAYLA,2625,390
+Lélio,Lélio,retenue,lelio,LELIO LÉLIO LÉLÏO LËLIO,1550,250
 Léna,Léna,retenue,lena,LENA LÈNA LÉNA LËNA,74190,5110
+Lenaïg,Lenaïg,retenue,lenaig,LENAIG LENAÏG LÉNAIG LÉNAÏG,1655,30
+Lenny,Lenny,retenue,lenny,LENNY LÉNNY,29870,1810
+Lenny,Leny,meme_son,leny,LENY LÉNY,9890,530
+Lenny,Léni,meme_son,leni,LENI LÉNI,2310,145
+Lenny,Lennie,meme_son,lennie,LENNIE LÉNNIE,755,90
 Léo,Léo,retenue,leo,LEO LÈO LÉO LËO,135505,10860
+Léo-Paul,Léo-Paul,retenue,leo-paul,LEO-PAUL LÉO-PAUL,2205,130
+Léocadie,Léocadie,retenue,leocadie,LEOCADIE LÉOCADIE,2570,0
 Léon,Léon,retenue,leon,LEON LÉON LËON,138195,7810
+Leona,Leona,retenue,leona,LEONA LÉONA,5335,305
+Léonard,Léonard,retenue,leonard,LEONARD LÉONARD,18825,1550
+Leonardo,Leonardo,retenue,leonardo,LEONARDO LÉONARDO,2880,325
+Léonce,Léonce,retenue,leonce,LEONCE LÉONCE,9960,195
 Léonie,Léonie,retenue,leonie,LEONIE LÉONIE,71580,4455
+Léonie,Léony,meme_son,leony,LEONY LÉONY,850,90
+Leonora,Leonora,retenue,leonora,LEONORA LÉONORA,505,95
+Léonore,Léonore,retenue,leonore,LEONORE LÉONORE,4345,555
+Léonore,Léonor,meme_son,leonor,LEONOR LÉONOR,2250,265
+Léontin,Léontin,retenue,leontin,LEONTIN LÉONTIN,90,5
+Léontine,Léontine,retenue,leontine,LEONTINE LÉONTINE,24380,255
+Léopold,Léopold,retenue,leopold,LEOPOLD LÉOPOLD,18980,800
+Léopoldine,Léopoldine,retenue,leopoldine,LEOPOLDINE LÉOPOLDINE,2350,105
+Lesia,Lesia,retenue,lesia,LESIA LÉSIA,915,75
+Leslie,Leslie,retenue,leslie,LESLIE,15610,95
+Leslie,Lesly,meme_son,lesly,LESLY,2175,40
+Leslie,Lesley,meme_son,lesley,LESLEY,130,0
+Letizia,Letizia,retenue,letizia,LETIZIA LÉTIZIA,600,15
+Letizia,Leticia,meme_son,leticia,LETICIA LÉTICIA,1525,75
+Lev,Lev,retenue,lev,LEV,220,85
+Levi,Levi,retenue,levi,LEVI LÉVI,2090,505
+Levi,Lévy,meme_son,levy,LEVY LÉVY,1635,270
+Levon,Levon,retenue,levon,LEVON LÉVON,335,95
+Lewis,Lewis,retenue,lewis,LEWIS LEWÏS LÉWIS,3390,690
+Lewis,Lewys,meme_son,lewys,LEWYS,115,35
+Leyna,Leyna,retenue,leyna,LEYNA LEŸNA LÉYNA LËYNA,6740,1350
+Leyna,Leïna,meme_son,leina,LEINA LEÏNA LÉINA LÉÏNA,3610,265
 Liam,Liam,retenue,liam,LIAM LIÂM LIÄM LÎAM LÏAM,49920,7410
 Liam,Lyam,meme_son,lyam,LYAM LYÂM LYÄM,17705,3630
+Lila,Lila,retenue,lila,LILA LÏLA,19495,1840
+Lila,Lyla,meme_son,lyla,LYLA,2935,385
+Lila,Lilah,meme_son,lilah,LILAH,440,20
+Lilas,Lilas,retenue,lilas,LILAS,5070,470
+Lilia,Lilia,retenue,lilia,LILIA,13225,875
+Lilia,Lilya,meme_son,lilya,LILYA,6390,725
+Lilia,Lylia,meme_son,lylia,LYLIA,3880,330
+Lilian,Lilian,retenue,lilian,LILIAN,27245,295
+Lilian,Lylian,meme_son,lylian,LYLIAN,2005,35
+Lilian,Lillian,meme_son,lillian,LILLIAN,265,0
+Liliane,Liliane,retenue,liliane,LILIANE,112415,175
+Lilio,Lilio,retenue,lilio,LILIO,1655,300
+Lilith,Lilith,retenue,lilith,LILITH,450,110
+Lilou,Lilou,retenue,lilou,LILOU LÏLOU,46095,975
+Lilou,Lylou,meme_son,lylou,LYLOU,8995,310
+Lilwenn,Lilwenn,retenue,lilwenn,LILWENN,2275,140
+Lilwenn,Lilwen,meme_son,lilwen,LILWEN,405,10
 Lily,Lily,retenue,lily,LILY,24605,1950
 Lily,Lili,meme_son,lili,LILI,7450,285
 Lily,Lilly,meme_son,lilly,LILLY,5110,160
 Lily,Lilie,meme_son,lilie,LILIE,2690,95
+Lily-Rose,Lily-Rose,retenue,lily-rose,LILY-ROSE,7120,580
 Lina,Lina,retenue,lina,LINA LINÂ LÎNA LÏNA,74840,5785
 Lina,Lyna,meme_son,lyna,LYNA,17830,2535
 Lina,Leena,meme_son,leena,LEENA LÉENA,955,60
+Line,Line,retenue,line,LINE,15145,580
+Line,Lyne,meme_son,lyne,LYNE,3800,430
+Linnea,Linnea,retenue,linnea,LINNEA LINNÉA,50,10
+Lino,Lino,retenue,lino,LINO LÏNO,8840,1480
+Lior,Lior,retenue,lior,LIOR LÏOR,1400,405
+Lior,Lyor,meme_son,lyor,LYOR,170,60
+Liora,Liora,retenue,liora,LIORA,865,100
+Lisa,Lisa,retenue,lisa,LISA,70270,1190
+Lisandro,Lisandro,retenue,lisandro,LISANDRO,3635,475
+Lisandro,Lissandro,meme_son,lissandro,LISSANDRO,1765,315
+Lisandro,Lysandro,meme_son,lysandro,LYSANDRO,505,140
+Lisandru,Lisandru,retenue,lisandru,LISANDRU LISANDRÙ,1115,85
+Lise,Lise,retenue,lise,LISE,39505,1635
+Liselotte,Liselotte,retenue,liselotte,LISELOTTE,675,0
+Lisette,Lisette,retenue,lisette,LISETTE,4530,15
+Lisette,Lizette,meme_son,lizette,LIZETTE,5,0
+Lison,Lison,retenue,lison,LISON,13395,1240
+Lison,Lyson,meme_son,lyson,LYSON,635,65
 Liv,Liv,retenue,liv,LIV,4085,1245
 Livia,Livia,retenue,livia,LIVIA LIVÏA LÏVIA,13050,2415
 Livia,Lyvia,meme_son,lyvia,LYVIA,1825,320
 Livio,Livio,retenue,livio,LIVIO LÏVIO,9555,2220
+Livio,Lyvio,meme_son,lyvio,LYVIO,1010,375
+Loan,Loan,retenue,loan,LOAN LOÀN LOÄN,16965,1810
+Loan,Lohan,meme_son,lohan,LOHAN,6260,370
+Loan,Loann,meme_son,loann,LOANN,4910,895
+Loan,Lohann,meme_son,lohann,LOHANN,1455,80
+Loane,Loane,retenue,loane,LOANE,10630,140
+Loane,Loanne,meme_son,loanne,LOANNE,2400,30
+Loane,Lohane,meme_son,lohane,LOHANE,375,5
 Logan,Logan,retenue,logan,LOGAN,18080,1405
 Loïc,Loïc,retenue,loic,LOIC LOÏC,106830,240
+Loïs,Loïs,retenue,lois,LOIS LOÏS,12920,1045
 Lola,Lola,retenue,lola,LOLA LÔLA,78360,3010
+Loreleï,Loreleï,retenue,lorelei,LORELEI LORELEÏ LORÉLEÏ,2220,55
+Lorena,Lorena,retenue,lorena,LORENA LORÈNA LORÉNA,4455,190
 Lorenzo,Lorenzo,retenue,lorenzo,LORENZO,28890,975
+Loris,Loris,retenue,loris,LORIS LORÏS,16105,475
+Loris,Lorys,meme_son,lorys,LORYS,1800,90
+Loris,Lorris,meme_son,lorris,LORRIS,660,0
+Lorraine,Lorraine,retenue,lorraine,LORRAINE,4360,20
+Lorraine,Loraine,meme_son,loraine,LORAINE,585,0
+Lothaire,Lothaire,retenue,lothaire,LOTHAIRE,485,15
 Lou,Lou,retenue,lou,LOU LOÙ LOÜ,59400,6610
 Lou,Loo,meme_son,loo,LOO,40,0
+Louane,Louane,retenue,louane,LOUANE,25235,570
+Louane,Lou-Anne,meme_son,lou-anne,LOU-ANNE,7655,55
+Louane,Lou-Ann,meme_son,lou-ann,LOU-ANN,6520,30
+Louane,Louanne,meme_son,louanne,LOUANNE,5010,55
+Louane,Louann,meme_son,louann,LOUANN,3185,20
+Loubna,Loubna,retenue,loubna,LOUBNA,4585,100
 Louis,Louis,retenue,louis,LOUIS LOUÏS,542270,9945
+Louisa,Louisa,retenue,louisa,LOUISA LOUÏSA,20615,1245
 Louise,Louise,retenue,louise,LOUISE LOUÏSE,287960,9400
+Louisette,Louisette,retenue,louisette,LOUISETTE,20155,10
 Louison,Louison,retenue,louison,LOUISON,13215,1810
+Louka,Louka,retenue,louka,LOUKA LOÜKA,14945,1035
+Louka,Louca,meme_son,louca,LOUCA,3620,175
 Louna,Louna,retenue,louna,LOUNA LOÙNA LOÜNA,41675,2360
 Loup,Loup,retenue,loup,LOUP,3315,485
+Louve,Louve,retenue,louve,LOUVE,765,155
+Lowen,Lowen,retenue,lowen,LOWEN LOWËN LÖWEN,1695,640
+Lowen,Lowenn,meme_son,lowenn,LOWENN LOWËNN,260,120
+Lubin,Lubin,retenue,lubin,LUBIN,4250,250
+Luc,Luc,retenue,luc,LUC,65560,160
+Luc,Luck,meme_son,luck,LUCK,165,0
 Lucas,Lucas,retenue,lucas,LUCAS LÙCAS,188095,6370
 Lucas,Luca,meme_son,luca,LUCA LÙCA,17485,1040
 Lucas,Luka,meme_son,luka,LUKA LÙKA LÜKA,11665,670
+Lucas,Lukas,meme_son,lukas,LUKAS LÙKAS LÜKAS,9645,235
 Luce,Luce,retenue,luce,LUCE LUCÉ,9340,420
+Lucette,Lucette,retenue,lucette,LUCETTE,69880,10
+Lucia,Lucia,retenue,lucia,LUCIA LUCÏA LÙCIA,10220,955
+Luciana,Luciana,retenue,luciana,LUCIANA LÙCIANA,1910,225
+Luciano,Luciano,retenue,luciano,LUCIANO,3340,290
 Lucie,Lucie,retenue,lucie,LUCIE,212065,3115
+Lucie,Lucy,meme_son,lucy,LUCY,9505,570
 Lucien,Lucien,retenue,lucien,LUCIEN,219700,2125
 Lucienne,Lucienne,retenue,lucienne,LUCIENNE,170630,15
 Lucile,Lucile,retenue,lucile,LUCILE,37810,375
+Lucile,Lucille,meme_son,lucille,LUCILLE,9390,70
+Lucio,Lucio,retenue,lucio,LUCIO LÙCIO,755,145
+Lucius,Lucius,retenue,lucius,LUCIUS,120,10
+Ludivine,Ludivine,retenue,ludivine,LUDIVINE,42100,75
+Ludmilla,Ludmilla,retenue,ludmilla,LUDMILLA,1525,5
+Ludmilla,Ludmila,meme_son,ludmila,LUDMILA,1175,25
+Ludovic,Ludovic,retenue,ludovic,LUDOVIC,127210,35
+Ludovica,Ludovica,retenue,ludovica,LUDOVICA,70,5
+Ludwig,Ludwig,retenue,ludwig,LUDWIG,3385,25
+Luis,Luis,retenue,luis,LUIS LUÏS LÙIS,10290,535
+Luisa,Luisa,retenue,luisa,LUISA,2370,185
 Luna,Luna,retenue,luna,LUNA LUNÄ LÙNA LÛNA LÜNA,33260,4445
+Luz,Luz,retenue,luz,LUZ,715,120
+Lya,Lya,retenue,lya,LYA LYÄ LŸA,15885,2770
+Lya,Lia,meme_son,lia,LIA LÏA,6555,810
+Lya,Liya,meme_son,liya,LIYA LÏYA,4330,705
+Lya,Lyah,meme_son,lyah,LYAH LYÄH,2215,310
+Lyana,Lyana,retenue,lyana,LYANA LYÄNA,11760,2765
+Lyana,Liana,meme_son,liana,LIANA LÏANA,4395,640
+Lyana,Lyanna,meme_son,lyanna,LYANNA,2745,640
+Lyana,Liyana,meme_son,liyana,LIYANA LÏYANA,1210,430
+Lydia,Lydia,retenue,lydia,LYDIA,32235,295
+Lydia,Lidia,meme_son,lidia,LIDIA,2235,30
+Lydie,Lydie,retenue,lydie,LYDIE,63410,60
+Lydie,Lidy,meme_son,lidy,LIDY,295,0
+Lyra,Lyra,retenue,lyra,LYRA,605,175
+Lysandre,Lysandre,retenue,lysandre,LYSANDRE,2090,225
+Macéo,Macéo,retenue,maceo,MACEO MACÉO,2165,110
+Maddie,Maddie,retenue,maddie,MADDIE MADDÏE,1985,410
+Maddie,Maddy,meme_son,maddy,MADDY,4965,1110
 Madeleine,Madeleine,retenue,madeleine,MADELEINE,306930,1220
+Madeline,Madeline,retenue,madeline,MADELINE,4105,200
+Madison,Madison,retenue,madison,MADISON,5175,115
 Maé,Maé,retenue,mae,MAE MAÉ MAË,16470,3165
 Maé,Mahé,meme_son,mahe,MAHE MAHÉ MAHË,15075,2850
 Maël,Maël,retenue,mael,MAEL MAÉL MAÊL MAËL,81205,9280
+Maëlan,Maëlan,retenue,maelan,MAELAN MAÉLAN MAËLAN,3350,730
+Maëlle,Maëlle,retenue,maelle,MAELLE MAËLLE,36080,1135
 Maëlys,Maëlys,retenue,maelys,MAELYS MAÉLYS MAÊLYS MAËLYS,47550,1470
 Maëlys,Maëlis,meme_son,maelis,MAELIS MAÉLIS MAËLIS,2200,25
+Maëva,Maëva,retenue,maeva,MAEVA MAÈVA MAÉVA MAÊVA MAËVA,58945,575
+Maeve,Maeve,retenue,maeve,MAEVE MAÈVE MAËVE MAËVÉ,705,175
+Magali,Magali,retenue,magali,MAGALI,74170,10
+Magali,Magalie,meme_son,magalie,MAGALIE,25795,10
+Magali,Magaly,meme_son,magaly,MAGALY,2600,0
+Maggie,Maggie,retenue,maggie,MAGGIE,535,115
 Magnus,Magnus,retenue,magnus,MAGNUS,125,30
 Magnus,Magnuss,meme_son,magnuss,,0,0
+Maha,Maha,retenue,maha,MAHA,830,65
+Mahaut,Mahaut,retenue,mahaut,MAHAUT,2730,545
+Mahaut,Mahault,meme_son,mahault,MAHAULT,1155,200
+Mahaut,Mahaud,meme_son,mahaud,MAHAUD,40,0
+Maïmouna,Maïmouna,retenue,maimouna,MAIMOUNA MAÏMOUNA,4525,610
+Maïmouna,Maymouna,meme_son,maymouna,MAYMOUNA,505,80
+Maïna,Maïna,retenue,maina,MAINA MAÏNA,4880,755
+Maisie,Maisie,retenue,maisie,MAISIE MAÏSIE,70,30
+Maïssa,Maïssa,retenue,maissa,MAISSA MAÏSSA,13425,885
+Maïssa,Mayssa,meme_son,mayssa,MAYSSA,5545,485
+Maïssa,Meissa,meme_son,meissa,MEISSA MEÏSSA MÉISSA MÉÏSSA,1870,65
+Maïté,Maïté,retenue,maite,MAITE MAITÉ MAITÊ MAÏTE MAÏTÉ,7220,35
 Maïwenn,Maïwenn,retenue,maiwenn,MAIWENN MAÏWENN,9370,480
 Maïwenn,Maïwen,meme_son,maiwen,MAIWEN MAÏWEN,2175,120
+Maïwenn,Maywenn,meme_son,maywenn,MAYWENN,215,25
+Malcolm,Malcolm,retenue,malcolm,MALCOLM,1625,50
+Malia,Malia,retenue,malia,MALIA MALÏA,4305,970
+Malik,Malik,retenue,malik,MALIK MÂLIK,13345,755
+Malik,Malick,meme_son,malick,MALICK,2020,215
+Malika,Malika,retenue,malika,MALIKA,24140,335
 Malo,Malo,retenue,malo,MALO MALÔ MÂLO,28020,5160
 Malo,Mahlo,meme_son,mahlo,MAHLO,15,0
+Maloé,Maloé,retenue,maloe,MALOE MALOÉ MALOË,2460,770
+Maloé,Malohé,meme_son,malohe,MALOHE MALOHÉ MALOHË,80,20
+Malone,Malone,retenue,malone,MALONE MALÔNE MALÖNE,9340,1140
+Malone,Malonn,meme_son,malonn,MALONN,1550,225
+Malone,Malonne,meme_son,malonne,MALONNE,130,20
+Malou,Malou,retenue,malou,MALOU,1645,65
+Mamadou,Mamadou,retenue,mamadou,MAMADOU,8590,955
+Mamadou,Mahamadou,meme_son,mahamadou,MAHAMADOU,3470,205
+Manel,Manel,retenue,manel,MANEL MANÈL MANËL,14080,1295
+Manel,Manelle,meme_son,manelle,MANELLE MANËLLE,2695,120
+Manel,Manal,meme_son,manal,MANAL MANÂL,1920,80
+Manoa,Manoa,retenue,manoa,MANOA MANÖA,3135,625
+Manoa,Manoah,meme_son,manoah,MANOAH,1305,135
+Manoé,Manoé,retenue,manoe,MANOE MANOÉ MANOË,4220,1115
 Manon,Manon,retenue,manon,MANON,174035,1665
+Manuel,Manuel,retenue,manuel,MANUEL,36725,100
+Manuela,Manuela,retenue,manuela,MANUELA MANUÉLA,9560,65
+Manuela,Manuella,meme_son,manuella,MANUELLA,8545,50
+Marc,Marc,retenue,marc,MARC,238510,430
+Marc,Mark,meme_son,mark,MARK,2285,140
+Marc,Marck,meme_son,marck,MARCK,145,0
+Marc-Antoine,Marc-Antoine,retenue,marc-antoine,MARC-ANTOINE,5470,35
 Marceau,Marceau,retenue,marceau,MARCEAU,36845,6655
 Marcel,Marcel,retenue,marcel,MARCEL,471285,1665
+Marcelin,Marcelin,retenue,marcelin,MARCELIN,3945,90
+Marcelin,Marcellin,meme_son,marcellin,MARCELLIN,3430,30
+Marceline,Marceline,retenue,marceline,MARCELINE,8260,60
+Marcelle,Marcelle,retenue,marcelle,MARCELLE,229305,50
 Marco,Marco,retenue,marco,MARCO,8470,265
 Marco,Marko,meme_son,marko,MARKO,935,40
+Marcus,Marcus,retenue,marcus,MARCUS,5220,750
+Marek,Marek,retenue,marek,MAREK,575,25
+Margaret,Margaret,retenue,margaret,MARGARET,3055,55
 Margaux,Margaux,retenue,margaux,MARGAUX,66020,2565
 Margaux,Margot,meme_son,margot,MARGOT,51130,2750
 Marguerite,Marguerite,retenue,marguerite,MARGUERITE,271560,250
+Maria,Maria,retenue,maria,MARIA MARÏA,144240,2345
+Maria,Mariya,meme_son,mariya,MARIYA,1405,305
+Maria,Marya,meme_son,marya,MARYA MÂRYA,1005,140
+Mariama,Mariama,retenue,mariama,MARIAMA,3915,620
+Mariame,Mariame,retenue,mariame,MARIAME,3110,435
+Mariame,Maryame,meme_son,maryame,MARYAME,505,30
+Mariana,Mariana,retenue,mariana,MARIANA,2265,140
+Mariana,Marianna,meme_son,marianna,MARIANNA,1205,35
+Marianne,Marianne,retenue,marianne,MARIANNE,39945,250
+Marianne,Mariane,meme_son,mariane,MARIANE,2355,20
+Marianne,Maryanne,meme_son,maryanne,MARYANNE,190,0
 Marie,Marie,retenue,marie,MARIE,2256975,1640
+Marie-Lou,Marie-Lou,retenue,marie-lou,MARIE-LOU,3315,85
+Marie-Louise,Marie-Louise,retenue,marie-louise,MARIE-LOUISE,48975,45
+Marielle,Marielle,retenue,marielle,MARIELLE,16845,40
+Mariette,Mariette,retenue,mariette,MARIETTE,10780,10
+Marilou,Marilou,retenue,marilou,MARILOU,6070,225
+Marilou,Marylou,meme_son,marylou,MARYLOU,5470,155
+Marilou,Mary-Lou,meme_son,mary-lou,MARY-LOU,310,5
+Marin,Marin,retenue,marin,MARIN,13345,2060
+Marina,Marina,retenue,marina,MARINA,44545,150
 Marine,Marine,retenue,marine,MARINE,119050,110
+Marinette,Marinette,retenue,marinette,MARINETTE,17405,0
+Mario,Mario,retenue,mario,MARIO,16815,115
 Marion,Marion,retenue,marion,MARION,125645,195
+Marisol,Marisol,retenue,marisol,MARISOL,310,15
 Marius,Marius,retenue,marius,MARIUS,92330,4745
+Marjolaine,Marjolaine,retenue,marjolaine,MARJOLAINE,5160,0
+Marjorie,Marjorie,retenue,marjorie,MARJORIE,30080,20
+Marlène,Marlène,retenue,marlene,MARLENE MARLÈNE,32295,25
+Marley,Marley,retenue,marley,MARLEY,6055,725
+Marley,Marlay,meme_son,marlay,MARLAY,135,15
+Marlo,Marlo,retenue,marlo,MARLO,500,150
+Marlon,Marlon,retenue,marlon,MARLON,4600,410
+Martha,Martha,retenue,martha,MARTHA,2875,135
+Martha,Marta,meme_son,marta,MARTA,1240,165
+Marthe,Marthe,retenue,marthe,MARTHE,122980,130
+Martial,Martial,retenue,martial,MARTIAL,36860,75
 Martin,Martin,retenue,martin,MARTIN,73180,4055
+Martina,Martina,retenue,martina,MARTINA,740,35
+Marvin,Marvin,retenue,marvin,MARVIN,12255,160
+Marvin,Marvyn,meme_son,marvyn,MARVYN,1850,45
+Marvin,Marwin,meme_son,marwin,MARWIN,435,0
+Marwa,Marwa,retenue,marwa,MARWA,8455,600
+Marwa,Maroua,meme_son,maroua,MAROUA,1030,20
+Marwan,Marwan,retenue,marwan,MARWAN,8070,375
+Marwan,Marwane,meme_son,marwane,MARWANE,3430,60
+Marwan,Marouane,meme_son,marouane,MAROUANE,2950,35
+Maryam,Maryam,retenue,maryam,MARYAM,12060,1835
+Maryam,Mariam,meme_son,mariam,MARIAM,11990,1635
+Masha,Masha,retenue,masha,MASHA,360,75
+Massimo,Massimo,retenue,massimo,MASSIMO,1190,140
+Massinissa,Massinissa,retenue,massinissa,MASSINISSA,880,40
 Mathéo,Mathéo,retenue,matheo,MATHEO MATHÈO MATHÉO MATHËO,60460,2510
 Mathéo,Matéo,meme_son,mateo,MATEO MATÉO MATËO,22725,1525
 Mathéo,Matteo,meme_son,matteo,MATTEO MATTÉO MATTËO,44230,2705
+Mathias,Mathias,retenue,mathias,MATHIAS,40875,1040
+Mathias,Matthias,meme_son,matthias,MATTHIAS,15780,235
+Mathias,Matias,meme_son,matias,MATIAS,2650,240
 Mathieu,Mathieu,retenue,mathieu,MATHIEU,152855,405
 Mathieu,Matthieu,meme_son,matthieu,MATTHIEU,82425,355
+Mathilda,Mathilda,retenue,mathilda,MATHILDA,4100,135
+Mathilda,Matilda,meme_son,matilda,MATILDA,1245,135
 Mathilde,Mathilde,retenue,mathilde,MATHILDE,146870,1430
 Mathilde,Matilde,meme_son,matilde,MATILDE,1705,120
+Mathilde,Mathylde,meme_son,mathylde,MATHYLDE,425,5
 Mathis,Mathis,retenue,mathis,MATHIS MATHÏS,90780,3760
 Mathis,Mathys,meme_son,mathys,MATHYS,29365,1015
 Mathis,Matis,meme_son,matis,MATIS MATÏS,6680,175
 Mathis,Matisse,meme_son,matisse,MATISSE,3085,155
 Mathis,Matys,meme_son,matys,MATYS,3915,100
 Mathis,Matthis,meme_son,matthis,MATTHIS,3045,40
+Mathis,Mattis,meme_son,mattis,MATTIS,2385,55
+Mathis,Matthys,meme_son,matthys,MATTHYS,910,15
+Mathurin,Mathurin,retenue,mathurin,MATHURIN,6000,45
+Matt,Matt,retenue,matt,MATT,2960,120
+Matteu,Matteu,retenue,matteu,MATTEU,250,30
+Matthew,Matthew,retenue,matthew,MATTHEW,4860,245
+Mattia,Mattia,retenue,mattia,MATTIA MATTÏA,3400,1460
+Maud,Maud,retenue,maud,MAUD,37940,160
+Maud,Maude,meme_son,maude,MAUDE,5500,55
+Maureen,Maureen,retenue,maureen,MAUREEN,8135,45
+Maurice,Maurice,retenue,maurice,MAURICE,337715,70
+Max,Max,retenue,max,MAX,40620,465
 Maxence,Maxence,retenue,maxence,MAXENCE,66185,2225
 Maxime,Maxime,retenue,maxime,MAXIME,226120,1845
 Maxime,Maxim,meme_son,maxim,MAXIM,3045,80
 Maximilien,Maximilien,retenue,maximilien,MAXIMILIEN,12330,260
+Maximin,Maximin,retenue,maximin,MAXIMIN,4175,15
+Maximus,Maximus,retenue,maximus,MAXIMUS,60,5
+Maxine,Maxine,retenue,maxine,MAXINE,5225,1335
+May,May,retenue,may,MAY MÂY,1450,110
 Maya,Maya,retenue,maya,MAYA,18550,2120
 Maya,Maïa,meme_son,maia,MAIA MAÏA,8565,990
 Maya,Mayah,meme_son,mayah,MAYAH,120,25
+Mayeul,Mayeul,retenue,mayeul,MAYEUL,2810,285
+Mayeul,Maïeul,meme_son,maieul,MAIEUL MAÏEUL,210,25
+Mayeul,Mayeule,meme_son,mayeule,MAYEULE,20,0
+Maylis,Maylis,retenue,maylis,MAYLIS MAYLÏS MAŸLIS,7460,145
+Maylis,Maïlys,meme_son,mailys,MAILYS MAÏLYS,11195,100
+Maylis,Maylys,meme_son,maylys,MAYLYS,75,0
+Médéric,Médéric,retenue,mederic,MEDERIC MÉDERIC MÉDÉRIC,3255,10
+Médéric,Médérick,meme_son,mederick,MEDERICK MÉDÉRICK,525,0
 Mehdi,Mehdi,retenue,mehdi,MEHDI MÉHDI,46825,635
 Mehdi,Medhi,meme_son,medhi,MEDHI MÉDHI,3845,15
 Mehdi,Mehdy,meme_son,mehdy,MEHDY,2205,15
+Mélanie,Mélanie,retenue,melanie,MELANIE MÉLANIE,133925,135
 Melchior,Melchior,retenue,melchior,MELCHIOR,1470,165
+Mélia,Mélia,retenue,melia,MELIA MELÏA MÉLIA MÉLÏA MËLIA,4895,625
+Mélina,Mélina,retenue,melina,MELINA MÈLINA MÉLINA,32245,1190
+Mélina,Mélyna,meme_son,melyna,MELYNA MÉLYNA MËLYNA,3865,225
+Méline,Méline,retenue,meline,MELINE MÈLINE MÉLINE MÉLINÉ,15375,495
+Mélisande,Mélisande,retenue,melisande,MELISANDE MÉLISANDE,1305,5
+Mélissa,Mélissa,retenue,melissa,MELISSA MÉLISSA,69740,775
+Mélissa,Melisa,meme_son,melisa,MELISA MÉLISA,2030,65
+Mélissa,Mélyssa,meme_son,melyssa,MELYSSA MÉLYSSA,2020,20
+Mélodie,Mélodie,retenue,melodie,MELODIE MÉLODIE,14545,290
+Mélodie,Mélody,meme_son,melody,MELODY MÉLODY,10700,245
+Mélusine,Mélusine,retenue,melusine,MELUSINE MÉLUSINE,1265,75
+Melvin,Melvin,retenue,melvin,MELVIN MÉLVIN,11365,160
+Melvin,Melvyn,meme_son,melvyn,MELVYN MÉLVYN,5285,120
+Melvin,Melwin,meme_son,melwin,MELWIN,150,0
+Menahem,Menahem,retenue,menahem,MENAHEM MÉNAHEM,515,45
+Mercedes,Mercedes,retenue,mercedes,MERCEDES MERCÉDES MERCÉDÈS,4470,5
+Merlin,Merlin,retenue,merlin,MERLIN,2560,185
+Meryem,Meryem,retenue,meryem,MERYEM MÉRYEM,4875,550
+Meryem,Mériem,meme_son,meriem,MERIEM MÉRIEM,6475,295
+Meryem,Meriam,meme_son,meriam,MERIAM MÉRIAM,1650,65
+Meryl,Meryl,retenue,meryl,MERYL MÉRYL,3775,260
+Mewen,Mewen,retenue,mewen,MEWEN MÉWEN MËWEN,1580,125
 Mia,Mia,retenue,mia,MIA MIÀ MÏA,29700,6085
 Mia,Mya,meme_son,mya,MYA MYÄ MŸA,14360,2470
+Michael,Michael,retenue,michael,MICHAEL MICHAËL MICHÄEL,90590,265
+Michael,Mickaël,meme_son,mickael,MICKAEL MICKAÈL MICKAÊL MICKAËL MICKÄEL,123225,330
+Michael,Mikaël,meme_son,mikael,MIKAEL MIKAËL,20035,165
+Michel,Michel,retenue,michel,MICHEL,820690,185
+Michèle,Michèle,retenue,michele,MICHELE MICHÈLE,180395,35
+Michèle,Michelle,meme_son,michelle,MICHELLE MICHÈLLE,122290,100
+Miguel,Miguel,retenue,miguel,MIGUEL MIGUËL MIGÜEL,14980,325
+Mike,Mike,retenue,mike,MIKE,8805,125
+Mikhaïl,Mikhaïl,retenue,mikhail,MIKHAIL MIKHAÏL,365,70
+Mikhaïl,Mikail,meme_son,mikail,MIKAIL MIKAÎL MIKAÏL MIKÂIL MIKÂÏL,3480,235
 Mila,Mila,retenue,mila,MILA MILÀ MÏLA,32405,2735
 Mila,Myla,meme_son,myla,MYLA,4865,570
+Milan,Milan,retenue,milan,MILAN MILÀN MILÄN MÎLAN,15295,1990
+Milan,Mylan,meme_son,mylan,MYLAN MYLÀN,6690,1305
+Milan,Milann,meme_son,milann,MILANN MILÀNN MILÄNN,4380,1270
+Milan,Mylann,meme_son,mylann,MYLANN MYLÄNN,2960,790
+Milana,Milana,retenue,milana,MILANA,1450,225
+Milana,Mylana,meme_son,mylana,MYLANA,475,60
+Milena,Milena,retenue,milena,MILENA MILÈNA MILÉNA,4445,395
+Milena,Mylena,meme_son,mylena,MYLENA MYLÈNA MYLÉNA MYLËNA,1500,155
+Millie,Millie,retenue,millie,MILLIE,555,120
 Milo,Milo,retenue,milo,MILO MÏLO,17700,3380
 Milo,Mylo,meme_son,mylo,MYLO,1320,375
+Milos,Milos,retenue,milos,MILOS,315,15
+Milton,Milton,retenue,milton,MILTON,95,5
+Mina,Mina,retenue,mina,MINA MÏNA,7670,520
+Mirabelle,Mirabelle,retenue,mirabelle,MIRABELLE,390,45
+Mireille,Mireille,retenue,mireille,MIREILLE,129905,20
+Mirella,Mirella,retenue,mirella,MIRELLA,2240,20
+Mirko,Mirko,retenue,mirko,MIRKO,405,35
+Misha,Misha,retenue,misha,MISHA,400,80
+Misha,Micha,meme_son,micha,MICHA,225,15
+Moana,Moana,retenue,moana,MOANA MOÄNA,1220,185
 Mohamed,Mohamed,retenue,mohamed,MOHAMED,101905,5925
 Mohamed,Mohammed,meme_son,mohammed,MOHAMMED,12050,965
 Mohamed,Mohamad,meme_son,mohamad,MOHAMAD,810,115
 Mohamed,Muhammad,meme_son,muhammad,MUHAMMAD MÛHAMMAD,2290,620
 Mohamed,Mohammad,meme_son,mohammad,MOHAMMAD,2350,360
+Mohamed,Mouhamed,meme_son,mouhamed,MOUHAMED,2625,535
+Mohamed,Mouhamad,meme_son,mouhamad,MOUHAMAD,560,125
+Moïra,Moïra,retenue,moira,MOIRA MOÏRA,1330,205
 Moïse,Moïse,retenue,moise,MOISE MOÏSE,12925,180
+Molly,Molly,retenue,molly,MOLLY,1705,170
+Mona,Mona,retenue,mona,MONA,6840,785
+Monica,Monica,retenue,monica,MONICA,2775,105
 Morgan,Morgan,retenue,morgan,MORGAN,33680,350
 Morgane,Morgane,retenue,morgane,MORGANE,75575,230
+Mounir,Mounir,retenue,mounir,MOUNIR,6145,70
+Mourad,Mourad,retenue,mourad,MOURAD,8340,80
+Moussa,Moussa,retenue,moussa,MOUSSA,12885,1500
+Muriel,Muriel,retenue,muriel,MURIEL,70995,5
 Myriam,Myriam,retenue,myriam,MYRIAM,99710,665
 Myriam,Miriam,meme_son,miriam,MIRIAM,1875,125
+Myrtille,Myrtille,retenue,myrtille,MYRTILLE,1855,50
+Nabil,Nabil,retenue,nabil,NABIL,12975,195
+Nabila,Nabila,retenue,nabila,NABILA,3315,35
+Nadège,Nadège,retenue,nadege,NADEGE NADÈGE NADÉGE,48565,10
+Nadia,Nadia,retenue,nadia,NADIA,74515,190
+Nadine,Nadine,retenue,nadine,NADINE,131775,180
 Naël,Naël,retenue,nael,NAEL NAÈL NAÉL NAÊL NAËL NÄEL,34150,5620
 Naël,Nahel,meme_son,nahel,NAHEL NAHËL,5505,800
+Naëlle,Naëlle,retenue,naelle,NAELLE NAËLLE,6550,330
+Nahil,Nahil,retenue,nahil,NAHIL NAHÎL NAHÏL NÂHIL,9085,1645
+Naïa,Naïa,retenue,naia,NAIA NAÏA,3655,570
+Naïa,Naya,meme_son,naya,NAYA,5025,975
+Naïa,Nahia,meme_son,nahia,NAHIA NAHÏA,1375,130
+Naïla,Naïla,retenue,naila,NAILA NAÏLA,7745,975
+Naïla,Nayla,meme_son,nayla,NAYLA,4630,880
+Naïm,Naïm,retenue,naim,NAIM NAÎM NAÏM,17000,2770
+Naïm,Nahim,meme_son,nahim,NAHIM NAHÎM NAHÏM,955,135
+Naïma,Naïma,retenue,naima,NAIMA NAÏMA,10200,250
+Nancy,Nancy,retenue,nancy,NANCY,9635,45
+Nans,Nans,retenue,nans,NANS,1975,105
 Naomi,Naomi,retenue,naomi,NAOMI,10370,815
 Naomi,Naomy,meme_son,naomy,NAOMY NAÖMY,1745,95
+Naomi,Naomie,meme_son,naomie,NAOMIE NAOMÏE,8570,400
+Naor,Naor,retenue,naor,NAOR,300,90
+Narcisse,Narcisse,retenue,narcisse,NARCISSE,3850,5
 Nassim,Nassim,retenue,nassim,NASSIM NASSÏM,18125,955
 Nassim,Nassime,meme_son,nassime,NASSIME,470,15
 Nassim,Nacim,meme_son,nacim,NACIM,1505,30
+Natacha,Natacha,retenue,natacha,NATACHA,29925,40
+Natacha,Natasha,meme_son,natasha,NATASHA,830,30
+Natalia,Natalia,retenue,natalia,NATALIA,2245,75
+Natalia,Nathalia,meme_son,nathalia,NATHALIA,995,25
+Natalia,Natalya,meme_son,natalya,NATALYA,125,20
+Nathaël,Nathaël,retenue,nathael,NATHAEL NATHAËL,4035,220
 Nathalie,Nathalie,retenue,nathalie,NATHALIE,382985,45
 Nathalie,Natalie,meme_son,natalie,NATALIE,1340,10
 Nathan,Nathan,retenue,nathan,NATHAN,123275,4365
 Nathan,Natan,meme_son,natan,NATAN,2030,45
 Nathan,Nathane,meme_son,nathane,NATHANE,285,25
+Nathanaël,Nathanaël,retenue,nathanael,NATHANAEL NATHANAËL,16600,1195
+Nathanaël,Natanaël,meme_son,natanael,NATANAEL NATANAËL,810,50
+Nathaniel,Nathaniel,retenue,nathaniel,NATHANIEL NATHANIËL,2040,165
+Nathaniel,Nathanyel,meme_son,nathanyel,NATHANYEL,15,0
+Nawel,Nawel,retenue,nawel,NAWEL NAWËL,7395,140
+Nawel,Nawal,meme_son,nawal,NAWAL,2855,45
+Nayan,Nayan,retenue,nayan,NAYAN,745,130
+Neil,Neil,retenue,neil,NEIL NEÏL,2810,205
+Neil,Neal,meme_son,neal,NEAL,510,30
+Nélia,Nélia,retenue,nelia,NELIA NELÏA NÈLIA NÉLIA NÉLÏA NËLIA,6435,960
+Nélia,Nelya,meme_son,nelya,NELYA NÈLYA NÉLYA NËLYA,8280,2125
+Nélia,Nellya,meme_son,nellya,NELLYA NÉLLYA,590,80
+Nell,Nell,retenue,nell,NELL,3570,165
+Nelly,Nelly,retenue,nelly,NELLY,70510,180
+Nelson,Nelson,retenue,nelson,NELSON,8310,205
 Néo,Néo,retenue,neo,NEO NÉO NËO,4020,405
+Nerea,Nerea,retenue,nerea,NEREA NÉRÉA,325,65
+Nesrine,Nesrine,retenue,nesrine,NESRINE NÉSRINE,5245,170
+Nesrine,Nisrine,meme_son,nisrine,NISRINE,2115,40
+Nesrine,Nessrine,meme_son,nessrine,NESSRINE,855,30
+Nestor,Nestor,retenue,nestor,NESTOR,2465,20
+Neven,Neven,retenue,neven,NEVEN NÉVEN,850,110
+Neyla,Neyla,retenue,neyla,NEYLA NÉYLA NËYLA,5565,960
+Neyla,Neila,meme_son,neila,NEILA NEÏLA NÉÏLA,4440,315
 Nicolas,Nicolas,retenue,nicolas,NICOLAS,406555,680
 Nicolas,Nikolas,meme_son,nikolas,NIKOLAS,520,25
+Nicole,Nicole,retenue,nicole,NICOLE,294055,145
+Nikolaï,Nikolaï,retenue,nikolai,NIKOLAI NIKOLAÏ,170,20
+Nikos,Nikos,retenue,nikos,NIKOS,60,0
+Nil,Nil,retenue,nil,NIL,1585,150
+Nil,Nyl,meme_son,nyl,NYL,100,0
 Nils,Nils,retenue,nils,NILS,7625,290
+Nils,Niels,meme_son,niels,NIELS,3225,170
 Nina,Nina,retenue,nina,NINA NÏNA,50630,4060
 Nino,Nino,retenue,nino,NINO NÏNO,24875,3685
+Ninon,Ninon,retenue,ninon,NINON,15210,915
+Nives,Nives,retenue,nives,NIVES,65,5
+Nizar,Nizar,retenue,nizar,NIZAR,2235,85
 Noah,Noah,retenue,noah,NOAH,76020,9985
 Noah,Noa,meme_son,noa,NOA NOÄ NÔA NÖA,42000,3235
 Noam,Noam,retenue,noam,NOAM NOÀM NOÂM NOÄM NÔAM,20810,1960
 Noam,Noham,meme_son,noham,NOHAM NOHÂM NOHÄM,12855,1190
+Noam,Noame,meme_son,noame,NOAME,135,0
 Noé,Noé,retenue,noe,NOE NOÈ NOÉ NOË,54775,6280
+Noé,Nohé,meme_son,nohe,NOHE NOHÉ NOHË,1065,120
+Noël,Noël,retenue,noel,NOEL NOËL,51870,35
+Noélia,Noélia,retenue,noelia,NOELIA NOÉLIA NOËLIA,2560,370
+Noélie,Noélie,retenue,noelie,NOELIE NOÉLIE NOËLIE,15140,455
+Noélie,Noellie,meme_son,noellie,NOELLIE NOÉLLIE NOËLLIE,1900,10
+Noéline,Noéline,retenue,noeline,NOELINE NOÈLINE NOÉLINE NOËLINE,5325,195
+Noéline,Noélyne,meme_son,noelyne,NOELYNE NOÉLYNE NOËLYNE,1350,95
+Noëlle,Noëlle,retenue,noelle,NOELLE NOËLLE,28210,10
 Noémie,Noémie,retenue,noemie,NOEMIE NOÈMIE NOÉMIE NOËMIE,76320,1120
 Noémie,Noémy,meme_son,noemy,NOEMY NOÉMY NOËMY,1560,40
+Nola,Nola,retenue,nola,NOLA,2435,220
 Nolan,Nolan,retenue,nolan,NOLAN NOLÀN,53460,2830
 Nolan,Nolhan,meme_son,nolhan,NOLHAN,7515,230
 Nolan,Nolann,meme_son,nolann,NOLANN,7830,365
@@ -392,141 +1885,664 @@ Nolwenn,Nolwenn,retenue,nolwenn,NOLWENN,13955,150
 Nolwenn,Nolwen,meme_son,nolwen,NOLWEN,1910,15
 Nora,Nora,retenue,nora,NORA,24195,1725
 Nora,Norah,meme_son,norah,NORAH,6920,835
+Norbert,Norbert,retenue,norbert,NORBERT,26820,0
 Nour,Nour,retenue,nour,NOUR NOÛR NOÜR,23190,5400
 Nour,Nur,meme_son,nur,NUR NÛR,325,60
 Nour,Noor,meme_son,noor,NOOR NOÔR NÔOR,3690,930
+Noura,Noura,retenue,noura,NOURA,3885,200
+Nuno,Nuno,retenue,nuno,NUNO NÙNO,1510,105
+Nyla,Nyla,retenue,nyla,NYLA,630,100
+Océan,Océan,retenue,ocean,OCEAN OCÉAN,400,20
 Océane,Océane,retenue,oceane,OCEANE OCÈANE OCÉANE,88080,765
 Octave,Octave,retenue,octave,OCTAVE,14255,1275
+Octavia,Octavia,retenue,octavia,OCTAVIA,1270,445
+Octavie,Octavie,retenue,octavie,OCTAVIE,5030,100
+Octavien,Octavien,retenue,octavien,OCTAVIEN,175,5
+Odélia,Odélia,retenue,odelia,ODELIA ODÉLIA,830,95
 Odette,Odette,retenue,odette,ODETTE,192650,15
+Odile,Odile,retenue,odile,ODILE,93570,25
+Odin,Odin,retenue,odin,ODIN,885,100
+Oihan,Oihan,retenue,oihan,OIHAN OÏHAN,1495,220
+Oksana,Oksana,retenue,oksana,OKSANA,630,25
+Oksana,Oxana,meme_son,oxana,OXANA,625,45
+Olaf,Olaf,retenue,olaf,OLAF,170,5
+Oleg,Oleg,retenue,oleg,OLEG,165,5
+Olga,Olga,retenue,olga,OLGA,24805,115
 Olive,Olive,retenue,olive,OLIVE,2215,65
+Oliver,Oliver,retenue,oliver,OLIVER,2345,295
 Olivia,Olivia,retenue,olivia,OLIVIA,50020,4915
 Olivier,Olivier,retenue,olivier,OLIVIER,280365,160
 Olympe,Olympe,retenue,olympe,OLYMPE,7660,1235
+Omar,Omar,retenue,omar,OMAR,13055,1185
+Ombeline,Ombeline,retenue,ombeline,OMBELINE OMBÉLINE,3965,200
 Ondine,Ondine,retenue,ondine,ONDINE,1200,65
+Opale,Opale,retenue,opale,OPALE,515,75
+Ophélia,Ophélia,retenue,ophelia,OPHELIA OPHÉLIA,2310,160
 Ophélie,Ophélie,retenue,ophelie,OPHELIE OPHÉLIE,36370,175
+Oriane,Oriane,retenue,oriane,ORIANE,10340,190
+Oriane,Auriane,meme_son,auriane,AURIANE,5935,100
+Oriane,Orianne,meme_son,orianne,ORIANNE,2780,35
+Oriane,Aurianne,meme_son,aurianne,AURIANNE,540,5
 Orion,Orion,retenue,orion,ORION,765,230
+Orlane,Orlane,retenue,orlane,ORLANE,9985,140
+Orlane,Orlanne,meme_son,orlanne,ORLANNE,415,5
+Ornella,Ornella,retenue,ornella,ORNELLA ORNÉLLA,8075,180
+Ornella,Ornela,meme_son,ornela,ORNELA,265,10
 Orphée,Orphée,retenue,orphee,ORPHEE ORPHÉE,755,100
+Orso,Orso,retenue,orso,ORSO,1140,590
 Oscar,Oscar,retenue,oscar,OSCAR,28150,2905
+Otis,Otis,retenue,otis,OTIS,390,80
+Ottavia,Ottavia,retenue,ottavia,OTTAVIA,65,10
 Otto,Otto,retenue,otto,OTTO,1020,70
+Oumar,Oumar,retenue,oumar,OUMAR,3785,595
+Oumou,Oumou,retenue,oumou,OUMOU,3035,410
+Ousmane,Ousmane,retenue,ousmane,OUSMANE,4160,705
+Ovide,Ovide,retenue,ovide,OVIDE,485,0
 Owen,Owen,retenue,owen,OWEN OWËN,16370,2710
 Pablo,Pablo,retenue,pablo,PABLO,18870,2610
+Paco,Paco,retenue,paco,PACO,4020,290
+Pacôme,Pacôme,retenue,pacome,PACOME PACÔME,3345,200
+Palmyre,Palmyre,retenue,palmyre,PALMYRE,2310,35
+Paloma,Paloma,retenue,paloma,PALOMA,7995,775
+Paola,Paola,retenue,paola,PAOLA,10395,975
+Paolo,Paolo,retenue,paolo,PAOLO PAÔLO,8690,635
+Pâquerette,Pâquerette,retenue,paquerette,PAQUERETTE,1875,0
+Parfait,Parfait,retenue,parfait,PARFAIT,915,0
+Pascaline,Pascaline,retenue,pascaline,PASCALINE,11890,5
+Patricia,Patricia,retenue,patricia,PATRICIA,207515,55
+Patrick,Patrick,retenue,patrick,PATRICK,395215,95
 Paul,Paul,retenue,paul,PAUL,431490,5480
+Paula,Paula,retenue,paula,PAULA,7115,450
+Paule,Paule,retenue,paule,PAULE,46290,20
+Paulette,Paulette,retenue,paulette,PAULETTE,213280,10
+Paulin,Paulin,retenue,paulin,PAULIN,5815,420
+Paulina,Paulina,retenue,paulina,PAULINA,630,20
+Paulina,Polina,meme_son,polina,POLINA,165,30
 Pauline,Pauline,retenue,pauline,PAULINE,158690,585
+Pavel,Pavel,retenue,pavel,PAVEL,905,175
+Pavel,Pavle,meme_son,pavle,PAVLE,30,5
+Pedro,Pedro,retenue,pedro,PEDRO PÉDRO,5395,100
+Peio,Peio,retenue,peio,PEIO PEÏO PÉIO,940,75
+Pénélope,Pénélope,retenue,penelope,PENELOPE PENÉLOPE PÉNÉLOPE,5345,265
+Penny,Penny,retenue,penny,PENNY,75,5
+Perceval,Perceval,retenue,perceval,PERCEVAL,205,5
 Perle,Perle,retenue,perle,PERLE,2540,145
+Perrine,Perrine,retenue,perrine,PERRINE PÉRRINE,23075,95
+Pervenche,Pervenche,retenue,pervenche,PERVENCHE,235,0
+Peter,Peter,retenue,peter,PETER,5530,115
+Pétronille,Pétronille,retenue,petronille,PETRONILLE PÉTRONILLE,1455,15
+Petru,Petru,retenue,petru,PETRU,275,30
+Philibert,Philibert,retenue,philibert,PHILIBERT,3340,10
+Philippa,Philippa,retenue,philippa,PHILIPPA,565,150
+Philippa,Filipa,meme_son,filipa,FILIPA,115,5
+Philippe,Philippe,retenue,philippe,PHILIPPE,539045,175
+Philippe,Philipe,meme_son,philipe,PHILIPE,170,0
 Philippine,Philippine,retenue,philippine,PHILIPPINE,7980,455
+Philomène,Philomène,retenue,philomene,PHILOMENE PHILOMÈNE,13765,170
+Pia,Pia,retenue,pia,PIA PÏA,4265,935
 Pierre,Pierre,retenue,pierre,PIERRE,893470,805
+Pierre-Antoine,Pierre-Antoine,retenue,pierre-antoine,PIERRE-ANTOINE,4145,25
+Pierre-Louis,Pierre-Louis,retenue,pierre-louis,PIERRE-LOUIS,6285,55
+Pierrick,Pierrick,retenue,pierrick,PIERRICK,18610,20
+Pierrot,Pierrot,retenue,pierrot,PIERROT,2360,20
+Pilar,Pilar,retenue,pilar,PILAR,1610,10
+Pio,Pio,retenue,pio,PIO PÏO,1570,745
+Poppy,Poppy,retenue,poppy,POPPY,135,20
+Priam,Priam,retenue,priam,PRIAM,1160,310
+Priscilla,Priscilla,retenue,priscilla,PRISCILLA,13505,25
+Priscilla,Priscillia,meme_son,priscillia,PRISCILLIA,7950,15
+Priscilla,Prescillia,meme_son,prescillia,PRESCILLIA PRÉSCILLIA,5645,10
+Priscilla,Prescilla,meme_son,prescilla,PRESCILLA PRÉSCILLA,1265,0
+Priscille,Priscille,retenue,priscille,PRISCILLE,2725,45
+Priya,Priya,retenue,priya,PRIYA,485,115
+Prosper,Prosper,retenue,prosper,PROSPER,6935,20
+Prudence,Prudence,retenue,prudence,PRUDENCE,1550,35
+Prune,Prune,retenue,prune,PRUNE,3640,280
 Quentin,Quentin,retenue,quentin,QUENTIN,128855,215
+Quitterie,Quitterie,retenue,quitterie,QUITTERIE,1745,60
 Rachel,Rachel,retenue,rachel,RACHEL RACHËL,51940,570
 Rachel,Rachelle,meme_son,rachelle,RACHELLE,5590,55
+Rachid,Rachid,retenue,rachid,RACHID,18805,110
+Rachida,Rachida,retenue,rachida,RACHIDA,6555,45
+Radegonde,Radegonde,retenue,radegonde,RADEGONDE,515,0
+Raffaella,Raffaella,retenue,raffaella,RAFFAELLA,110,15
+Rahim,Rahim,retenue,rahim,RAHIM RAHÎM RAHÏM,1430,310
+Raïssa,Raïssa,retenue,raissa,RAISSA RAÏSSA,2600,95
+Ralph,Ralph,retenue,ralph,RALPH,1725,40
+Ramata,Ramata,retenue,ramata,RAMATA,1230,120
+Rami,Rami,retenue,rami,RAMI,1370,75
+Rami,Ramy,meme_son,ramy,RAMY,1085,80
+Rania,Rania,retenue,rania,RANIA RANÏA,7705,315
+Rania,Ranya,meme_son,ranya,RANYA,1600,70
+Raoul,Raoul,retenue,raoul,RAOUL,31345,115
 Raphaël,Raphaël,retenue,raphael,RAPHAEL RAPHAÈL RAPHAÉL RAPHAÊL RAPHAËL RAPHÄEL,170560,10645
 Raphaël,Rafaël,meme_son,rafael,RAFAEL RAFAÈL RAFAÉL RAFAËL,26515,2780
+Raphaëlle,Raphaëlle,retenue,raphaelle,RAPHAELLE RAPHAËLLE,14630,995
 Rayan,Rayan,retenue,rayan,RAYAN RAYÂN,45390,3025
 Rayan,Rayane,meme_son,rayane,RAYANE,12970,610
+Raymond,Raymond,retenue,raymond,RAYMOND,272915,50
+Rebecca,Rebecca,retenue,rebecca,REBECCA RÉBECCA RÉBÉCCA,14235,335
+Rebecca,Rebeca,meme_son,rebeca,REBECA,550,65
+Réda,Réda,retenue,reda,REDA RÉDA,5970,145
+Réda,Rédha,meme_son,redha,REDHA RÉDHA,665,10
+Reine,Reine,retenue,reine,REINE,34185,25
 Rémi,Rémi,retenue,remi,REMI RÉMI,91110,190
 Rémi,Rémy,meme_son,remy,REMY RÉMY,74575,95
+Renaud,Renaud,retenue,renaud,RENAUD,24505,20
 René,René,retenue,rene,RENE RENÉ,516605,20
+Renée,Renée,retenue,renee,RENEE RENÉE,221735,10
+Renzo,Renzo,retenue,renzo,RENZO,720,15
+Ricardo,Ricardo,retenue,ricardo,RICARDO,3570,60
+Richard,Richard,retenue,richard,RICHARD,84200,90
+Riley,Riley,retenue,riley,RILEY RÏLEY,1485,310
+Riley,Ryley,meme_son,ryley,RYLEY,165,15
+Rita,Rita,retenue,rita,RITA,8815,555
+Rivka,Rivka,retenue,rivka,RIVKA,565,30
+Riwan,Riwan,retenue,riwan,RIWAN,875,10
+Riyad,Riyad,retenue,riyad,RIYAD RIYÂD,3805,380
+Riyad,Ryad,meme_son,ryad,RYAD,4530,155
+Riyad,Riad,meme_son,riad,RIAD,3015,95
+Robert,Robert,retenue,robert,ROBERT,419300,90
+Roberto,Roberto,retenue,roberto,ROBERTO,3805,35
 Robin,Robin,retenue,robin,ROBIN,59650,3250
+Robinson,Robinson,retenue,robinson,ROBINSON,1455,40
+Roch,Roch,retenue,roch,ROCH,3155,130
+Rodrigo,Rodrigo,retenue,rodrigo,RODRIGO,1235,95
+Rodrigue,Rodrigue,retenue,rodrigue,RODRIGUE,7945,25
+Roger,Roger,retenue,roger,ROGER,423760,20
+Rohan,Rohan,retenue,rohan,ROHAN,1495,100
+Roland,Roland,retenue,roland,ROLAND,132480,40
 Romain,Romain,retenue,romain,ROMAIN,193065,390
+Romaine,Romaine,retenue,romaine,ROMAINE,1755,0
+Roman,Roman,retenue,roman,ROMAN ROMÀN,10005,570
+Roman,Romann,meme_son,romann,ROMANN,915,40
+Romane,Romane,retenue,romane,ROMANE,65855,3530
+Romaric,Romaric,retenue,romaric,ROMARIC,5040,20
+Romaric,Romarick,meme_son,romarick,ROMARICK,130,0
 Roméo,Roméo,retenue,romeo,ROMEO ROMÉO ROMËO,15055,2420
+Romuald,Romuald,retenue,romuald,ROMUALD,19995,20
+Romuald,Romualde,meme_son,romualde,ROMUALDE,15,0
 Romy,Romy,retenue,romy,ROMY,25625,6715
 Romy,Romie,meme_son,romie,ROMIE,1260,250
 Ronan,Ronan,retenue,ronan,RONAN,16195,75
+Rosa,Rosa,retenue,rosa,ROSA,18610,480
+Rosalia,Rosalia,retenue,rosalia,ROSALIA ROSALÏA,1375,510
+Rosalie,Rosalie,retenue,rosalie,ROSALIE,22825,655
 Rose,Rose,retenue,rose,ROSE,117895,6915
+Rosemonde,Rosemonde,retenue,rosemonde,ROSEMONDE,2210,0
+Rosie,Rosie,retenue,rosie,ROSIE,2460,340
+Rosine,Rosine,retenue,rosine,ROSINE,9190,0
+Rowan,Rowan,retenue,rowan,ROWAN,630,90
+Roxane,Roxane,retenue,roxane,ROXANE,24255,1660
 Rozenn,Rozenn,retenue,rozenn,ROZENN,4780,110
 Rozenn,Rozen,meme_son,rozen,ROZEN,195,0
 Ruben,Ruben,retenue,ruben,RUBEN RUBÈN RUBÉN RÙBEN,17150,760
+Ruby,Ruby,retenue,ruby,RUBY,2155,415
+Rudy,Rudy,retenue,rudy,RUDY,20510,75
+Rudy,Ruddy,meme_son,ruddy,RUDDY,3340,5
+Rudy,Rudi,meme_son,rudi,RUDI,450,0
+Ruth,Ruth,retenue,ruth,RUTH,3085,95
+Ryan,Ryan,retenue,ryan,RYAN,19895,505
+Ryan,Rian,meme_son,rian,RIAN,120,20
+Rym,Rym,retenue,rym,RYM,3230,1260
+Rym,Rim,meme_son,rim,RIM,2285,220
+Sabine,Sabine,retenue,sabine,SABINE,64045,20
+Sabrina,Sabrina,retenue,sabrina,SABRINA,95895,115
 Sacha,Sacha,retenue,sacha,SACHA,70100,7580
 Sacha,Sasha,meme_son,sasha,SASHA,20740,2330
+Safa,Safa,retenue,safa,SAFA SAFÂ,4805,515
+Safa,Safaa,meme_son,safaa,SAFAA SAFAÂ SAFÂA,1525,200
+Safiya,Safiya,retenue,safiya,SAFIYA,4840,885
+Safiya,Safia,meme_son,safia,SAFIA SAFÏA,7430,435
+Safiya,Safya,meme_son,safya,SAFYA,995,130
+Saïd,Saïd,retenue,said,SAID SAÏD,13110,265
+Sakura,Sakura,retenue,sakura,SAKURA,285,40
+Salim,Salim,retenue,salim,SALIM SÂLIM,10815,615
+Salim,Salym,meme_son,salym,SALYM,25,10
+Salima,Salima,retenue,salima,SALIMA,6595,100
 Salma,Salma,retenue,salma,SALMA,10325,630
 Salomé,Salomé,retenue,salome,SALOME SALOMÉ,29220,1435
+Salomon,Salomon,retenue,salomon,SALOMON,1640,30
+Salvador,Salvador,retenue,salvador,SALVADOR,2125,80
+Salvatore,Salvatore,retenue,salvatore,SALVATORE SALVATORÉ,3695,30
+Salvatore,Salvator,meme_son,salvator,SALVATOR,810,0
+Sam,Sam,retenue,sam,SAM,7610,645
+Samantha,Samantha,retenue,samantha,SAMANTHA,17750,45
+Samba,Samba,retenue,samba,SAMBA,2210,205
+Samia,Samia,retenue,samia,SAMIA SAMÏA,15175,110
+Samir,Samir,retenue,samir,SAMIR,17270,195
+Samira,Samira,retenue,samira,SAMIRA,13420,190
 Samuel,Samuel,retenue,samuel,SAMUEL SAMUËL,97380,2745
+Samy,Samy,retenue,samy,SAMY,18800,720
+Samy,Sami,meme_son,sami,SAMI,15270,665
+Samy,Sammy,meme_son,sammy,SAMMY,1485,25
+Sana,Sana,retenue,sana,SANA SANÂ SÂNA,9190,640
+Sana,Sanaa,meme_son,sanaa,SANAA SANAÂ SANÀA SANÂA,3555,260
+Sandra,Sandra,retenue,sandra,SANDRA,103915,80
 Sandrine,Sandrine,retenue,sandrine,SANDRINE,240180,15
+Sandro,Sandro,retenue,sandro,SANDRO,11355,1645
+Sandy,Sandy,retenue,sandy,SANDY,18205,35
+Sandy,Sandie,meme_son,sandie,SANDIE,3845,0
+Santiago,Santiago,retenue,santiago,SANTIAGO,2310,340
+Santino,Santino,retenue,santino,SANTINO,750,105
 Sarah,Sarah,retenue,sarah,SARAH,174705,2320
 Sarah,Sara,meme_son,sara,SARA SÂRA,28775,980
+Saskia,Saskia,retenue,saskia,SASKIA,895,50
+Saturnin,Saturnin,retenue,saturnin,SATURNIN,1085,0
+Saül,Saül,retenue,saul,SAUL SAÜL,1150,205
+Savannah,Savannah,retenue,savannah,SAVANNAH,2410,95
+Savannah,Savanah,meme_son,savanah,SAVANAH,685,20
+Savannah,Savana,meme_son,savana,SAVANA,645,10
+Savannah,Savanna,meme_son,savanna,SAVANNA,325,10
+Saveria,Saveria,retenue,saveria,SAVERIA SAVÉRIA,570,20
+Savinien,Savinien,retenue,savinien,SAVINIEN,405,0
 Scarlett,Scarlett,retenue,scarlett,SCARLETT,1170,70
 Scarlett,Scarlet,meme_son,scarlet,SCARLET,25,0
+Scott,Scott,retenue,scott,SCOTT,1890,140
+Sean,Sean,retenue,sean,SEAN SÉAN,2690,45
+Sean,Shawn,meme_son,shawn,SHAWN,1195,50
+Sean,Shaun,meme_son,shaun,SHAUN,350,25
+Sebastian,Sebastian,retenue,sebastian,SEBASTIAN SEBASTIÀN SÉBASTIAN,2040,150
 Sébastien,Sébastien,retenue,sebastien,SEBASTIEN SÉBASTIEN,304665,150
+Ségolène,Ségolène,retenue,segolene,SÉGOLÈNE,5315,0
+Sékou,Sékou,retenue,sekou,SEKOU SÉKOU,2255,355
+Selena,Selena,retenue,selena,SELENA SELÉNA SÉLENA SÉLÈNA SÉLÉNA,9660,1045
+Séléné,Séléné,retenue,selene,SELENE SÉLENE SÉLÈNE SÉLÉNE SÉLÉNÉ,3430,370
+Séléné,Célené,meme_son,celene,CELENE CÉLÈNE,375,20
+Selim,Selim,retenue,selim,SELIM SÉLIM,6650,480
 Selma,Selma,retenue,selma,SELMA,12515,815
+Séphora,Séphora,retenue,sephora,SEPHORA SÉPHORA,3860,70
+Séphora,Sefora,meme_son,sefora,SEFORA SÉFORA,400,20
+Séraphin,Séraphin,retenue,seraphin,SERAPHIN SÉRAPHIN,3475,75
+Séraphine,Séraphine,retenue,seraphine,SERAPHINE SÉRAPHINE,2705,60
+Serena,Serena,retenue,serena,SERENA SÉRENA SÉRÈNA SÉRÉNA,9885,925
+Serge,Serge,retenue,serge,SERGE,219355,25
+Sergio,Sergio,retenue,sergio,SERGIO SÉRGIO,3430,80
+Sergueï,Sergueï,retenue,serguei,SERGUEI SERGUEÏ,155,0
+Servane,Servane,retenue,servane,SERVANE,3340,15
+Séverin,Séverin,retenue,severin,SEVERIN SÉVERIN,2625,5
+Shaï,Shaï,retenue,shai,SHAI SHAÏ,480,50
+Shéhérazade,Shéhérazade,retenue,sheherazade,SHEHERAZADE SHÉHÉRAZADE,865,15
+Shéhérazade,Shérazade,meme_son,sherazade,SHERAZADE SHÉRAZADE,1875,90
+Shirel,Shirel,retenue,shirel,SHIREL,1415,45
+Shirin,Shirin,retenue,shirin,SHIRIN,80,0
+Shirley,Shirley,retenue,shirley,SHIRLEY,4560,20
 Sibylle,Sibylle,retenue,sibylle,SIBYLLE,4125,515
 Sibylle,Sybille,meme_son,sybille,SYBILLE,3315,135
 Sibylle,Sybil,meme_son,sybil,SYBIL,495,30
+Sidney,Sidney,retenue,sidney,SIDNEY,2475,35
+Sidonie,Sidonie,retenue,sidonie,SIDONIE,9065,105
+Siegfried,Siegfried,retenue,siegfried,SIEGFRIED,1160,5
+Sienna,Sienna,retenue,sienna,SIENNA,2175,495
+Sienna,Siena,meme_son,siena,SIENA SIÉNA,425,90
 Sigrid,Sigrid,retenue,sigrid,SIGRID,1375,15
+Silas,Silas,retenue,silas,SILAS,1660,265
+Silvia,Silvia,retenue,silvia,SILVIA,2230,30
+Silvia,Sylvia,meme_son,sylvia,SYLVIA,21515,30
+Silvio,Silvio,retenue,silvio,SILVIO,1575,55
+Siméon,Siméon,retenue,simeon,SIMEON SIMÉON,5260,320
 Simon,Simon,retenue,simon,SIMON,95190,3000
 Simone,Simone,retenue,simone,SIMONE,220220,235
+Sirine,Sirine,retenue,sirine,SIRINE SIRINÉ SIRÎNE SÎRINE,10155,500
+Sirine,Syrine,meme_son,syrine,SYRINE,4580,155
+Sirine,Cyrine,meme_son,cyrine,CYRINE,1320,40
+Sirine,Cirine,meme_son,cirine,CIRINE,200,0
+Sirius,Sirius,retenue,sirius,SIRIUS,380,75
 Sixtine,Sixtine,retenue,sixtine,SIXTINE,5320,340
 Sixtine,Sixtyne,meme_son,sixtyne,SIXTYNE,5,0
+Skye,Skye,retenue,skye,SKYE,65,15
+Sloan,Sloan,retenue,sloan,SLOAN,1200,80
+Socrate,Socrate,retenue,socrate,SOCRATE,275,0
 Sofia,Sofia,retenue,sofia,SOFIA SOFÏA,34055,4125
 Sofia,Sophia,meme_son,sophia,SOPHIA,17830,1525
+Sofiane,Sofiane,retenue,sofiane,SOFIANE,24760,390
+Sofiane,Sofian,meme_son,sofian,SOFIAN,6050,45
+Sofiane,Soufiane,meme_son,soufiane,SOUFIANE,3635,45
+Sofiane,Sofyane,meme_son,sofyane,SOFYANE,370,10
+Sohan,Sohan,retenue,sohan,SOHAN SOHÂN SOHÄN SÔHAN,14630,2975
+Sohan,Soan,meme_son,soan,SOAN SOÀN SOÂN SOÄN SÖAN,15215,2685
+Sohan,Soann,meme_son,soann,SOANN SOÄNN,1855,395
+Sohan,Sohann,meme_son,sohann,SOHANN,1555,280
+Soizic,Soizic,retenue,soizic,SOIZIC SOÏZIC,5090,55
+Solal,Solal,retenue,solal,SOLAL,5025,605
+Solan,Solan,retenue,solan,SOLAN,1555,245
+Solange,Solange,retenue,solange,SOLANGE,91165,160
+Soléa,Soléa,retenue,solea,SOLEA SOLÉA SOLËA,665,180
 Solène,Solène,retenue,solene,SOLENE SOLÈNE SOLÉNE,32895,380
 Solène,Solenne,meme_son,solenne,SOLENNE SOLÈNNE,5135,15
 Solène,Solenn,meme_son,solenn,SOLENN,6145,55
+Soline,Soline,retenue,soline,SOLINE,13275,1115
 Solveig,Solveig,retenue,solveig,SOLVEIG,1840,110
 Solveig,Solveg,meme_son,solveg,,0,0
+Sonia,Sonia,retenue,sonia,SONIA,83900,145
 Sophie,Sophie,retenue,sophie,SOPHIE,247475,845
+Soraya,Soraya,retenue,soraya,SORAYA,10915,335
+Soraya,Soraia,meme_son,soraia,SORAIA SORAÏA,140,5
+Sorel,Sorel,retenue,sorel,SOREL,190,20
 Soren,Soren,retenue,soren,SOREN SORÈN SORËN SÖREN,5350,845
+Souad,Souad,retenue,souad,SOUAD SOUÂD,3915,55
+Souleymane,Souleymane,retenue,souleymane,SOULEYMANE SOULEYMÂNE,6100,1195
+Souleymane,Suleyman,meme_son,suleyman,SULEYMAN SULEYMÂN SÛLEYMAN SÜLEYMAN,1650,340
+Souleymane,Soulaymane,meme_son,soulaymane,SOULAYMANE,960,135
+Souleymane,Sulayman,meme_son,sulayman,SULAYMAN SULAYMÂN SÛLAYMAN,715,215
+Stacy,Stacy,retenue,stacy,STACY,6060,35
+Stan,Stan,retenue,stan,STAN,3615,185
+Stanislas,Stanislas,retenue,stanislas,STANISLAS,21740,235
+Stanislav,Stanislav,retenue,stanislav,STANISLAV,115,0
+Stanislav,Stanislaw,meme_son,stanislaw,STANISLAW,735,0
+Stanley,Stanley,retenue,stanley,STANLEY,3060,95
+Stefan,Stefan,retenue,stefan,STEFAN STÉFAN,3120,80
+Stefan,Stephan,meme_son,stephan,STEPHAN STÉPHAN,13855,10
 Stella,Stella,retenue,stella,STELLA STÉLLA,19215,825
+Stellan,Stellan,retenue,stellan,STELLAN,90,15
+Stéphane,Stéphane,retenue,stephane,STEPHANE STÉPHANE,310060,95
 Stéphanie,Stéphanie,retenue,stephanie,STEPHANIE STÉPHANIE,238945,65
+Steve,Steve,retenue,steve,STEVE STÈVE STÉVE,22250,25
+Steve,Steeve,meme_son,steeve,STEEVE,10055,15
+Steven,Steven,retenue,steven,STEVEN STÉVEN,33485,50
+Steven,Stephen,meme_son,stephen,STEPHEN STÉPHEN,6615,35
+Steven,Steeven,meme_son,steeven,STEEVEN,3525,10
+Steven,Stevens,meme_son,stevens,STEVENS,1810,0
+Sullivan,Sullivan,retenue,sullivan,SULLIVAN,6500,35
+Sullivan,Sullyvan,meme_son,sullyvan,SULLYVAN,1910,40
 Suzanne,Suzanne,retenue,suzanne,SUZANNE,293095,2050
 Suzanne,Suzane,meme_son,suzane,SUZANE,430,50
+Suzie,Suzie,retenue,suzie,SUZIE,4500,295
+Suzie,Suzy,meme_son,suzy,SUZY,5570,50
+Suzie,Susie,meme_son,susie,SUSIE,785,25
+Suzon,Suzon,retenue,suzon,SUZON,1745,145
+Sven,Sven,retenue,sven,SVEN,1460,70
+Sven,Swen,meme_son,swen,SWEN,340,5
+Svetlana,Svetlana,retenue,svetlana,SVETLANA,975,35
 Swann,Swann,retenue,swann,SWANN,9080,955
 Swann,Swan,meme_son,swan,SWAN SWÄN,6660,795
 Sylvain,Sylvain,retenue,sylvain,SYLVAIN,135945,70
+Sylvère,Sylvère,retenue,sylvere,SYLVERE SYLVÈRE,1885,0
+Sylvestre,Sylvestre,retenue,sylvestre,SYLVESTRE,4050,15
+Sylvie,Sylvie,retenue,sylvie,SYLVIE,364745,30
+Tahar,Tahar,retenue,tahar,TAHAR,2070,55
 Talia,Talia,retenue,talia,TALIA TALÏA,4875,960
 Talia,Thalia,meme_son,thalia,THALIA THALÏA,5155,745
 Talia,Talya,meme_son,talya,TALYA,2995,725
+Tamar,Tamar,retenue,tamar,TAMAR,215,20
+Tamara,Tamara,retenue,tamara,TAMARA,4885,105
+Tamara,Thamara,meme_son,thamara,THAMARA,120,0
+Tancrède,Tancrède,retenue,tancrede,TANCREDE TANCRÈDE,805,45
 Tanguy,Tanguy,retenue,tanguy,TANGUY,18050,10
+Tania,Tania,retenue,tania,TANIA TÂNIA,9975,135
+Tania,Tanya,meme_son,tanya,TANYA,1755,70
+Tania,Thania,meme_son,thania,THANIA,255,20
+Tao,Tao,retenue,tao,TAO TAÔ TAÖ TÄO,6170,800
+Tara,Tara,retenue,tara,TARA,3485,215
+Tarek,Tarek,retenue,tarek,TAREK,2515,60
+Tasnim,Tasnim,retenue,tasnim,TASNIM TASNÎM TASNÏM,4755,1045
+Tasnim,Tesnim,meme_son,tesnim,TESNIM TESNÎM TESNÏM,2420,860
+Tasnim,Tasnime,meme_son,tasnime,TASNIME TASNÎME,2355,320
+Tatiana,Tatiana,retenue,tatiana,TATIANA,16075,65
+Tatiana,Tatyana,meme_son,tatyana,TATYANA,235,0
+Taylor,Taylor,retenue,taylor,TAYLOR,1920,220
+Teddy,Teddy,retenue,teddy,TEDDY TÉDDY,23705,65
+Teddy,Tedy,meme_son,tedy,TEDY,300,5
+Télio,Télio,retenue,telio,TELIO TÉLIO TÉLÏO,1830,325
+Télio,Thélio,meme_son,thelio,THELIO THÉLIO,1690,385
+Télio,Thelyo,meme_son,thelyo,THELYO THÉLYO THËLYO,450,235
+Télio,Telyo,meme_son,telyo,TELYO TÉLYO TËLYO,380,140
+Teresa,Teresa,retenue,teresa,TERESA TÉRÉSA,1895,70
+Terry,Terry,retenue,terry,TERRY,3680,25
+Tess,Tess,retenue,tess,TESS,9315,330
+Tessa,Tessa,retenue,tessa,TESSA TÉSSA TËSSA,10515,905
+Tessa,Thessa,meme_son,thessa,THESSA THÉSSA,410,40
+Teva,Teva,retenue,teva,TEVA TÉVA,850,30
+Thaddée,Thaddée,retenue,thaddee,THADDEE THADDÉE,370,40
 Thaïs,Thaïs,retenue,thais,THAIS THAÏS,18760,1995
+Thalie,Thalie,retenue,thalie,THALIE,585,85
 Théa,Théa,retenue,thea,THEA THÈA THÉA THËA,14930,2620
 Théa,Téa,meme_son,tea,TEA TÉA TËA,2925,275
+Thelma,Thelma,retenue,thelma,THELMA,3985,790
+Thelma,Telma,meme_son,telma,TELMA,840,90
+Thémis,Thémis,retenue,themis,THEMIS THÉMIS,720,60
 Théo,Théo,retenue,theo,THEO THÈO THÉO THËO,133745,4235
 Théo,Téo,meme_son,teo,TEO TÉO TËO,10530,325
+Théodora,Théodora,retenue,theodora,THEODORA THÉODORA,1710,110
+Théodora,Teodora,meme_son,teodora,TEODORA TÉODORA,285,50
 Théodore,Théodore,retenue,theodore,THEODORE THÉODORE,15515,770
+Théodule,Théodule,retenue,theodule,THEODULE,880,0
+Théophane,Théophane,retenue,theophane,THEOPHANE THÉOPHANE,1640,45
 Théophile,Théophile,retenue,theophile,THEOPHILE THÉOPHILE,16565,185
+Thérèse,Thérèse,retenue,therese,THERESE THÉRÈSE,175895,70
+Thésée,Thésée,retenue,thesee,THESEE THÉSÉE,75,20
 Thibault,Thibault,retenue,thibault,THIBAULT,55895,515
 Thibault,Thibaut,meme_son,thibaut,THIBAUT,37180,165
 Thibault,Thibaud,meme_son,thibaud,THIBAUD,15205,50
 Thibault,Tibo,meme_son,tibo,TIBO,805,30
+Thierno,Thierno,retenue,thierno,THIERNO,925,155
+Thierry,Thierry,retenue,thierry,THIERRY THIÉRRY,289535,30
 Thomas,Thomas,retenue,thomas,THOMAS,282440,1355
 Tiago,Tiago,retenue,tiago,TIAGO TÏAGO,25405,2835
 Tiago,Thiago,meme_son,thiago,THIAGO THÏAGO,6935,885
+Tiana,Tiana,retenue,tiana,TIANA TÏANA,2785,425
+Tibère,Tibère,retenue,tibere,TIBERE TIBÈRE,55,0
+Tibor,Tibor,retenue,tibor,TIBOR,130,0
+Tifenn,Tifenn,retenue,tifenn,TIFENN,2455,20
+Tifenn,Tyfenn,meme_son,tyfenn,TYFENN,430,5
+Tifenn,Tiffen,meme_son,tiffen,TIFFEN,330,0
+Tifenn,Tiffenn,meme_son,tiffenn,TIFFENN,100,0
+Tiffany,Tiffany,retenue,tiffany,TIFFANY,16780,75
+Tiffany,Tiphanie,meme_son,tiphanie,TIPHANIE,4510,0
+Tiffany,Tiffanie,meme_son,tiffanie,TIFFANIE,2095,0
+Tiffany,Typhanie,meme_son,typhanie,TYPHANIE,1315,0
+Tiffany,Tiphany,meme_son,tiphany,TIPHANY,855,0
+Tigran,Tigran,retenue,tigran,TIGRAN,175,30
+Tilda,Tilda,retenue,tilda,TILDA,165,25
+Tilio,Tilio,retenue,tilio,TILIO TILÏO TÏLIO,3105,415
+Tilio,Tylio,meme_son,tylio,TYLIO TYLÏO,2720,665
+Tilio,Thylio,meme_son,thylio,THYLIO,355,80
+Till,Till,retenue,till,TILL,330,5
+Tim,Tim,retenue,tim,TIM,7755,600
+Tim,Tym,meme_son,tym,TYM,145,15
 Timéo,Timéo,retenue,timeo,TIMEO TIMÈO TIMÉO TIMËO TÏMÉO,49550,3085
 Timéo,Thiméo,meme_son,thimeo,THIMEO THIMÉO THIMËO,3080,135
+Timéo,Tymeo,meme_son,tymeo,TYMEO TYMÉO TYMËO,5995,385
+Timéo,Thymeo,meme_son,thymeo,THYMEO THYMÉO THYMËO,2355,175
 Timothée,Timothée,retenue,timothee,TIMOTHEE TIMOTHÉE,25240,1910
 Timothée,Timothé,meme_son,timothe,TIMOTHE TIMOTHÉ,15940,670
+Timothée,Timoté,meme_son,timote,TIMOTE TIMOTÉ,2385,115
+Timothée,Timothey,meme_son,timothey,TIMOTHEY,400,5
+Timothy,Timothy,retenue,timothy,TIMOTHY,2560,60
+Timothy,Timoty,meme_son,timoty,TIMOTY,360,5
+Timour,Timour,retenue,timour,TIMOUR,285,15
+Tinhinane,Tinhinane,retenue,tinhinane,TINHINANE,65,10
+Tino,Tino,retenue,tino,TINO,4185,450
+Tiphaine,Tiphaine,retenue,tiphaine,TIPHAINE,18995,70
+Tiphaine,Typhaine,meme_son,typhaine,TYPHAINE,4900,25
+Tiphaine,Tifaine,meme_son,tifaine,TIFAINE,835,0
+Titien,Titien,retenue,titien,TITIEN,120,0
+Tito,Tito,retenue,tito,TITO,325,15
 Titouan,Titouan,retenue,titouan,TITOUAN,21560,300
 Titouan,Titouane,meme_son,titouane,TITOUANE,160,0
+Tiziano,Tiziano,retenue,tiziano,TIZIANO,1030,70
+Tobias,Tobias,retenue,tobias,TOBIAS,2465,365
+Tobie,Tobie,retenue,tobie,TOBIE,115,0
 Tom,Tom,retenue,tom,TOM,94520,3790
 Tom,Thom,meme_son,thom,THOM,455,20
+Tommy,Tommy,retenue,tommy,TOMMY,6695,535
+Tommy,Tomy,meme_son,tomy,TOMY,2030,130
+Tony,Tony,retenue,tony,TONY,52240,255
+Tony,Tonny,meme_son,tonny,TONNY,455,0
+Toussaint,Toussaint,retenue,toussaint,TOUSSAINT,4350,15
 Tristan,Tristan,retenue,tristan,TRISTAN,42705,425
+Tyler,Tyler,retenue,tyler,TYLER,3105,440
+Ugolin,Ugolin,retenue,ugolin,UGOLIN,115,0
+Ulrich,Ulrich,retenue,ulrich,ULRICH,2850,30
 Ulysse,Ulysse,retenue,ulysse,ULYSSE,12745,1325
+Umberto,Umberto,retenue,umberto,UMBERTO,650,0
+Unaï,Unaï,retenue,unai,UNAI UNAÏ,575,90
+Urbain,Urbain,retenue,urbain,URBAIN,4460,0
+Uriel,Uriel,retenue,uriel,URIEL URIËL,890,215
+Ursule,Ursule,retenue,ursule,URSULE,2310,0
+Vadim,Vadim,retenue,vadim,VADIM,3355,245
+Vaïana,Vaïana,retenue,vaiana,VAIANA VAÏANA,740,115
+Vaïana,Vayana,meme_son,vayana,VAYANA,115,25
 Valentin,Valentin,retenue,valentin,VALENTIN,117260,3150
+Valentina,Valentina,retenue,valentina,VALENTINA VALÈNTINA VALÉNTINA VALËNTINA,6645,1910
 Valentine,Valentine,retenue,valentine,VALENTINE,52060,1825
+Valentino,Valentino,retenue,valentino,VALENTINO,2040,205
+Valère,Valère,retenue,valere,VALERE VALÈRE,3550,15
+Valérian,Valérian,retenue,valerian,VALERIAN VALÉRIAN,2995,165
+Valériane,Valériane,retenue,valeriane,VALERIANE VALÉRIANE,1130,0
+Valérie,Valérie,retenue,valerie,VALERIE VALÉRIE,253350,35
 Vanessa,Vanessa,retenue,vanessa,VANESSA VANÉSSA,80835,95
 Vanessa,Vanesa,meme_son,vanesa,VANESA,95,0
+Vanille,Vanille,retenue,vanille,VANILLE,1350,75
+Vannina,Vannina,retenue,vannina,VANNINA,335,5
+Varvara,Varvara,retenue,varvara,VARVARA,50,15
+Vasco,Vasco,retenue,vasco,VASCO,965,110
+Venceslas,Venceslas,retenue,venceslas,VENCESLAS,270,5
+Venus,Venus,retenue,venus,VENUS VÉNUS,315,20
 Vera,Vera,retenue,vera,VERA VÉRA,1635,75
+Vianney,Vianney,retenue,vianney,VIANNEY,4975,115
 Victoire,Victoire,retenue,victoire,VICTOIRE,33995,4780
 Victor,Victor,retenue,victor,VICTOR,136935,4295
 Victoria,Victoria,retenue,victoria,VICTORIA,47445,3650
 Victoria,Viktoria,meme_son,viktoria,VIKTORIA,680,75
+Victorin,Victorin,retenue,victorin,VICTORIN,1910,5
 Victorine,Victorine,retenue,victorine,VICTORINE,17955,80
 Viggo,Viggo,retenue,viggo,VIGGO,485,135
 Vincent,Vincent,retenue,vincent,VINCENT,232935,165
+Vincenzo,Vincenzo,retenue,vincenzo,VINCENZO,2550,90
 Violette,Violette,retenue,violette,VIOLETTE,24355,795
 Virgile,Virgile,retenue,virgile,VIRGILE,8455,140
+Virginia,Virginia,retenue,virginia,VIRGINIA,2705,10
+Virginie,Virginie,retenue,virginie,VIRGINIE,171550,5
+Vittoria,Vittoria,retenue,vittoria,VITTORIA,780,110
+Viviane,Viviane,retenue,viviane,VIVIANE,52885,45
+Vladimir,Vladimir,retenue,vladimir,VLADIMIR,2840,45
+Vladimir,Wladimir,meme_son,wladimir,WLADIMIR,940,0
+Wael,Wael,retenue,wael,WAEL WAÉL WAËL,6760,750
+Wafa,Wafa,retenue,wafa,WAFA,1570,30
+Walid,Walid,retenue,walid,WALID,12385,305
+Walid,Oualid,meme_son,oualid,OUALID,1855,5
+Walter,Walter,retenue,walter,WALTER,6600,20
+Wanda,Wanda,retenue,wanda,WANDA,3885,20
+Warren,Warren,retenue,warren,WARREN,6920,615
+Wassim,Wassim,retenue,wassim,WASSIM,15055,1335
+Wendy,Wendy,retenue,wendy,WENDY,14240,280
+Wesley,Wesley,retenue,wesley,WESLEY,5780,255
+Wilhelmine,Wilhelmine,retenue,wilhelmine,WILHELMINE,510,0
+Will,Will,retenue,will,WILL,570,75
+Willem,Willem,retenue,willem,WILLEM,1310,35
 William,William,retenue,william,WILLIAM,79960,1545
+Willow,Willow,retenue,willow,WILLOW,1265,330
+Wilson,Wilson,retenue,wilson,WILSON,2870,60
+Winnie,Winnie,retenue,winnie,WINNIE,135,10
+Winston,Winston,retenue,winston,WINSTON,175,10
+Wolfgang,Wolfgang,retenue,wolfgang,WOLFGANG,645,0
+Wyatt,Wyatt,retenue,wyatt,WYATT,3255,470
+Xabi,Xabi,retenue,xabi,XABI,550,10
 Xavier,Xavier,retenue,xavier,XAVIER,112705,80
+Xenia,Xenia,retenue,xenia,XENIA XÉNIA,240,0
+Xenia,Ksenia,meme_son,ksenia,KSENIA KSÉNIA,95,15
 Yaël,Yaël,retenue,yael,YAEL YAËL,10190,555
 Yaël,Yaelle,meme_son,yaelle,YAELLE YAËLLE,5175,225
+Yahya,Yahya,retenue,yahya,YAHYA YAHYÂ,3000,645
+Yahya,Yahia,meme_son,yahia,YAHIA,1270,160
+Yamina,Yamina,retenue,yamina,YAMINA,10335,160
+Yana,Yana,retenue,yana,YANA,645,75
+Yana,Yanna,meme_son,yanna,YANNA,565,20
+Yanis,Yanis,retenue,yanis,YANIS YANÏS,66470,2515
+Yanis,Yannis,meme_son,yannis,YANNIS,14625,200
+Yanis,Yaniss,meme_son,yaniss,YANISS YANÏSS,2320,65
+Yanis,Yanniss,meme_son,yanniss,YANNISS,45,0
 Yann,Yann,retenue,yann,YANN,86935,340
 Yann,Yan,meme_son,yan,YAN,5135,35
 Yann,Yanne,meme_son,yanne,YANNE,375,5
+Yannick,Yannick,retenue,yannick,YANNICK,91760,55
+Yannick,Yanick,meme_son,yanick,YANICK,3035,20
+Yannick,Yannic,meme_son,yannic,YANNIC,610,0
+Yara,Yara,retenue,yara,YARA,2380,725
+Yasmina,Yasmina,retenue,yasmina,YASMINA,14320,205
 Yasmine,Yasmine,retenue,yasmine,YASMINE,32550,2525
+Yasser,Yasser,retenue,yasser,YASSER,3350,355
+Yassine,Yassine,retenue,yassine,YASSINE,22310,1145
+Yassine,Yacine,meme_son,yacine,YACINE,16850,580
+Yassine,Yassin,meme_son,yassin,YASSIN YASSÎN,5665,270
+Yassine,Yasin,meme_son,yasin,YASIN YASÎN YÂSIN YÂSÎN,3510,180
+Yazid,Yazid,retenue,yazid,YAZID,4525,440
+Yelena,Yelena,retenue,yelena,YELENA YÉLENA YÉLÈNA YÉLÉNA,1870,175
+Yelena,Iéléna,meme_son,ielena,IELENA,55,0
+Yoann,Yoann,retenue,yoann,YOANN,42735,125
+Yoann,Yohann,meme_son,yohann,YOHANN,23020,80
+Yoann,Yoan,meme_son,yoan,YOAN,16445,110
+Yona,Yona,retenue,yona,YONA,2120,80
+Yona,Yonah,meme_son,yonah,YONAH,305,55
+Youenn,Youenn,retenue,youenn,YOUENN,2025,70
+Younès,Younès,retenue,younes,YOUNES YOUNÈS YOUNÉS,21260,1795
+Younès,Youness,meme_son,youness,YOUNESS YOUNÈSS,3070,110
+Youri,Youri,retenue,youri,YOURI,3350,170
+Youri,Yuri,meme_son,yuri,YURI,775,155
+Youri,Iouri,meme_son,iouri,IOURI,25,0
+Yousra,Yousra,retenue,yousra,YOUSRA,6030,485
+Yousra,Youssra,meme_son,youssra,YOUSSRA,2005,125
+Yousra,Yusra,meme_son,yusra,YUSRA YÜSRA,570,145
 Youssef,Youssef,retenue,youssef,YOUSSEF,22705,1800
 Youssef,Yousef,meme_son,yousef,YOUSEF,560,55
 Youssef,Youcef,meme_son,youcef,YOUCEF,6695,365
 Youssef,Yusuf,meme_son,yusuf,YUSUF YUSÛF YÛSUF,5055,740
+Youssouf,Youssouf,retenue,youssouf,YOUSSOUF,4555,750
+Ysée,Ysée,retenue,ysee,YSEE YSÉE,2285,830
+Ysée,Yse,meme_son,yse,YSE YSÉ,800,170
+Ysée,Isée,meme_son,isee,ISEE ISÉE,530,90
+Ysée,Isé,meme_son,ise,ISE ISÉ,10,5
+Yumi,Yumi,retenue,yumi,YUMI,550,90
+Yuna,Yuna,retenue,yuna,YUNA YÙNA YÛNA YÜNA,6180,1215
+Yunus,Yunus,retenue,yunus,YUNUS YUNÛS YÛNUS,1695,315
+Yunus,Younous,meme_son,younous,YOUNOUS,675,165
+Yves,Yves,retenue,yves,YVES,229570,35
 Yvonne,Yvonne,retenue,yvonne,YVONNE,256930,15
+Zacharie,Zacharie,retenue,zacharie,ZACHARIE,5780,355
+Zacharie,Zakarie,meme_son,zakarie,ZAKARIE,130,10
+Zachary,Zachary,retenue,zachary,ZACHARY,2650,175
+Zachary,Zakary,meme_son,zakary,ZAKARY,870,75
+Zachary,Zackary,meme_son,zackary,ZACKARY,820,70
+Zack,Zack,retenue,zack,ZACK,2665,535
+Zack,Zak,meme_son,zak,ZAK,275,30
+Zack,Zac,meme_son,zac,ZAC,250,55
+Zadig,Zadig,retenue,zadig,ZADIG,635,60
+Zahra,Zahra,retenue,zahra,ZAHRA,4730,445
 Zakaria,Zakaria,retenue,zakaria,ZAKARIA ZAKARÏA,14790,1505
 Zakaria,Zakarya,meme_son,zakarya,ZAKARYA,2620,415
 Zakaria,Zakariya,meme_son,zakariya,ZAKARIYA ZAKARIYÂ,3110,520
+Zayan,Zayan,retenue,zayan,ZAYAN ZAYÂN,1210,565
+Zayd,Zayd,retenue,zayd,ZAYD,3775,1370
+Zayd,Zaïd,meme_son,zaid,ZAID ZAÏD,1245,290
+Zayd,Zeyd,meme_son,zeyd,ZEYD,820,325
+Zayn,Zayn,retenue,zayn,ZAYN ZAŸN,5885,3160
+Zayn,Zain,meme_son,zain,ZAIN ZAÏN,640,260
+Zayn,Zayne,meme_son,zayne,ZAYNE,90,35
+Zaynab,Zaynab,retenue,zaynab,ZAYNAB,2115,470
+Zaynab,Zayneb,meme_son,zayneb,ZAYNEB,1905,380
+Zaynab,Zainab,meme_son,zainab,ZAINAB ZAÏNAB,1135,200
+Zaynab,Zeynab,meme_son,zeynab,ZEYNAB,805,270
+Zaynab,Zeinab,meme_son,zeinab,ZEINAB ZEÏNAB,755,160
+Zélia,Zélia,retenue,zelia,ZELIA ZÉLIA,3635,145
+Zélie,Zélie,retenue,zelie,ZELIE ZÈLIE ZÉLIE,17360,1605
+Zéphyr,Zéphyr,retenue,zephyr,ZEPHYR ZÉPHYR,1010,230
+Zeynep,Zeynep,retenue,zeynep,ZEYNEP,3170,295
+Ziad,Ziad,retenue,ziad,ZIAD,2295,215
+Ziad,Ziyad,meme_son,ziyad,ZIYAD ZIYÂD,2750,375
+Ziad,Zyad,meme_son,zyad,ZYAD,1675,165
+Zina,Zina,retenue,zina,ZINA,2925,195
+Zina,Zyna,meme_son,zyna,ZYNA,80,15
+Zineb,Zineb,retenue,zineb,ZINEB,3600,125
+Zineb,Zyneb,meme_son,zyneb,ZYNEB,135,20
+Zion,Zion,retenue,zion,ZION ZÏON,535,185
+Zita,Zita,retenue,zita,ZITA,975,115
 Zoé,Zoé,retenue,zoe,ZOE ZOÈ ZOÉ ZOË,74965,4360
+Zoé,Zoey,meme_son,zoey,ZOEY,690,120
+Zoé,Zoee,meme_son,zoee,ZOEE ZOÉE,210,0
+Zofia,Zofia,retenue,zofia,ZOFIA,375,15
+Zohra,Zohra,retenue,zohra,ZOHRA,6895,145
+Zoïa,Zoïa,retenue,zoia,ZOIA ZOÏA,85,0
+Zoïa,Zoya,meme_son,zoya,ZOYA,465,100
+Zola,Zola,retenue,zola,ZOLA,1120,210
+Zoran,Zoran,retenue,zoran,ZORAN,880,35

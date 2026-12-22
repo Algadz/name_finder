@@ -13,8 +13,10 @@ if len(notes) != len(noms) * len(A): err.append("notes manquantes")
 if any(not 0 <= int(n["note"]) <= 9 for n in notes): err.append("note hors de 0-9")
 cles = [g["cle"] for g in gra]
 if len(set(cles)) != len(cles): err.append("graphie rattachée à deux prénoms")
-tot = defaultdict(int)
-for s in stat: tot[s["prenom"]] += int(s["nombre"])
+tot, avant1950 = defaultdict(int), defaultdict(int)
+for s in stat:
+    tot[s["prenom"]] += int(s["nombre"])
+    if int(s["annee"]) < 1950: avant1950[s["prenom"]] += int(s["nombre"])
 for p in pren:
     if tot[p["prenom"]] != int(p["total_1900_2025"]): err.append(f"total faux : {p['prenom']}")
 saisi = {p["prenom"]: p["sexe_saisi"] for p in lire_prenoms()}
@@ -25,7 +27,7 @@ proto = [p for p in lire_prenoms() if p["lot"] == "prototype"]
 for a in ("fre", "hau", "mar"):
     x, y = [p["j"][a] for p in proto], [v[p["prenom"]][a] for p in proto]
     print(f"  {a} {st.correlation(x, y):.2f}  plus gros écarts :", sorted(((p["prenom"], i, j) for p, i, j in zip(proto, x, y)), key=lambda t: -abs(t[1] - t[2]))[:8])
-print("\nRétro élevé, mais moins de 5 % des naissances avant 1950 :", [n for n in noms if v[n]["ret"] >= 6 and sum(int(s["nombre"]) for s in stat if s["prenom"] == n and int(s["annee"]) < 1950) < .05 * tot[n]])
+print("\nRétro élevé, mais moins de 5 % des naissances avant 1950 :", [n for n in noms if v[n]["ret"] >= 6 and avant1950[n] < .05 * tot[n]])
 mu = [st.mean(p["v"][i] for p in P) for i in range(len(A))]
 sd = [st.pstdev(p["v"][i] for p in P) for i in range(len(A))]
 print("\nÉcart-type par attribut :", {a: round(s, 1) for a, s in zip(A, sd)})
