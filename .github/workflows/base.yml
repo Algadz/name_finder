@@ -1,0 +1,55 @@
+name: Base de données
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-${{ github.ref }}
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Contrôler les données
+        run: python3 donnees/scripts/controler.py
+      - name: Tester l'import
+        run: python3 -m unittest discover -s base/tests
+
+  importer:
+    needs: controler
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Vérifier les accès Cloudflare
+        id: acces
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::D1 n'a pas été mise à jour : ajouter les secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID."
+          fi
+      - uses: actions/checkout@v6
+        if: steps.acces.outputs.ok
+      - uses: actions/setup-node@v6
+        if: steps.acces.outputs.ok
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        if: steps.acces.outputs.ok
+      - name: Mettre à jour D1
+        if: steps.acces.outputs.ok
+        run: npm run base:enligne

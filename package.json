@@ -1,0 +1,13 @@
+{
+  "name": "name-finder",
+  "private": true,
+  "scripts": {
+    "base:sql": "python3 base/scripts/importer.py > import.sql",
+    "base:local": "npm run base:sql && wrangler d1 migrations apply name-finder --local && wrangler d1 execute name-finder --local --yes --file import.sql",
+    "base:enligne": "npm run base:sql && wrangler d1 migrations apply name-finder --remote && wrangler d1 execute name-finder --remote --yes --file import.sql",
+    "test": "python3 -m unittest discover -s base/tests"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}

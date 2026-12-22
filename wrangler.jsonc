@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "name-finder",
+  "compatibility_date": "2026-12-22",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "name-finder",
+      "database_id": "a9d5d493-0ae8-4d2c-a7c0-e44a9b80babf",
+      "migrations_dir": "base/migrations"
+    }
+  ]
+}
