@@ -4,67 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le jeu des prénoms</title>
-<meta name="description" content="15 questions sur vos goûts, puis 8 prénoms choisis selon vos réponses.">
+<meta name="description" content="Répondez à 15 questions, puis découvrez un par un des prénoms choisis selon vos goûts.">
 <meta name="theme-color" content="#ffd257" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#3b0d17" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="jeu/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
-<link rel="stylesheet" href="jeu/style.css">
-<script type="module" src="jeu/appli.js"></script>
+<link rel="stylesheet" href="jeu/style.css?v=2">
+<script type="module" src="jeu/appli.js?v=2"></script>
 </head>
 <body>
-<main>
-<section id="accueil">
-  <div class="pile" aria-hidden="true"><span class="ruban">Gaspard</span><span class="ruban">Alma</span><span class="ruban">Ulysse</span><span class="ruban">Romy</span><span class="ruban">Joséphine</span><span class="ruban">Malo</span><span class="ruban">Céleste</span><span class="ruban">Milo</span></div>
-  <div>
+<main id="accueil">
+  <div class="penderie" aria-hidden="true">
+    <div class="tissu" data-tissu="0"><span class="etiquette">Ulysse</span></div>
+    <div class="tissu" data-tissu="1"><span class="etiquette">Romy</span></div>
+    <div class="tissu" data-tissu="2"><span class="etiquette">Gaspard</span></div>
+    <div class="tissu" data-tissu="3"><span class="etiquette">Alma</span></div>
+    <div class="tissu" data-tissu="4"><span class="etiquette">Malo</span></div>
+    <div class="tissu" data-tissu="5"><span class="etiquette">Céleste</span></div>
+  </div>
+  <div class="entree">
     <h1>Le prénom que vous n’aviez pas en tête</h1>
-    <p>15 questions, puis 8 prénoms choisis selon vos réponses.</p>
+    <p>15 questions sur vos goûts, puis des prénoms à découvrir un par un.</p>
+    <div id="encours" hidden>
+      <button class="principal" id="reprendre">Reprendre ma partie</button>
+      <p id="encours-texte"></p>
+      <button class="lien" id="recommencer" aria-expanded="false" aria-controls="formulaire">Commencer une nouvelle partie</button>
+    </div>
     <form id="formulaire">
-      <fieldset><legend>Vous cherchez un prénom</legend><div class="rang">
+      <fieldset><legend>Vous cherchez un prénom</legend><div class="genres">
         <label class="puce"><input type="radio" name="genre" value="f"><span>de fille</span></label>
         <label class="puce"><input type="radio" name="genre" value="m"><span>de garçon</span></label>
-        <label class="puce"><input type="radio" name="genre" value="a" checked><span>peu importe</span></label>
+        <label class="puce"><input type="radio" name="genre" value="a" checked><span>les deux</span></label>
       </div></fieldset>
-      <fieldset><legend>Il doit bien se prononcer aussi</legend><div class="rang">
-        <label class="puce"><input type="checkbox" id="anglais"><span>en anglais</span></label>
-        <label class="puce"><input type="checkbox" id="allemand"><span>en allemand</span></label>
-      </div></fieldset>
-      <div><label class="etiquette" for="en-tete">Prénoms déjà en tête (facultatif)</label>
-        <input class="champ" id="en-tete" autocomplete="off" placeholder="Jules, Alice">
-        <small>Ils orientent le jeu et ne vous seront pas reproposés.</small></div>
-      <div><label class="etiquette" for="fratrie">Prénoms des frères et sœurs (facultatif)</label>
-        <input class="champ" id="fratrie" autocomplete="off">
-        <small>Pour rester dans le même esprit. Ils restent dans votre navigateur.</small></div>
-      <div><label class="etiquette" for="eviter">Prénoms à éviter (facultatif)</label>
-        <input class="champ" id="eviter" autocomplete="off">
-        <small>Ils ne seront pas proposés.</small></div>
-      <div><label class="etiquette" for="famille">Nom de famille (facultatif)</label>
-        <input class="champ" id="famille" autocomplete="off">
-        <small>Pour éviter les enchaînements malheureux. Il reste dans votre navigateur.</small></div>
-      <div class="rang"><button class="principal" id="commencer" disabled>Chargement…</button><button type="button" id="reprendre" hidden>Reprendre ma partie</button></div>
+      <details id="precisions">
+        <summary>Préciser votre recherche <small>nom de famille, frères et sœurs, langues</small></summary>
+        <div class="precisions">
+          <div><label class="intitule" for="famille">Nom de famille</label>
+            <input class="champ" id="famille" autocomplete="off">
+            <small>Pour éviter les enchaînements malheureux. Il reste dans votre navigateur.</small></div>
+          <div><label class="intitule" for="fratrie">Prénoms des frères et sœurs</label>
+            <input class="champ" id="fratrie" autocomplete="off">
+            <small>Pour rester dans le même esprit. Ils restent dans votre navigateur.</small></div>
+          <div><label class="intitule" for="en-tete">Prénoms déjà en tête</label>
+            <input class="champ" id="en-tete" autocomplete="off" placeholder="Jules, Alice">
+            <small>Ils orientent le jeu et ne vous seront pas reproposés.</small></div>
+          <div><label class="intitule" for="eviter">Prénoms à éviter</label>
+            <input class="champ" id="eviter" autocomplete="off"></div>
+          <fieldset><legend>Il doit bien se prononcer aussi</legend><div class="genres">
+            <label class="puce"><input type="checkbox" id="anglais"><span>en anglais</span></label>
+            <label class="puce"><input type="checkbox" id="allemand"><span>en allemand</span></label>
+          </div></fieldset>
+        </div>
+      </details>
+      <div class="depart"><button class="principal" id="commencer" disabled>Chargement…</button></div>
       <p id="erreur" role="alert" hidden>Les prénoms n’ont pas pu être chargés. Vérifiez votre connexion, puis rechargez la page.</p>
     </form>
+    <details class="sources"><summary>D’où viennent les chiffres</summary>
+      <p>Naissances en France : INSEE, Fichier des prénoms, édition 2025. Suisse : Office fédéral de la statistique, STATPOP 2025. Canada : adapté de Statistique Canada, tableau 17-10-0147-01, 2026 ; cela ne constitue pas une approbation de ce produit par Statistique Canada. Québec : Retraite Québec, Banque de prénoms, licence CC BY 4.0, données regroupées. Le style et le son de chaque prénom sont des estimations.</p></details>
   </div>
-</section>
-
-<section id="partie" hidden>
-  <div class="barre"><button class="discret" id="retour">Retour</button><i><b id="avance"></b></i><span id="numero"></span></div>
-  <div id="question"></div>
-  <div><p id="restants"></p><div id="nuage" aria-hidden="true"></div></div>
-</section>
-
-<section id="resultats" hidden>
-  <div><h2 id="titre-resultats" tabindex="-1"></h2><p id="aide"></p></div>
-  <div id="proposition" class="carte" hidden><p id="proposition-texte"></p><div class="rang"><button class="principal" id="proposition-oui">Départager</button><button id="proposition-non">Plus tard</button></div></div>
-  <div id="liste"></div>
-  <div class="rang"><button class="principal" id="affiner">Affiner avec mes réactions</button><button id="copier">Copier mon bilan</button><button class="discret" id="rejouer">Nouvelle partie</button></div>
-  <p id="message" role="status" hidden></p>
-  <textarea id="bilan" class="champ" rows="9" readonly hidden aria-label="Bilan"></textarea>
-  <div id="coups" hidden><h2>Vos coups de cœur</h2><div id="favoris"></div><p><button id="departager" hidden>Départager mes coups de cœur</button></p></div>
-  <small>Naissances en France : INSEE, Fichier des prénoms, édition 2025. Suisse : Office fédéral de la statistique, STATPOP 2025. Canada : adapté de Statistique Canada, tableau 17-10-0147-01, 2026 ; cela ne constitue pas une approbation de ce produit par Statistique Canada. Québec : Retraite Québec, Banque de prénoms, licence CC BY 4.0, données regroupées. Le style et le son de chaque prénom sont des estimations.</small>
-</section>
-<section id="finale" hidden></section>
 </main>
+
+<div id="jeu" hidden>
+  <main id="plateau">
+    <header class="barre">
+      <button class="lien" id="retour">Retour</button>
+      <div id="couture" role="img"></div>
+      <button id="ouvrir-carnet"></button>
+    </header>
+    <div id="scene"></div>
+  </main>
+  <aside id="cote" aria-label="Mes coups de cœur"></aside>
+</div>
+
+<dialog id="carnet" aria-label="Mes coups de cœur"></dialog>
+<p id="annonce" role="status"></p>
 </body>
 </html>

@@ -1,132 +1,172 @@
 import { creerMoteur, adapter, SEQUENCE, QUESTIONS, LIBELLES } from './moteur.js';
+import { emballer, deballer } from './sauvegarde.js';
+import { T } from './textes.js';
 
 const $ = id => document.getElementById(id);
 const CLE = 'jeu-prenoms-5';
-let moteur, signature, s = null, historique = [];
+const TISSUS = 6;
+// Un double appui ne doit pas répondre aussi à l'écran suivant.
+const PAUSE = 250;
+let moteur, attributs, s = null;
+let ecran = 'accueil'; // accueil, question, prenom, conseil, finale, fini
+let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
+let ouvert = null;     // prénom déplié dans le carnet
+let affiche = 0;
+const pile = [];       // états précédents, pour le retour
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nom = i => moteur.prenoms[i].n;
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify({ signature, s })); } catch { /* navigation privée */ } };
-const oublier = () => { try { localStorage.removeItem(CLE); } catch { /* navigation privée */ } };
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(emballer(s, moteur.prenoms, attributs))); } catch { /* navigation privée */ } };
 function relire() {
-  try {
-    const p = JSON.parse(localStorage.getItem(CLE));
-    return p?.signature === signature ? p.s : null;
-  } catch { return null; }
+  try { return deballer(JSON.parse(localStorage.getItem(CLE)), moteur.prenoms, attributs); } catch { return null; }
 }
-function montrer(id) {
-  for (const q of ['accueil', 'partie', 'resultats', 'finale']) $(q).hidden = q !== id;
+
+// ---------- Dessins
+
+const COEUR = '<svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 10 2.2C22 12 19 15.5 12 21z"/></svg>';
+const CROIX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const VAGUE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-6 6-6 9-2s6 4 9-2"/></svg>';
+const COL = '<svg class="col" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0005" d="M0 0h400Q200 96 0 0"/><path fill="none" stroke="var(--col)" stroke-width="30" d="M-20-6Q200 102 420-6"/><path fill="none" stroke="#0003" stroke-width="30" stroke-dasharray="2 5" d="M-20-6Q200 102 420-6"/></svg>';
+const etiquette = (i, plus = '') => `<span class="etiquette ${plus}" style="--l:${nom(i).length}">${nom(i)}</span>`;
+const tissu = n => `data-tissu="${n % TISSUS}"`;
+
+function couture(fait, total, texte) {
+  $('couture').innerHTML = Array.from({ length: total }, (_, z) => `<i class="${z < fait ? 'fait' : z === fait ? 'ici' : ''}"></i>`).join('');
+  $('couture').setAttribute('aria-label', texte);
+}
+
+let minuteur;
+function annoncer(texte) {
+  $('annonce').textContent = texte;
+  $('annonce').classList.add('vu');
+  clearTimeout(minuteur);
+  minuteur = setTimeout(() => $('annonce').classList.remove('vu'), 2200);
+}
+
+// ---------- Écrans
+
+function afficher() {
+  const jeu = ecran !== 'accueil';
+  $('accueil').hidden = jeu;
+  $('jeu').hidden = !jeu;
+  affiche = performance.now();
+  if (!jeu) return accueil();
+  if (ecran === 'question') question();
+  else if (ecran === 'prenom') prenom();
+  else if (ecran === 'conseil') conseil();
+  else if (ecran === 'finale') finale();
+  else fini();
+  carnet();
   scrollTo(0, 0);
+  $('scene').querySelector('h2')?.focus({ preventScroll: true });
 }
 
-function etape() {
-  if (s.finale) return finale();
-  if (s.qn >= SEQUENCE.length) {
-    s.liste ??= moteur.composerListe(s);
-    garder();
-    return resultats();
-  }
-  s.question ??= moteur.prochaineQuestion(s);
-  garder();
-  montrer('partie');
-  const q = s.question;
-  $('avance').style.width = `${s.qn / SEQUENCE.length * 100}%`;
-  $('numero').textContent = `${s.qn + 1} sur ${SEQUENCE.length}`;
-  const bouton = (contenu, i) => `<button data-i="${i}">${contenu}</button>`;
-  const ruban = i => `<span class="ruban">${nom(i)}</span>`;
+function accueil() {
+  $('encours').hidden = !s;
+  $('formulaire').hidden = !!s;
+  $('recommencer').setAttribute('aria-expanded', !s);
+  if (s) $('encours-texte').textContent = T.enCours(s.favoris.length);
+}
+
+function question() {
+  const q = s.question, bouton = (texte, i) => `<button data-i="${i}">${texte}</button>`;
+  const nomme = (i, z) => `<button class="etiquette" data-i="${z}">${nom(i)}</button>`;
+  couture(s.qn, SEQUENCE.length, T.avanceQuestions(s.qn + 1, SEQUENCE.length));
+  let haut, bas, etoffe = '';
   if (q.t === 'D') {
-    $('question').innerHTML = `<h2 tabindex="-1">Plutôt lequel ?</h2><div class="duel">${bouton(ruban(q.a), 0)}${bouton(ruban(q.b), 1)}</div><div class="choix">${bouton('Les deux', 2)}${bouton('Aucun des deux', 3)}</div>`;
+    haut = `<h2 tabindex="-1">${T.duel}</h2><div class="noms">${nomme(q.a, 0)}${nomme(q.b, 1)}</div>`;
+    bas = `<div class="choix deux">${bouton(T.lesDeux, 2)}${bouton(T.aucunDeux, 3)}</div>`;
   } else if (q.t === 'T') {
-    $('question').innerHTML = `<h2 tabindex="-1">Et parmi ces trois ?</h2><div class="duel trio">${q.l.map((i, z) => bouton(ruban(i), z)).join('')}</div><div class="choix">${bouton('Aucun des trois', 3)}</div>`;
-  } else if (q.t === 'P') {
-    $('question').innerHTML = `<h2 tabindex="-1">Qu’est-ce qui coince ?</h2><span class="ruban seul">${nom(q.a)}</span><div class="choix">${[...moteur.nuances(q.a).map(a => a[1]), 'Je ne sais pas'].map(bouton).join('')}</div>`;
-  } else if (q.t === 'R') {
-    $('question').innerHTML = `<h2 tabindex="-1">Et celui-ci ?</h2><span class="ruban seul">${nom(q.a)}</span><div class="choix">${['Oui', 'Presque', 'Non'].map(bouton).join('')}</div>`;
+    haut = `<h2 tabindex="-1">${T.trio}</h2><div class="noms t">${q.l.map(nomme).join('')}</div>`;
+    bas = `<div class="choix">${bouton(T.aucunTrois, 3)}</div>`;
+  } else if (q.t === 'R' || q.t === 'P') {
+    etoffe = tissu(s.qn);
+    haut = `${COL}<h2 tabindex="-1" class="entre">${etiquette(q.a, 'grand')}</h2>`;
+    bas = q.t === 'R' ? `<h3 style="text-align:center">${T.reaction}</h3>${avis([0, 1, 2], 'i')}`
+      : raisonsPresque(moteur.nuances(q.a).map(([, mot], i) => [i, mot]), 'i', moteur.nuances(q.a).length);
   } else {
-    const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k);
-const plusieurs = q.k === 'ori', dernier = choix.length - 1;
-    $('question').innerHTML = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? '<p>Plusieurs réponses possibles.</p>' : ''}<div class="choix">${choix.map((a, i) => (plusieurs && i < dernier
-      ? `<button data-multi="${i}" aria-pressed="false">${a[0]}</button>` : bouton(adapter(a[0], s.o.genre), i))).join('')}</div>${plusieurs ? '<button class="principal" id="valider" disabled>Valider</button>' : ''}`;
+    const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k), plusieurs = q.k === 'ori', dernier = choix.length - 1;
+    haut = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? `<p>${T.plusieurs}</p>` : `<small>${places()}</small>`}`;
+    const textes = choix.map(a => adapter(a[0], s.o.genre));
+    bas = `<div class="choix ${plusieurs ? 'deux' : textes.some(t => t.length > 24) ? 'long' : ''}">${textes.map((t, i) => (plusieurs && i < dernier
+      ? `<button data-multi="${i}" aria-pressed="false">${t}</button>` : bouton(t, i))).join('')}</div>${plusieurs ? `<button class="principal" id="valider" disabled>${T.valider}</button>` : ''}`;
   }
-  $('question').querySelector('h2').focus({ preventScroll: true });
-  nuage();
+  $('scene').innerHTML = `<div class="haut ${etoffe && 'tissu'}" ${etoffe}>${haut}</div><div class="panneau">${bas}</div>`;
 }
 
-// Au-delà de 300 prénoms, chaque lettre du nuage en représente plusieurs : elle montre le mieux placé.
-const LETTRES = 300;
-function nuage() {
+/** Les trois boutons sont toujours dans le même ordre et à la même place. */
+function avis([oui, presque, non], attribut) {
+  return `<div class="trois"><button data-${attribut}="${non}">${CROIX}${T.non}</button><button data-${attribut}="${presque}">${VAGUE}${T.presque}</button><button data-${attribut}="${oui}">${COEUR}${T.oui}</button></div>`;
+}
+const raisonsPresque = (liste, attribut, autre) => `<h3 style="text-align:center">${T.coince}</h3><div class="choix deux">${[...liste, [autre, T.jeNeSaisPas]].map(([k, mot]) => `<button data-${attribut}="${k}">${mot}</button>`).join('')}</div>`;
+
+function places() {
   const r = moteur.classement(s), total = moteur.possibles(s).length, max = r[0]?.[1] ?? 0;
-  const parLettre = Math.ceil(moteur.prenoms.length / LETTRES), lettres = new Map();
-  let places = 0;
-  for (const [i, score] of r) {
-    const q = Math.exp((score - max) / .45), z = Math.floor(i / parLettre);
-    if (q > .15) places++;
-    if (!lettres.has(z)) lettres.set(z, [i, q]);
-  }
-  const c = $('nuage'), taille = Math.ceil(moteur.prenoms.length / parLettre);
-  if (c.childElementCount !== taille) c.innerHTML = '<span></span>'.repeat(taille);
-  for (let z = 0; z < taille; z++) {
-    const [i, q] = lettres.get(z) ?? [-1, 0], e = c.children[z];
-    e.hidden = i < 0;
-    if (i < 0) continue;
-    if (e.textContent !== nom(i)[0]) e.textContent = nom(i)[0];
-    e.style.opacity = .16 + .84 * Math.min(1, q * 1.3);
-    e.style.transform = `scale(${(.65 + .7 * q).toFixed(2)})`;
-  }
-  const pl = places > 1 ? 's' : '';
-  $('restants').textContent = s.qn ? `${places} prénom${pl} bien placé${pl} sur ${total}` : `${total} prénoms au départ`;
+  return s.qn ? T.enLice(r.filter(a => Math.exp((a[1] - max) / .45) > .15).length, total) : T.auDepart(total);
 }
 
-// Duels entre coups de cœur, puis les prénoms retenus.
+const courant = () => s.liste.find(a => !s.reactions[a.i]);
+
+function faits(i) {
+  const p = moteur.prenoms[i];
+  return [T.parAn(p.moyenne_2023_2025), ...(p.ailleurs ? [T.ailleurs(p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
+}
+const avecNom = i => (s.o.famille ? `<strong>${echapper(`${nom(i)} ${s.o.famille}`)}</strong>` : '');
+function pourquoi(i) {
+  const t = moteur.raisons(s, i).join(', ');
+  return t ? t[0].toUpperCase() + t.slice(1) : T.decale;
+}
+
+function prenom() {
+  const a = courant(), n = s.liste.indexOf(a);
+  couture(n, s.liste.length, T.avanceListe(n + 1, s.liste.length));
+  $('scene').innerHTML = `<div class="haut tissu" ${tissu(s.montres.length + n)}>${COL}<h2 tabindex="-1" class="${coince ? '' : 'entre'}">${etiquette(a.i, 'grand')}</h2>${a.surprise ? `<span class="surprise">${T.surprise}</span>` : ''}</div>
+<div class="panneau">${coince ? raisonsPresque(moteur.nuances(a.i), 'r', 'p')
+    : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p><small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}`}</div>`;
+}
+
+// On propose la finale au moment où elle devient utile, sans jamais l'imposer.
+function conseil() {
+  couture(1, 1, T.carnetBouton(s.favoris.length));
+  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.conseil(s.favoris.length, moteur.finaleConseillee(s) === 'panne')}</h2><p>${T.conseilTexte}</p><div class="rangee centre" aria-hidden="true">${s.favoris.slice(-12).map(i => etiquette(i)).join('')}</div></div>
+<div class="panneau"><div class="choix"><button class="principal" data-f="demarrer">${T.departager}</button><button data-f="reporter">${T.continuer}</button></div></div>`;
+}
+
 function finale() {
-  garder();
-  montrer('finale');
-  const duel = moteur.duelFinale(s), ruban = i => `<span class="ruban">${nom(i)}</span>`;
+  const duel = moteur.duelFinale(s);
   if (duel) {
-    const { faits, total } = moteur.avancementFinale(s);
-    $('finale').innerHTML = `<h2 tabindex="-1">Lequel gardez-vous ?</h2><p>Duel ${faits + 1} sur ${total} environ</p>
-<div class="duel"><button data-f="0">${ruban(duel[0])}</button><button data-f="1">${ruban(duel[1])}</button></div>
-<div class="choix"><button data-f="2">Garder les deux</button><button class="discret" data-quitter>Retour à ma liste</button></div>`;
-  } else {
-    $('finale').innerHTML = `<h2 tabindex="-1">Vos finalistes</h2><div class="choix">${moteur.finalistes(s).map(ruban).join('')}</div>
-<div class="choix"><button class="principal" data-quitter>Retour à ma liste</button><button data-refaire>Refaire les duels</button></div>`;
+    const { faits: n, total } = moteur.avancementFinale(s);
+    couture(n, total, T.avanceFinale(n + 1, total));
+    $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.finale}</h2><div class="noms">${duel.map((i, z) => `<button class="etiquette" data-f="${z}">${nom(i)}</button>`).join('')}</div><small>${T.avanceFinale(n + 1, total)}</small></div>
+<div class="panneau"><div class="choix deux"><button data-f="2">${T.garderDeux}</button><button data-f="quitter">${T.continuer}</button></div></div>`;
+    return;
   }
-  $('finale').querySelector('h2').focus({ preventScroll: true });
+  couture(1, 1, T.finalistes);
+  $('scene').innerHTML = `<div class="haut tissu palmares" ${tissu(4)}>${COL}<h2 tabindex="-1">${T.finalistes}</h2>${moteur.finalistes(s).map(i => etiquette(i, 'entre')).join('')}</div>
+<div class="panneau"><div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
 }
 
-function resultats() {
-  montrer('resultats');
-  const l = s.liste.length;
-  $('titre-resultats').textContent = !l ? 'Vous avez tout vu' : s.tour > 1 ? 'La suite de vos prénoms' : l > 1 ? `Vos ${l} prénoms` : 'Votre prénom';
-  $('aide').textContent = l ? 'Réagissez à chacun, puis affinez : la liste suivante en tiendra compte.' : 'Tous les prénoms correspondant à vos critères ont été montrés.';
-  $('affiner').hidden = !l;
-  $('message').hidden = $('bilan').hidden = true;
-  $('liste').innerHTML = s.liste.map(a => `<article class="carte" data-n="${a.i}"></article>`).join('');
-  s.liste.forEach(a => carte(a.i));
-  coups();
-  $('titre-resultats').focus({ preventScroll: true });
+function fini() {
+  couture(1, 1, T.toutVu);
+  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau"><button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
 }
 
-function carte(i) {
-  const a = s.liste.find(q => q.i === i), p = moteur.prenoms[i], r = s.reactions[i];
-  const texte = moteur.raisons(s, i).join(', '), nuance = r && r !== 'o' && r !== 'n';
-  const bouton = (k, mot, actif) => `<button data-r="${k}" aria-pressed="${!!actif}">${mot}</button>`;
-  const parAn = p.moyenne_2023_2025;
-  const faits = [parAn ? `En moyenne ${parAn.toLocaleString('fr-FR')} naissance${parAn > 1 ? 's' : ''} par an en France` : 'Presque jamais donné en France aujourd’hui',
-    ...(p.ailleurs ? [`plus donné ${p.ailleurs}`] : []), ...(p.graphies.length ? [`s’écrit aussi ${p.graphies.slice(0, 3).join(', ')}`] : [])].join(', ');
-  document.querySelector(`[data-n="${i}"]`).innerHTML = `<span class="ruban">${p.n}</span>${a.surprise ? '<span class="surprise">La surprise</span>' : ''}
-<p>${s.o.famille ? `<strong>${echapper(`${p.n} ${s.o.famille}`)}</strong><br>` : ''}${texte ? texte[0].toUpperCase() + texte.slice(1) + '.' : 'Un pas de côté par rapport à vos réponses.'}<br><small>${faits}.</small></p>
-<div class="rang">${bouton('o', 'J’aime', r === 'o')}${bouton('p', 'Presque', nuance)}${bouton('n', 'Non', r === 'n')}</div>
-${nuance ? `<div><p>Qu’est-ce qui coince ?</p><div class="rang nuance">${moteur.nuances(i).map(([k, mot]) => bouton(k, mot, r === k)).join('')}</div></div>` : ''}`;
-}
+// ---------- Carnet : un panneau à droite sur ordinateur, une feuille sur téléphone
 
-function coups() {
-  const conseil = moteur.finaleConseillee(s);
-  $('proposition').hidden = !conseil;
-  $('proposition-texte').textContent = conseil === 'panne' ? 'Deux listes sans coup de cœur : et si vous départagiez vos favoris ?' : `Déjà ${s.favoris.length} coups de cœur : et si vous les départagiez ?`;
-  $('departager').hidden = !!conseil || !moteur.finalePossible(s);
-  $('coups').hidden = !s.favoris.length;
-  $('favoris').innerHTML = s.favoris.map(i => `<span class="ruban">${nom(i)}</span>`).join('');
+function carnet() {
+  const n = s.favoris.length, presque = Object.keys(s.reactions).map(Number).filter(i => !['o', 'n'].includes(s.reactions[i]));
+  $('ouvrir-carnet').innerHTML = `${COEUR}${n}`;
+  $('ouvrir-carnet').setAttribute('aria-label', T.carnetBouton(n));
+  const rangee = l => `<div class="rangee">${l.map(i => `<button class="etiquette" data-voir="${i}" aria-pressed="${i === ouvert}">${nom(i)}</button>`).join('')}</div>`;
+  const detail = l => (l.includes(ouvert) ? `<div class="detail"><h3>${s.o.famille ? avecNom(ouvert) : nom(ouvert)}</h3><small>${faits(ouvert)}</small>${s.finale ? '' : `<button data-basculer="${ouvert}">${s.reactions[ouvert] === 'o' ? T.retirer : T.remettre}</button>`}</div>` : '');
+  const finalistes = (s.finalistes ?? []).filter(i => s.favoris.includes(i)), autres = s.favoris.filter(i => !finalistes.includes(i));
+  const html = `<div class="pages"><div class="tete"><h2>${n ? T.carnetBouton(n) : T.carnet}</h2><button class="lien fermer" data-fermer>${T.fermer}</button></div>
+${n ? '' : `<p>${T.vide}</p>`}${moteur.finalePossible(s) && !s.finale ? `<button class="principal" data-departager>${T.departager}</button>` : ''}
+${finalistes.length ? `<h3>${T.finalistes}</h3>${detail(finalistes)}${rangee(finalistes)}${autres.length ? `<h3>${T.autres}</h3>` : ''}` : ''}${detail(autres)}${rangee(autres)}
+${presque.length ? `<h3>${T.presqueTitre}</h3><p>${T.presqueTexte}</p>${detail(presque)}${rangee(presque)}` : ''}
+<div class="actions">${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+  $('cote').innerHTML = html;
+  $('carnet').innerHTML = html;
 }
 
 const texteBilan = () => `Le jeu des prénoms, bilan
@@ -141,82 +181,147 @@ ${Object.entries(s.reactions).map(([i, r]) => `${nom(i)} : ${LIBELLES[r]}`).join
 Réponses
 ${s.journal.join('\n')}`;
 
-const choisis = () => [...document.querySelectorAll('[data-multi][aria-pressed=true]')].map(b => +b.dataset.multi);
-$('question').onclick = e => {
-  const m = e.target.closest('[data-multi]');
-  if (m) {
-    m.setAttribute('aria-pressed', m.getAttribute('aria-pressed') !== 'true');
-    $('valider').disabled = !choisis().length;
-    return;
-  }
-  const b = e.target.closest('[data-i], #valider');
-  if (!b) return;
-  historique.push(JSON.stringify(s));
-  moteur.repondre(s, b.id ? choisis() : +b.dataset.i);
-  etape();
-};
-$('retour').onclick = () => {
-  if (historique.length) { s = JSON.parse(historique.pop()); etape(); }
-  else { montrer('accueil'); $('reprendre').hidden = false; }
-};
-$('liste').onclick = e => {
-  const b = e.target.closest('[data-r]');
-  if (!b) return;
-  const i = +b.closest('[data-n]').dataset.n, r = b.dataset.r;
-  moteur.reagir(s, i, r);
-  carte(i);
-  coups();
-  garder();
-  document.querySelector(`[data-n="${i}"] [data-r="${r}"]`)?.focus({ preventScroll: true });
-};
-$('affiner').onclick = () => {
-  if (!s.liste.some(a => s.reactions[a.i])) {
-    $('message').hidden = false;
-    $('message').textContent = 'Réagissez d’abord à au moins un prénom.';
-    return;
-  }
-  moteur.affiner(s);
-  garder();
-  resultats();
-};
-$('proposition-oui').onclick = $('departager').onclick = () => { if (moteur.demarrerFinale(s)) finale(); };
-$('proposition-non').onclick = () => { moteur.reporterFinale(s); garder(); coups(); };
-$('finale').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.dataset.f) {
-    moteur.choisirFinale(s, +b.dataset.f);
-    if (!moteur.duelFinale(s)) s.finalistes = moteur.finalistes(s);
-    finale();
-  } else if ('refaire' in b.dataset) { moteur.demarrerFinale(s); finale(); }
-  else { s.finale = null; garder(); resultats(); }
-};
-$('copier').onclick = async () => {
-  const m = $('message'), t = texteBilan();
-  m.hidden = false;
+async function copier(texte, fait, b) {
   try {
-    await navigator.clipboard.writeText(t);
-    m.textContent = 'Bilan copié, sans votre nom de famille.';
+    await navigator.clipboard.writeText(texte);
+    b.textContent = fait;
   } catch {
-    $('bilan').hidden = false;
-    $('bilan').value = t;
-    $('bilan').select();
-    m.textContent = 'Sélectionnez le texte ci-dessous pour le copier.';
+    const zone = b.closest('.pages, .panneau').querySelector('textarea');
+    zone.hidden = false;
+    zone.value = texte;
+    zone.select();
   }
+}
+function envoyer(noms, b) {
+  const texte = T.envoi(noms.map(nom));
+  if (navigator.share) navigator.share({ text: texte }).catch(() => { /* partage annulé */ });
+  else copier(texte, T.listeCopiee, b);
+}
+
+function surCarnet(e) {
+  const b = e.target.closest('button');
+  if (e.target === $('carnet') || b?.matches('[data-fermer]')) return $('carnet').close();
+  if (!b) return;
+  const d = b.dataset;
+  if (d.voir) {
+    ouvert = ouvert === +d.voir ? null : +d.voir;
+    carnet();
+  } else if (d.basculer) {
+    const i = +d.basculer, retirer = s.reactions[i] === 'o';
+    faire(() => {
+      moteur.reagir(s, i, retirer ? 'p' : 'o');
+      s.refuses = s.refuses.filter(q => q !== i);
+      if (retirer) s.refuses.push(i);
+    });
+  } else if ('departager' in d) {
+    $('carnet').close();
+    faire(() => moteur.demarrerFinale(s));
+  } else if ('envoyer' in d) envoyer(s.favoris, b);
+  else if ('bilan' in d) copier(texteBilan(), T.bilanCopie, b);
+}
+$('cote').onclick = $('carnet').onclick = surCarnet;
+$('ouvrir-carnet').onclick = () => { ouvert = null; carnet(); $('carnet').showModal(); };
+
+// ---------- Déroulement
+
+/** Toute action du jeu passe ici : elle peut être annulée par « Retour », à l'écran ou sur le téléphone. */
+function faire(action) {
+  pile.push(JSON.stringify({ ecran, coince, s }));
+  history.pushState({ n: pile.length }, '');
+  action();
+  suivre();
+}
+
+/** Choisit l'écran suivant selon l'état de la partie. */
+function suivre() {
+  if (s.qn < SEQUENCE.length) {
+    s.question ??= moteur.prochaineQuestion(s);
+    ecran = 'question';
+  } else if (s.finale) ecran = 'finale';
+  else if (s.liste && moteur.finaleConseillee(s)) ecran = 'conseil';
+  else {
+    if (!s.liste) {
+      s.liste = moteur.composerListe(s);
+      annoncer(T.premiers);
+    } else if (s.liste.length && !courant()) {
+      moteur.affiner(s);
+      annoncer(T.ajuste);
+    }
+    ecran = s.liste.length ? 'prenom' : 'fini';
+  }
+  garder();
+  afficher();
+}
+
+$('retour').onclick = () => history.back();
+addEventListener('popstate', e => {
+  const n = e.state?.n ?? 0;
+  if (n > pile.length) return history.go(pile.length - n); // « Suivant » : rien à rejouer
+  if (n === pile.length) return;
+  $('carnet').close();
+  ouvert = null;
+  while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
+  // Revenir à l'accueil ne perd pas la partie.
+  if (ecran === 'accueil') s = relire() ?? s;
+  else garder();
+  afficher();
+});
+
+const choisis = () => [...document.querySelectorAll('[data-multi][aria-pressed=true]')].map(b => +b.dataset.multi);
+$('scene').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b || performance.now() - affiche < PAUSE) return;
+  const d = b.dataset;
+  if (d.multi) {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    $('valider').disabled = !choisis().length;
+  } else if (b.id === 'valider' || d.i) {
+    const reponse = d.i ? +d.i : choisis();
+    faire(() => moteur.repondre(s, reponse));
+  } else if (d.r === '?') faire(() => { coince = true; });
+  else if (d.r) faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
+  else if (d.f) faire(() => {
+    if (d.f === 'demarrer') moteur.demarrerFinale(s);
+    else if (d.f === 'reporter') moteur.reporterFinale(s);
+    else if (d.f === 'quitter') s.finale = null;
+    else {
+      moteur.choisirFinale(s, +d.f);
+      if (!moteur.duelFinale(s)) s.finalistes = moteur.finalistes(s);
+    }
+  });
+  else if ('envoyer' in d) envoyer(moteur.finalistes(s), b);
+  else if ('bilan' in d) copier(texteBilan(), T.bilanCopie, b);
+  else if ('carnet' in d) $('ouvrir-carnet').click();
 };
-$('rejouer').onclick = () => { historique = []; s = null; oublier(); $('reprendre').hidden = true; montrer('accueil'); };
-$('reprendre').onclick = () => etape();
+
+// Clavier : flèches pour les duels et les réactions, chiffres pour les réponses.
+addEventListener('keydown', e => {
+  if (ecran === 'accueil' || $('carnet').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,textarea')) return;
+  const trois = $('scene').querySelectorAll('.trois button'), noms = $('scene').querySelectorAll('.noms button');
+  const b = trois.length ? trois[['ArrowLeft', 'ArrowDown', 'ArrowRight'].indexOf(e.key)]
+    : noms.length ? noms[['ArrowLeft', 'ArrowRight'].indexOf(e.key)]
+      : $('scene').querySelectorAll('.choix button')[e.key - 1];
+  if (b) { e.preventDefault(); b.click(); }
+});
+
+$('reprendre').onclick = () => faire(() => {});
+$('recommencer').onclick = () => {
+  $('formulaire').hidden = !$('formulaire').hidden;
+  $('recommencer').setAttribute('aria-expanded', !$('formulaire').hidden);
+  if (!$('formulaire').hidden) $('formulaire').scrollIntoView({ block: 'nearest' });
+};
 $('formulaire').onsubmit = e => {
   e.preventDefault();
   if (!moteur) return;
-  historique = [];
-  s = moteur.nouvellePartie({
-    genre: document.querySelector('[name=genre]:checked').value,
-    anglais: $('anglais').checked, allemand: $('allemand').checked,
-    famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
-    fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
+  faire(() => {
+    coince = false;
+    s = moteur.nouvellePartie({
+      genre: document.querySelector('[name=genre]:checked').value,
+      anglais: $('anglais').checked, allemand: $('allemand').checked,
+      famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
+      fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
+    });
   });
-  etape();
 };
 
 async function charger(chemin) {
@@ -224,20 +329,22 @@ async function charger(chemin) {
   if (!r.ok) throw new Error(`${chemin} : ${r.status}`);
   return r;
 }
+document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML('afterbegin', COL));
+// Après un rechargement, la pile est vide : on remonte à l'entrée de l'accueil.
+if (history.state?.n) history.go(-history.state.n);
 try {
   const [base, liens] = await Promise.all([
     charger('../donnees/base.json').then(r => r.json()),
     charger('../donnees/notes/liens.csv').then(r => r.text()),
   ]);
   moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)));
-  // Une partie enregistrée désigne les prénoms par leur rang : elle ne vaut que pour la même liste.
-  signature = base.attributs.join() + base.prenoms.map(p => p.n).join();
+  attributs = base.attributs;
   s = relire();
-  $('reprendre').hidden = !s;
+  accueil();
   $('commencer').disabled = false;
-  $('commencer').textContent = 'Commencer';
+  $('commencer').textContent = T.commencer;
 } catch (e) {
   console.error(e);
-  $('commencer').textContent = 'Chargement impossible';
+  $('commencer').textContent = T.chargementImpossible;
   $('erreur').hidden = false;
 }

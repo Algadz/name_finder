@@ -5,7 +5,9 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | Fichier | Rôle |
 | --- | --- |
 | `../index.html` | la page |
-| `appli.js`, `style.css` | affichage et boutons |
+| `appli.js`, `style.css` | affichage, boutons, retour en arrière |
+| `textes.js` | textes de l'interface, pour la traduction |
+| `sauvegarde.js` | partie gardée dans le navigateur, retrouvée même quand la base s'agrandit |
 | `moteur.js` | liste des questions, duels et trios, choix des questions, apprentissage des goûts, classement, étape finale |
 | `tests/` | tests du moteur |
 
