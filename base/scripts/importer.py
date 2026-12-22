@@ -1,6 +1,7 @@
 """Écrit le SQL qui aligne les tables de référence de D1 sur les CSV de donnees/.
 
 Usage : python3 base/scripts/importer.py > import.sql
+        python3 base/scripts/importer.py --compter   (nombre de lignes attendu par table, en JSON)
 
 Le SQL peut être rejoué sans risque : seules les lignes nouvelles, changées ou retirées
 sont écrites, pour rester sous les 100 000 écritures par jour de l'offre gratuite.
@@ -115,4 +116,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--compter"]:
+        print(json.dumps({t: len(lire(t)) for t in TABLES}))
+    else:
+        main()
