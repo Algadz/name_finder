@@ -43,7 +43,7 @@ const MOTS = {
 };
 
 export const simplifier = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const produit = (a, b) => a.reduce((s, q, i) => s + q * b[i], 0);
+const produit = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 const moins = (a, b) => a.map((q, i) => q - b[i]);
 
 /** base : contenu de donnees/base.json ; liens : paires de prénoms parents [[a, b], ...]. */
@@ -119,7 +119,9 @@ export function creerMoteur(base, liens = []) {
     const ecarts = tete.map(x => moins(x, m));
     const gain = (x, R) => {
       const p = fois(s.P, x), S = produit(x, p) + R;
-      return ecarts.reduce((q, v) => q + produit(v, p) ** 2, 0) / S;
+      let q = 0;
+      for (const v of ecarts) q += produit(v, p) ** 2;
+      return q / S;
     };
     const tirer = c => c.sort((a, b) => b[1] - a[1])[Math.floor(hasard() * Math.min(3, c.length))][0];
     const situation = () => ({
@@ -170,7 +172,12 @@ export function creerMoteur(base, liens = []) {
     s.question = null;
   }
 
-  const proximite = (a, b) => 1 - Math.sqrt(moins(prenoms[a].x, prenoms[b].x).reduce((q, v) => q + v * v, 0) / D) / 2;
+  function proximite(a, b) {
+    const x = prenoms[a].x, y = prenoms[b].x;
+    let q = 0;
+    for (let i = 0; i < D; i++) q += (x[i] - y[i]) ** 2;
+    return 1 - Math.sqrt(q / D) / 2;
+  }
 
   // 6 prénoms bien classés et variés, puis 2 surprises plus éloignées.
   function composerListe(s) {
@@ -178,9 +185,8 @@ export function creerMoteur(base, liens = []) {
     const extraire = (candidats, score) => {
       let mieux = -1, max = -Infinity;
       candidats.forEach((a, z) => {
-        if (sortie.some(j => parents(a[0], j))) return;
         const v = score(a[1], sortie.length ? Math.max(...sortie.map(j => proximite(a[0], j))) : 0);
-        if (v > max) { max = v; mieux = z; }
+        if (v > max && !sortie.some(j => parents(a[0], j))) { max = v; mieux = z; }
       });
       if (mieux < 0) return false;
       sortie.push(candidats.splice(mieux, 1)[0][0]);

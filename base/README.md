@@ -2,7 +2,7 @@
 
 Base `name-finder`. Elle contient deux sortes de tables :
 
-- **Référence** : `prenoms`, `graphies`, `statistiques`, `attributs`, `notes`, `liens`. Copie des CSV de `donnees/`, à ne jamais modifier à la main.
+- **Référence** : `prenoms`, `graphies`, `naissances`, `attributs`, `notes`, `liens`. Copie des CSV de `donnees/`, à ne jamais modifier à la main.
 - **Parties** : `parties`, `reponses`, `affichages`. Elles n'existent que dans D1 et l'import n'y touche pas.
 
 ## Mettre à jour
@@ -15,7 +15,9 @@ Base `name-finder`. Elle contient deux sortes de tables :
     npm run base:enligne    # vraie base
     npm test
 
-L'import n'écrit que les différences. L'offre gratuite permet 100 000 lignes écrites par jour. Les 369 premiers prénoms en demandent environ 63 000, soit 170 par prénom, presque tout en statistiques annuelles : ne pas ajouter plus de 500 prénoms par jour, ou alléger les statistiques avant.
+L'import n'écrit que les différences. L'offre gratuite permet 100 000 lignes écrites par jour. Un nouveau prénom en demande environ 35, dont 29 notes : jusqu'à 2 500 nouveaux prénoms par jour, modifications comprises. Les naissances annuelles sont regroupées en une ligne par graphie et par sexe (colonne JSON `annees`).
+
+Si la limite est atteinte, D1 annule tout l'import et garde son contenu précédent. Relancer l'action « Base de données » après minuit UTC. Le jeu n'attend pas D1 : il lit `donnees/base.json`.
 
 Pour changer une table, ajouter un fichier numéroté dans `migrations/`, sans modifier les anciens.
 

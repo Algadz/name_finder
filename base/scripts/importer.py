@@ -25,8 +25,8 @@ TABLES = {
     "attributs": ("notes/attributs.csv", ["code"], {}, {"position": lambda i: i}),
     "graphies": ("faits/graphies.csv", ["cle"],
                  {"total_1900_2025": int, "total_2023_2025": int}, {}),
-    "statistiques": ("faits/statistiques_insee.csv", ["prenom", "pays", "cle_graphie", "sexe", "annee"],
-                     {"annee": int, "nombre": int}, {"pays": lambda i: "FR"}),
+    "naissances": ("faits/statistiques_insee.csv", ["prenom", "pays", "cle_graphie", "sexe"],
+                   {"annee": int, "nombre": int}, {"pays": lambda i: "FR"}),
     "notes": ("notes/notes.csv", ["prenom", "attribut", "culture"],
               {"note": int, "certitude": float, "version": int}, {}),
     "liens": ("notes/liens.csv", ["prenom_a", "prenom_b", "type"], {}, {}),
@@ -44,10 +44,24 @@ def lire(table):
             l[c] = None if v == "" else nombres.get(c, str)(v)
         for c, f in ajouts.items():
             l[c] = f(i)
+    if table == "naissances":
+        lignes = regrouper_annees(lignes)
     vues = {tuple(l[c] for c in cle) for l in lignes}
     if len(vues) != len(lignes):
         raise SystemExit(f"{fichier} : clé en double ({', '.join(cle)})")
     return sorted(lignes, key=lambda l: [l[c] for c in cle])
+
+
+def regrouper_annees(lignes):
+    """Une ligne par graphie et par sexe, avec toutes les années en JSON."""
+    series = {}
+    for l in lignes:
+        serie = series.setdefault((l["pays"], l["prenom"], l["cle_graphie"], l["sexe"]), {})
+        if l["annee"] in serie:
+            raise SystemExit(f"statistiques_insee.csv : année en double ({l['cle_graphie']}, {l['annee']})")
+        serie[l["annee"]] = l["nombre"]
+    return [dict(zip(("pays", "prenom", "cle_graphie", "sexe"), k), annees=json.dumps(dict(sorted(v.items())), separators=(",", ":")))
+            for k, v in series.items()]
 
 
 def texte(v):

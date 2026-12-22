@@ -2,17 +2,17 @@
 Gaspard: Gaspar
 Kaspar: Caspar, Kasper
 Kevin: Kévin, Kevyn
-Mathis: Mathys, Matis, Matisse, Matys, Matthis
+Mathis: Mathys, Matis, Matisse, Matys, Matthis, Mattis, Matthys
 Gabriel: Gabryel
 Raphaël: Rafaël, Rafael, Raphael
 Noah: Noa
-Elias: Élias, Ilias, Ilyas
+Elias: Élias, Ilias, Ilyas, Elyas
 Eliott: Elliot, Elliott, Eliot
 Achille: Achile
 Hugo: Ugo
 Joseph: Josef
 Théo: Téo
-Timothée: Timothé
+Timothée: Timothé, Timoté, Timothey
 Malo: Mahlo
 Titouan: Titouane
 Loïc: Loic
@@ -48,22 +48,22 @@ Chloé: Cloé
 Suzanne: Suzane
 Colette: Collette
 Adèle: Adele
-Mathilde: Matilde
+Mathilde: Matilde, Mathylde
 Charlotte: Charlote
-Zoé: Zoe
+Zoé: Zoe, Zoey, Zoee
 Elena: Éléna, Eléna, Helena, Héléna
 Mila: Myla
 Anouk: Anouck
 Vera: Véra
 Sofia: Sophia
 Freya: Freyja
-Maïwenn: Maïwen, Maiwenn
+Maïwenn: Maïwen, Maiwenn, Maywenn
 Nolwenn: Nolwen
 Rozenn: Rozen
 Lina: Lyna, Leena
 Nour: Nur, Noor
 Leïla: Leila, Leyla, Layla
-Naomi: Naomy
+Naomi: Naomy, Naomie
 Sarah: Sara
 Rachel: Rachelle
 Ava: Hava
@@ -74,7 +74,7 @@ Aya: Haya
 Vanessa: Vanesa
 Maxime: Maxim
 Maël: Mael
-Lucas: Luca, Luka
+Lucas: Luca, Luka, Lukas
 Nathan: Natan, Nathane
 Isaac: Isaak
 Aaron: Aron
@@ -83,9 +83,9 @@ Tiago: Thiago
 Nolan: Nolhan, Nolann
 Mathéo: Matéo, Matteo, Mattéo, Mateo
 Alexandre: Aleksandre
-Timéo: Timeo, Thiméo
+Timéo: Timeo, Thiméo, Tymeo, Thymeo
 Tom: Thom
-Mohamed: Mohammed, Mohamad, Muhammad, Mohammad
+Mohamed: Mohammed, Mohamad, Muhammad, Mohammad, Mouhamed, Mouhamad
 Ayden: Aiden, Aydenn
 Amir: Ameer
 Youssef: Yousef, Youcef, Yusuf
@@ -102,7 +102,7 @@ Dylan: Dilan
 Magnus: Magnuss
 Dimitri: Dimitry, Dmitri
 Éric: Erik, Eric
-Célian: Célyan
+Célian: Célyan, Selyan
 Léna: Lena
 Mia: Mya
 Victoria: Viktoria
@@ -136,7 +136,388 @@ Myriam: Miriam
 Talia: Thalia, Talya
 Yaël: Yael, Yaelle, Yaëlle
 Maé: Maë, Mahé
-Noam: Noham
+Noam: Noham, Noame
 Gwenn: Gwen
 Ophélie: Ophelie
 Solveig: Solveg
+Adrien: Hadrien
+Karl: Carl
+Jocelyn: Josselin, Jocelin
+Milan: Mylan, Milann, Mylann
+Loan: Lohan, Loann, Lohann
+Martha: Marta
+Dahlia: Dalia, Dalya
+Elisa: Eliza, Elissa, Elyssa
+Camilla: Kamila, Camila, Kamilla
+Jérémie: Jérémy
+Dany: Danny, Dani
+Élia: Elya, Hélia, Elyah
+Lana: Lahna, Lanna
+Célia: Célya, Selya
+Nélia: Nelya, Nellya
+Johanna: Joanna, Joana, Johana
+Héloïse: Éloïse
+Elio: Elyo, Hélio, Helyo
+Axel: Aksel, Axell
+Noé: Nohé
+Aliyah: Aliya, Aaliyah, Alyah
+Alya: Alia
+Esmée: Esmé
+Lyana: Liana, Lyanna, Liyana
+Jannah: Jana, Janna, Janah
+Jenna: Jennah, Djenna, Djennah
+Éline: Elyne, Hélyne
+Elina: Elyna
+Aylin: Ayline, Ayleen, Eylin
+Naïa: Naya, Nahia
+Anaya: Anaïa, Anayah
+Izia: Isia
+Iliana: Ilyana, Yliana
+Eliana: Elyana, Elyanna
+Leïa: Leya, Leyah
+Lya: Lia, Liya, Lyah
+Lison: Lyson
+Lila: Lyla, Lilah
+Lilia: Lilya, Lylia
+Callie: Calie, Cali, Kali
+Cléa: Klea
+Charlize: Charlyze
+Emy: Emmy, Émie, Emmie
+Amelia: Amelya
+Imran: Imrane
+Camélia: Kamélia, Kamelya
+Maddie: Maddy
+Léonore: Léonor
+Asma: Asmaa
+Alina: Alyna
+Mélissa: Melisa, Mélyssa
+Mélina: Mélyna
+Maylis: Maïlys, Maylys
+Meryem: Mériem, Meriam
+Maryam: Mariam
+Maria: Mariya, Marya
+Inaya: Inayah, Innaya
+Anaé: Annaé
+Kayla: Keyla, Kaïla, Keila
+Kiara: Kyara
+Naïla: Nayla
+Neyla: Neila
+Leyna: Leïna
+Louane: Lou-Anne, Lou-Ann, Louanne, Louann
+Loane: Loanne, Lohane
+Éloane: Eloanne
+Lilou: Lylou
+Ellie: Elly
+Ivy: Aivy
+Evy: Evie, Evi
+Ayla: Aïla
+Amy: Ami
+Suzie: Suzy, Susie
+Lucie: Lucy
+Lydie: Lidy
+Lydia: Lidia
+Léonie: Léony
+Mélodie: Mélody
+Abby: Aby, Abbie
+Abigaël: Abigaëlle, Abygaël, Avigaïl
+Abigail: Abygail
+Sienna: Siena
+Alana: Alanna, Allana
+Alyssa: Alissa
+Alicia: Alycia, Alyssia, Alissia
+Leslie: Lesly, Lesley
+Ashley: Ashlee
+Tiffany: Tiphanie, Tiffanie, Typhanie, Tiphany
+Tiphaine: Typhaine, Tifaine
+Jennifer: Jennyfer, Jenifer
+Cassandre: Kassandre
+Cassandra: Kassandra
+Cassie: Cassy, Kassy
+Audrey: Audray
+Kimberley: Kimberly
+Allison: Alison, Alisson, Alyson
+Chelsea: Chelsy
+Priscilla: Priscillia, Prescillia, Prescilla
+Cindy: Sindy, Cyndie
+Sandy: Sandie
+Fanny: Fany, Fannie
+Jodie: Jody
+Judy: Judie
+Erika: Erica, Ericka
+Erin: Érine, Eryn
+Savannah: Savanah, Savana, Savanna
+Beryl: Béryle
+Mathilda: Matilda
+Eleanor: Eleanore
+Philippa: Filipa
+Gwendoline: Gwendolyne
+Tifenn: Tyfenn, Tiffen, Tiffenn
+Lilwenn: Lilwen
+Aziliz: Azilis, Azylis
+Anaëlle: Annaëlle
+Noélie: Noellie
+Noéline: Noélyne
+Cataleya: Kataleya, Katalya, Catalya
+Vaïana: Vayana
+Anne: Ann
+Annabelle: Anabelle, Annabel, Anabel
+Amélie: Amely
+Oriane: Auriane, Orianne, Aurianne
+Orlane: Orlanne
+Clarisse: Clarysse
+Coline: Colyne
+Line: Lyne
+Aline: Alyne
+Lucile: Lucille
+Isaline: Ysaline
+Isaure: Ysaure
+Ysée: Yse, Isée, Isé
+Mahaut: Mahault, Mahaud
+Maud: Maude
+Marilou: Marylou, Mary-Lou
+Clotilde: Clothilde
+Laurine: Laureen, Lauryne
+Laurène: Laurenne
+Laurie: Laury, Lorie, Lory
+Lorraine: Loraine
+Karine: Carine, Karyne
+Michèle: Michelle
+Évelyne: Éveline
+Magali: Magalie, Magaly
+Christelle: Christel, Christèle, Cristelle
+Christine: Cristine
+Silvia: Sylvia
+Lisette: Lizette
+Natacha: Natasha
+Natalia: Nathalia, Natalya
+Tatiana: Tatyana
+Katia: Katya
+Tania: Tanya, Thania
+Yelena: Iéléna
+Yana: Yanna
+Anya: Ania, Hania
+Milena: Mylena
+Milana: Mylana
+Ilona: Illona, Hilona
+Ilana: Illana
+Irina: Iryna
+Anastasia: Anastasya
+Théodora: Teodora
+Séléné: Célené
+Xenia: Ksenia
+Ludmilla: Ludmila
+Zoïa: Zoya
+Oksana: Oxana
+Dina: Dinah
+Tamara: Thamara
+Séphora: Sefora
+Yona: Yonah
+Rebecca: Rebeca
+Tessa: Thessa
+Thelma: Telma
+Paulina: Polina
+Aurélia: Orélia
+Calista: Callista
+Alessia: Alésia
+Gabriella: Gabriela
+Isabella: Isabela
+Mariana: Marianna
+Marianne: Mariane, Maryanne
+Catalina: Katalina
+Letizia: Leticia
+Manuela: Manuella
+Daniela: Daniella
+Adriana: Adrianna
+Ariana: Arianna, Aryana
+Giorgia: Georgia
+Graziella: Graciella
+Ornella: Ornela
+Kristina: Christina, Cristina
+Carolina: Karolina
+Aïcha: Aïsha
+Khadija: Khadidja, Kadija
+Safiya: Safia, Safya
+Maïssa: Mayssa, Meissa
+Sana: Sanaa
+Safa: Safaa
+Marwa: Maroua
+Imane: Imène, Imen
+Sirine: Syrine, Cyrine, Cirine
+Zaynab: Zayneb, Zainab, Zeynab, Zeinab
+Zineb: Zyneb
+Yousra: Youssra, Yusra
+Nawel: Nawal
+Amel: Amal
+Anissa: Annissa
+Rania: Ranya
+Nesrine: Nisrine, Nessrine
+Shéhérazade: Shérazade
+Rym: Rim
+Manel: Manelle, Manal
+Tasnim: Tesnim, Tasnime
+Mariame: Maryame
+Kadiatou: Kadidiatou
+Aïssata: Aissatou
+Zina: Zyna
+Maïmouna: Maymouna
+Ayana: Ayanna
+Soraya: Soraia
+Lilian: Lylian, Lillian
+Jolan: Jolann, Jolhan
+Antonin: Anthonin
+Gauthier: Gautier
+Zacharie: Zakarie
+Aymeric: Emeric, Aymerick, Emerick
+Aloïs: Aloys
+Luc: Luck
+Grégory: Grégori
+Cédric: Cedrick
+Christophe: Cristophe
+Stefan: Stephan
+Philippe: Philipe
+Frédéric: Frédérick
+Franck: Frank, Franc
+Yannick: Yanick, Yannic
+Cyril: Cyrille, Cyrill
+Romuald: Romualde
+Ghislain: Guislain
+Geoffroy: Geoffroi, Joffroy
+Médéric: Médérick
+Romaric: Romarick
+Marcelin: Marcellin
+Mayeul: Maïeul, Mayeule
+Ryan: Rian
+Kayden: Kaiden, Caiden
+Jayden: Djayden, Jaiden
+Isaiah: Isayah
+Lenny: Leny, Léni, Lennie
+Mathias: Matthias, Matias
+Lewis: Lewys
+Julian: Julyan, Jullian
+Adrian: Adryan
+Damian: Damyan
+Eli: Ely
+Tim: Tym
+Roman: Romann
+Zack: Zak, Zac
+Tommy: Tomy
+Cameron: Kameron, Camron
+Loris: Lorys, Lorris
+Johan: Yohan, Johann
+Yoann: Yohann, Yoan
+Alan: Allan, Alann
+Michael: Mickaël, Mikaël
+Anthony: Antony, Anthonny
+Dorian: Doryan, Doriann
+Melvin: Melvyn, Melwin
+Jimmy: Jimy
+Marvin: Marvyn, Marwin
+Neil: Neal
+Nathaniel: Nathanyel
+Nathanaël: Natanaël
+Zachary: Zakary, Zackary
+Nils: Niels
+Evan: Evann
+Ewan: Ewann
+Marc: Mark, Marck
+Connor: Conor
+Eddy: Eddie, Edy
+Rudy: Ruddy, Rudi
+Teddy: Tedy
+Steve: Steeve
+Steven: Stephen, Steeven, Stevens
+Alec: Alek, Aleck
+Finn: Fynn
+Brian: Bryan, Bryann
+Sean: Shawn, Shaun
+Tony: Tonny
+Johnny: Johny, Jonny
+Freddy: Fredy
+Sullivan: Sullyvan
+Donovan: Donovann
+Timothy: Timoty
+Kenny: Kenni
+Curtis: Kurtis
+Levi: Lévy
+Ezekiel: Ezequiel, Ezeckiel
+Malone: Malonn, Malonne
+Elouan: Elouann
+Gurvan: Gurvann
+Sven: Swen
+Pavel: Pavle
+Youri: Yuri, Iouri
+Mikhaïl: Mikail
+Alexis: Alexy
+Igor: Ygor
+Vladimir: Wladimir
+Stanislav: Stanislaw
+Lisandro: Lissandro, Lysandro
+Gianni: Giani, Gianny
+Giovanni: Giovanny, Giovani
+Alonzo: Alonso
+Télio: Thélio, Thelyo, Telyo
+Tilio: Tylio, Thylio
+Livio: Lyvio
+Ezio: Ezyo, Ezzio
+Louka: Louca
+Manoa: Manoah
+Maloé: Malohé
+Lowen: Lowenn
+Salvatore: Salvator
+Ilan: Ylan, Illan, Ilann
+Ilyan: Ilian, Ylian
+Lior: Lyor
+Kaïs: Kays, Qaïs
+Aylan: Aylann, Eylan
+Sohan: Soan, Soann, Sohann
+Naïm: Nahim
+Yanis: Yannis, Yaniss, Yanniss
+Younès: Youness
+Ayoub: Ayyoub
+Kassim: Qassim, Kacim, Kasim
+Idriss: Idris, Idrys
+Yassine: Yacine, Yassin, Yasin
+Aymen: Ayman, Aymane, Eymen, Aïmen
+Djibril: Jibril
+Souleymane: Suleyman, Soulaymane, Sulayman
+Ahmed: Ahmet, Ahmad
+Samy: Sami, Sammy
+Khalil: Kalil
+Farès: Faress
+Marwan: Marwane, Marouane
+Riyad: Ryad, Riad
+Walid: Oualid
+Hicham: Hichem
+Ziad: Ziyad, Zyad
+Jad: Djad
+Réda: Rédha
+Rami: Ramy
+Hassan: Hasan
+Sofiane: Sofian, Soufiane, Sofyane
+Yahya: Yahia
+Zayn: Zain, Zayne
+Zayd: Zaïd, Zeyd
+Malik: Malick
+Salim: Salym
+Amine: Amin
+Mamadou: Mahamadou
+Cheikh: Cheick
+Kenan: Keenan
+Yunus: Younous
+Bakary: Bakari
+Boubacar: Boubakar
+Amadou: Ahmadou
+Riley: Ryley
+Jessy: Jessie
+Gaby: Gabi, Gabie
+Misha: Micha
+Marley: Marlay
+Brendan: Brandan
+Nil: Nyl
+Judicaël: Judikaël
+Harold: Arold
+Alistair: Alister
+Ernest: Erneste
+Edgar: Edgard
+Denis: Denys, Dennis
+Erwin: Ervin

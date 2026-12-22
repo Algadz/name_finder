@@ -72,6 +72,19 @@ class TestImport(unittest.TestCase):
     def test_rejouer_n_ecrit_rien(self):
         self.assertEqual(self.importer(), 0)
 
+    def test_migration_des_statistiques_annuelles(self):
+        """Les lignes annuelles déjà en ligne donnent exactement ce que l'import écrirait."""
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        m = sorted((RACINE / "base/migrations").glob("*.sql"))
+        for f in m[:2]:
+            db.executescript(f.read_text(encoding="utf-8"))
+        with open(importer.DONNEES / "faits/statistiques_insee.csv", encoding="utf-8", newline="") as f:
+            db.executemany("INSERT INTO statistiques VALUES ('FR', :prenom, :cle_graphie, :sexe, :annee, :nombre)", csv.DictReader(f))
+        db.executescript(m[2].read_text(encoding="utf-8"))
+        self.assertEqual(set(db.execute("SELECT pays, prenom, cle_graphie, sexe, annees FROM naissances")),
+                         set(self.db.execute("SELECT pays, prenom, cle_graphie, sexe, annees FROM naissances")))
+
     def test_une_note_corrigee_ecrit_une_ligne(self):
         def f(l):
             if (l["prenom"], l["attribut"]) == ("Gaspard", "ret"):
@@ -86,7 +99,7 @@ class TestImport(unittest.TestCase):
         self.db.execute("INSERT INTO affichages (partie, liste, position, prenom, reaction) VALUES ('p', 1, 1, 'Gaspard', 'aime')")
         self.remplacer_prenom("Gaspard", None)
         self.importer()
-        for t in ("prenoms", "graphies", "statistiques", "notes"):
+        for t in ("prenoms", "graphies", "naissances", "notes"):
             self.assertEqual(self.un(f"SELECT count(*) FROM {t} WHERE prenom = 'Gaspard'"), 0, t)
         self.assertEqual(self.un("SELECT count(*) FROM affichages"), 1)
 
