@@ -95,6 +95,14 @@ class TestImport(unittest.TestCase):
         self.assertEqual(self.un("SELECT count(*) FROM naissances n LEFT JOIN zones z ON z.code = n.pays WHERE z.mesure IS NOT 'naissances'"), 0)
         self.assertEqual(self.un("SELECT count(*) FROM habitants h LEFT JOIN zones z ON z.code = h.pays WHERE z.mesure IS NOT 'habitants'"), 0)
 
+    def test_usages_des_autres_pays(self):
+        """Une ligne par prénom ; chaque pays est décrit dans zones ; un pays absent est inconnu, jamais nul."""
+        lu = self.db.execute("SELECT value ->> 2 FROM usages, json_each(pays_json) WHERE prenom = 'Aoife' AND value ->> 0 = 'IE' AND value ->> 1 = 'f'").fetchall()
+        self.assertEqual(len(lu), 1)
+        self.assertGreater(lu[0][0], 1000)
+        self.assertEqual(self.un("SELECT count(*) FROM usages, json_each(pays_json) WHERE value ->> 2 = 0"), 0)
+        self.assertEqual(self.un("SELECT count(*) FROM usages, json_each(pays_json) LEFT JOIN zones ON code = value ->> 0 WHERE code IS NULL"), 0)
+
     def test_une_note_corrigee_ecrit_une_ligne(self):
         def f(l):
             if (l["prenom"], l["attribut"]) == ("Gaspard", "ret"):
@@ -109,7 +117,7 @@ class TestImport(unittest.TestCase):
         self.db.execute("INSERT INTO affichages (partie, liste, position, prenom, reaction) VALUES ('p', 1, 1, 'Gaspard', 'aime')")
         self.remplacer_prenom("Gaspard", None)
         self.importer()
-        for t in ("prenoms", "graphies", "naissances", "habitants", "notes"):
+        for t in ("prenoms", "graphies", "naissances", "habitants", "usages", "notes"):
             self.assertEqual(self.un(f"SELECT count(*) FROM {t} WHERE prenom = 'Gaspard'"), 0, t)
         self.assertEqual(self.un("SELECT count(*) FROM affichages"), 1)
 

@@ -7,8 +7,11 @@ A, P = base["attributs"], base["prenoms"]
 err = []
 lire = lambda f: list(csv.DictReader(open(RACINE / f, encoding="utf-8")))
 pren, notes, stat, gra = lire("faits/prenoms.csv"), lire("notes/notes.csv"), lire("faits/statistiques_insee.csv"), lire("faits/graphies.csv")
-noms = [p["n"] for p in P]
+noms = [p["prenom"] for p in pren]
+dans_jeu = {p["n"] for p in P}
+if not dans_jeu <= set(noms): err.append("base.json contient un prénom inconnu")
 if len(set(map(cle, noms))) != len(noms): err.append("prénom en double")
+set_noms = set(noms)
 if len(notes) != len(noms) * len(A): err.append("notes manquantes")
 if any(not 0 <= int(n["note"]) <= 9 for n in notes): err.append("note hors de 0-9")
 cles = [g["cle"] for g in gra]
@@ -24,6 +27,9 @@ for f in ("habitants_suisse", "naissances_canada"):
         if l["cle_graphie"] not in cles: err.append(f"{f} : graphie inconnue {l['cle_graphie']}")
         if any(n == "0" for n in (t.split(":")[1] for t in l["serie"].split())): err.append(f"{f} : zéro pour {l['cle_graphie']}, une valeur inconnue doit rester absente")
 if any((p["total_1900_2025"] == "") != (tot[p["prenom"]] == 0) for p in pren): err.append("absent de l'INSEE : le total doit être vide, pas nul")
+for u in lire("faits/usages_monde.csv"):
+    if u["prenom"] not in set_noms: err.append(f"usages_monde : prénom inconnu {u['prenom']}")
+    if not float(u["total"]) > 0: err.append(f"usages_monde : zéro pour {u['prenom']}, une valeur inconnue doit rester absente")
 saisi = {p["prenom"]: p["sexe_saisi"] for p in lire_prenoms()}
 print("Sexe INSEE différent du sexe saisi :", [(p["n"], saisi[p["n"]], p["g"]) for p in P if saisi[p["n"]] != p["g"]])
 print("\nCorrélation des anciennes estimations avec l'INSEE (171 prénoms du prototype) :")
@@ -32,12 +38,13 @@ proto = [p for p in lire_prenoms() if p["lot"] == "prototype"]
 for a in ("fre", "hau", "mar"):
     x, y = [p["j"][a] for p in proto], [v[p["prenom"]][a] for p in proto]
     print(f"  {a} {st.correlation(x, y):.2f}  plus gros écarts :", sorted(((p["prenom"], i, j) for p, i, j in zip(proto, x, y)), key=lambda t: -abs(t[1] - t[2]))[:8])
-print("\nRétro élevé, mais moins de 5 % des naissances avant 1950 :", [n for n in noms if v[n]["ret"] >= 6 and avant1950[n] < .05 * tot[n]])
+print("\nRétro élevé, mais moins de 5 % des naissances avant 1950 :", [n for n in noms if n in dans_jeu and v[n]["ret"] >= 6 and avant1950[n] < .05 * tot[n]])
 mu = [st.mean(p["v"][i] for p in P) for i in range(len(A))]
 sd = [st.pstdev(p["v"][i] for p in P) for i in range(len(A))]
 print("\nÉcart-type par attribut :", {a: round(s, 1) for a, s in zip(A, sd)})
 Z = {p["n"]: [(x - m) / s for x, m, s in zip(p["v"], mu, sd)] for p in P}
 d = lambda a, b: math.dist(Z[a], Z[b])
+noms = [n for n in noms if n in dans_jeu]
 print("\nVoisins :")
 for n in "Gaspard Jasper Louise Alba Naël Hortense Kevin Maé Solveig Pablo Marcel Nathalie".split():
     print(" ", n, "->", ", ".join(sorted((m for m in noms if m != n), key=lambda m: d(n, m))[:5]))

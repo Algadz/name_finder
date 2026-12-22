@@ -29,6 +29,8 @@ TABLES = {
     "naissances": ("faits/statistiques_insee.csv", ["prenom", "pays", "cle_graphie", "sexe"],
                    {"annee": int, "nombre": int}, {"pays": lambda i: "FR"}),
     "habitants": ("faits/habitants_suisse.csv", ["prenom", "pays", "cle_graphie", "sexe"], {}, {}),
+    "usages": ("faits/usages_monde.csv", ["prenom"],
+               {"total": int, "moyenne_recente": float, "annee_pic": int, "age_moyen": float}, {}),
     "notes": ("notes/notes.csv", ["prenom", "attribut", "culture"],
               {"note": int, "certitude": float, "version": int}, {}),
     "liens": ("notes/liens.csv", ["prenom_a", "prenom_b", "type"], {}, {}),
@@ -56,6 +58,8 @@ def lire(table):
         lignes = regrouper_annees(lignes)
     if table == "habitants":
         lignes = lire_series(lignes)
+    if table == "usages":
+        lignes = regrouper_pays(lignes)
     if table in COMPLEMENTS:
         lignes += lire_series(lire_csv(COMPLEMENTS[table]))
     vues = {tuple(l[c] for c in cle) for l in lignes}
@@ -74,6 +78,14 @@ def regrouper_annees(lignes):
         serie[l["annee"]] = l["nombre"]
     return [dict(zip(("pays", "prenom", "cle_graphie", "sexe"), k), annees=json.dumps(dict(sorted(v.items())), separators=(",", ":")))
             for k, v in series.items()]
+
+
+def regrouper_pays(lignes):
+    """Une ligne par prénom, avec tous les pays et les deux sexes en JSON."""
+    prenoms = {}
+    for l in lignes:
+        prenoms.setdefault(l["prenom"], []).append([l[c] for c in ("pays", "sexe", "total", "moyenne_recente", "annee_pic", "age_moyen")])
+    return [{"prenom": p, "pays_json": json.dumps(sorted(v, key=lambda u: u[:2]), separators=(",", ":"))} for p, v in prenoms.items()]
 
 
 def lire_series(lignes):

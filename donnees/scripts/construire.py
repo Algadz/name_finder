@@ -2,23 +2,45 @@
 import json
 from commun import *
 
-VERSION = 4
-VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3}  # version où les notes d'un prénom sont entrées
+VERSION = 5
+VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3, "monde": 5}  # version où les notes d'un prénom sont entrées
 SEUIL_MIXTE = 0.075      # part du sexe minoritaire, 2016-2025
 MIN_RECENTES = 100       # naissances 2016-2025 en dessous desquelles le sexe se lit sur 1900-2025
+MIN_SEXE = 100            # total 1900-2025 en dessous duquel le sexe se lit dans les autres pays
 MIN_NAISSANCES = 50      # total 1900-2025 pour entrer dans la base
 DER = 2025
 
 # Entrée par la Suisse ou le Canada : nombre minimal d'enfants nés de 2016 à 2025 dans au moins une zone.
 MIN_ZONE = {"CH": 100, "CH-romande": 20, "CA": 300, "CA-QC": 50}
+# Entrée par un autre pays : au moins 1 naissance sur 10 000 dans les dix dernières années publiées (et 20 naissances),
+# ou 900 habitants là où seule la population est connue.
+MIN_MONDE, MIN_MONDE_NAISSANCES, MIN_POPULATION = 1e-4, 20, 900
+# Un prénom venu d'un autre pays entre dans le jeu s'il s'écrit sans trop de peine en France, ou s'il y est déjà donné.
+EPELER_JEU, NAISSANCES_JEU = 6, 20
 ZONES = [  # code, nom, mesure, première et dernière année, seuil de publication, source, licence, adresse
  ("FR", "France", "naissances", 1900, 2025, "3 par an et 20 sur la période", "INSEE, Fichier des prénoms, édition 2025", "Licence Ouverte 2.0", "https://www.insee.fr/fr/statistiques/8595130"),
  ("CH", "Suisse", "habitants", 1919, 2025, "3 habitants", "Office fédéral de la statistique (OFS), STATPOP, prénoms de la population selon l'année de naissance, 2025", "Utilisation libre, obligation de citer la source", "https://www.bfs.admin.ch"),
  ("CH-romande", "Suisse romande (région linguistique française)", "habitants", 1916, 2025, "aucun", "Office fédéral de la statistique (OFS), STATPOP, prénoms de la population selon l'année de naissance, 2025", "Utilisation libre, obligation de citer la source", "https://www.bfs.admin.ch"),
  ("CA", "Canada (Québec compris)", "naissances", 1991, 2025, "5 par an", "Adapté de Statistique Canada, tableau 17-10-0147-01, 2026. Cela ne constitue pas une approbation de ce produit par Statistique Canada", "Licence ouverte de Statistique Canada", "https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1710014701"),
  ("CA-QC", "Québec", "naissances", 1980, 2025, "effectifs de 1 à 4 notés <5, prénoms donnés une seule fois absents", "Retraite Québec, Banque de prénoms, 1980-2025, Données Québec", "CC BY 4.0", "https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-filles"),
+ ("US", "États-Unis", "naissances", 1880, 2017, "5 par an", "Social Security Administration, copie du paquet R babynames 1.0.1", "CC0", "https://cran.r-project.org/package=babynames"),
+ ("GB-EAW", "Angleterre et pays de Galles", "naissances", 1996, 2025, "3 par an", "Office for National Statistics, Baby names in England and Wales", "Open Government Licence 3.0", "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996"),
+ ("GB-SCT", "Écosse", "naissances", 1974, 2025, "3 par an", "National Records of Scotland, Babies' First Names 2025", "Open Government Licence 3.0", "https://www.nrscotland.gov.uk/publications/babies-first-names-2025/"),
+ ("GB-NIR", "Irlande du Nord", "naissances", 1997, 2024, "3 par an", "Northern Ireland Statistics and Research Agency, Baby Names 2024", "Open Government Licence 3.0", "https://www.nisra.gov.uk/publications/baby-names-2024"),
+ ("IE", "Irlande", "naissances", 1964, 2025, "3 par an", "Central Statistics Office, tableaux VSA50 et VSA60", "CC BY 4.0", "https://data.cso.ie/table/VSA60"),
+ ("AT", "Autriche", "naissances", 1984, 2025, "aucun ; nationalité autrichienne seulement avant 2010", "Statistik Austria, Vornamen, data.statistik.gv.at", "CC BY 4.0", "https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1"),
+ ("DE-MUC", "Munich (ville)", "naissances", 2013, 2025, "variable selon l'année", "Landeshauptstadt München, Vornamen von Neugeborenen", "Datenlizenz Deutschland Namensnennung 2.0", "https://opendata.muenchen.de/dataset/vornamen-von-neugeborenen"),
+ ("PL", "Pologne", "naissances", 2000, 2025, "5 par an jusqu'en 2012, puis 2", "Ministère du Numérique, registre PESEL, dane.gov.pl", "CC0", "https://dane.gov.pl/pl/dataset/219"),
+ ("NO", "Norvège", "naissances", 1945, 2025, "4 par an, prénoms portés par 200 personnes ou plus", "Statistisk sentralbyrå, tableau 10467", "CC BY 4.0", "https://www.ssb.no/en/statbank/table/10467"),
+ ("SE", "Suède", "naissances", 1998, 2022, "10 par an, puis 2 depuis 2004", "Statistiska centralbyrån, Nyfödda, tilltalsnamn", "CC BY 4.0", "https://www.statistikdatabasen.scb.se"),
+ ("CL", "Chili", "naissances", 1920, 2021, "aucun repéré", "Servicio de Registro Civil e Identificación, compilation du paquet R guaguas 0.3.0", "CC0", "https://cran.r-project.org/package=guaguas"),
+ ("FI", "Finlande", "habitants", 2026, 2026, "5 personnes, sans année de naissance", "Digi- ja väestötietovirasto (DVV), prénoms au 3 août 2026", "CC BY 4.0", "https://avoindata.suomi.fi/data/fi/dataset/none"),
+ ("ES", "Espagne", "habitants", 2022, 2022, "20 personnes, sans année de naissance", "Instituto Nacional de Estadística (INE), Estadística del Padrón Continuo, 1er janvier 2022", "CC BY 4.0", "https://www.ine.es/daco/daco42/nombyapel/nombyapel2.htm"),
 ]
 AILLEURS = {"CH": "en Suisse", "CH-romande": "en Suisse romande", "CA": "au Canada", "CA-QC": "au Québec"}
+# La Suisse et le Canada, plus proches du français, gardent la priorité, sauf si un autre pays donne le prénom 3 fois plus.
+AILLEURS_MONDE = {"US": "aux États-Unis", "GB-EAW": "en Angleterre", "GB-SCT": "en Écosse", "IE": "en Irlande", "AT": "en Autriche", "DE-MUC": "à Munich", "PL": "en Pologne", "NO": "en Norvège", "SE": "en Suède", "CL": "au Chili", "FI": "en Finlande", "ES": "en Espagne"}
+FIN = {z[0]: z[4] for z in ZONES}
 
 ATTR = {  # code: (nom, sens de 0, sens de 9, obtention, certitude de départ)
  "lon": ("Longueur", "très court", "très long", "calculé", 1),
@@ -60,7 +82,16 @@ def par_sexe(zones, codes, debut):
     """Effectifs (filles, garçons) nés depuis debut dans ces zones ; les « <5 » ne sont pas comptés."""
     return tuple(sum(entier(n) for (z, s), serie in zones.items() if z in codes and s == sx for a, n in serie.items() if a >= debut) for sx in "fm")
 
-def calculer(nom, S, tot, zones):
+def sexe_ailleurs(zones, monde, pop):
+    """Effectifs (filles, garçons) hors de France : Suisse et Canada d'abord, sinon la moyenne des parts dans les autres pays."""
+    f, m = par_sexe(zones, ("CH", "CA"), DER - 9)
+    if f + m >= 20:
+        return f, m
+    parts = [par_sexe(monde, (z,), FIN[z] - 9) for z in {z for z, _ in monde}] + [tuple(pop.get((z, s), [0])[0] for s in "fm") for z in {z for z, _ in pop}]
+    parts = [(f / (f + m), m / (f + m)) for f, m in parts if f + m >= MIN_MONDE_NAISSANCES]
+    return tuple(sum(p[i] for p in parts) for i in (0, 1)) if parts else (f, m)
+
+def calculer(nom, S, tot, zones, monde, pop):
     an = lambda a, b, sx="fm": sum(S.get((s, a_), 0) for s in sx for a_ in range(a, b + 1))
     toutes = lambda a, b: sum(tot[s, x] for s in "fm" for x in range(a, b + 1))
     recent = an(DER - 2, DER) / 3
@@ -68,8 +99,10 @@ def calculer(nom, S, tot, zones):
     f10, m10 = an(DER - 9, DER, "f"), an(DER - 9, DER, "m")
     if f10 + m10 < MIN_RECENTES:  # trop peu pour conclure : toute la période
         f10, m10 = an(1900, DER, "f"), an(1900, DER, "m")
-    if total < MIN_NAISSANCES:  # presque inconnu en France : sexe lu en Suisse et au Canada
-        f10, m10 = par_sexe(zones, ("CH", "CA"), DER - 9)
+    if total < MIN_SEXE:  # presque inconnu en France : sexe lu ailleurs
+        dehors = sexe_ailleurs(zones, monde, pop)
+        if sum(dehors):
+            f10, m10 = dehors
     minor = min(f10, m10) / (f10 + m10) if f10 + m10 else 0
     # tendance : part des naissances 2023-2025 comparée à 2015-2017, amortie pour les petits effectifs
     k = 20
@@ -104,9 +137,9 @@ def ajuster_origines(note, S):
     return {o: borne(max(note[o], 5.4 * i) if o == "F" else note[o] * (1 - .5 * i)) for o in ORIGINES}
 
 def ou_ailleurs(zones, recent_fr, tot, tot_zones):
-    """La zone où un prénom rare en France est nettement plus donné (au moins 5 fois la part française), sinon rien."""
+    """La zone de Suisse ou du Canada où un prénom rare en France est nettement plus donné (au moins 5 fois la part française), et sa part."""
     if recent_fr >= 50:
-        return None
+        return None, 0
     fr = max(recent_fr, 3) * 3 / sum(tot[s, a] for s in "fm" for a in range(DER - 2, DER + 1))
     parts = {}
     for z in AILLEURS:
@@ -114,7 +147,35 @@ def ou_ailleurs(zones, recent_fr, tot, tot_zones):
         if n >= 10:
             parts[z] = n / tot_zones[z]
     z = max(parts, key=parts.get, default=None)
-    return AILLEURS[z] if z and parts[z] >= 5 * fr else None
+    return (AILLEURS[z], parts[z]) if z and parts[z] >= 5 * fr else (None, 0)
+
+def ou_monde(monde, pop, recent_fr, S, tot, tot_monde, tot_pop):
+    """Comme ou_ailleurs, pour les autres pays. En Finlande et en Espagne : part des habitants comparée aux naissances françaises depuis 1940."""
+    if recent_fr >= 50:
+        return None, 0
+    annees = range(DER - 2, DER + 1)
+    fr = max(recent_fr, 3) * 3 / sum(tot[s, a] for s in "fm" for a in annees)
+    fr_pop = max(sum(n for (s, a), n in S.items() if a >= 1940), 20) / sum(n for (s, a), n in tot.items() if a >= 1940)
+    parts = {}
+    for z in AILLEURS_MONDE:
+        if z in tot_pop:
+            n = sum(pop.get((z, s), [0])[0] for s in "fm")
+            if n >= MIN_POPULATION and n / tot_pop[z] >= 5 * fr_pop:
+                parts[z] = n / tot_pop[z]
+        else:
+            n = sum(par_sexe(monde, (z,), FIN[z] - 2))
+            if n >= 10 and n / tot_monde[z] >= 5 * fr:
+                parts[z] = n / tot_monde[z]
+    z = max(parts, key=parts.get, default=None)
+    return (AILLEURS_MONDE[z], parts[z]) if z else (None, 0)
+
+def usages(nom, monde, pop):
+    """Une ligne par pays et par sexe. moyenne_recente : naissances par an sur les trois dernières années publiées."""
+    for (z, s), serie in sorted(monde.items()):
+        recent = sum(serie.get(a, 0) for a in range(FIN[z] - 2, FIN[z] + 1))
+        yield [z, nom, s, sum(serie.values()), round(recent / 3, 1) if recent else "", max(sorted(serie), key=serie.get), ""]
+    for (z, s), (n, ages) in sorted(pop.items()):
+        yield [z, nom, s, n, "", "", round(ages / n, 1) if ages is not None else ""]
 
 def ecrire(chemin, entete, lignes):
     p = RACINE / chemin
@@ -128,12 +189,23 @@ def main():
     stats, formes, tot = lire_insee()
     graph = lire_graphies()
     pays = lire_pays()
+    tous_monde, tous_pop = lire_monde(), lire_population()
+    tot_monde, tot_monde10, tot_pop = defaultdict(int), defaultdict(int), defaultdict(int)
+    for v in tous_monde.values():
+        for (z, _), serie in v.items():
+            tot_monde[z] += sum(n for a, n in serie.items() if a > FIN[z] - 3)
+            tot_monde10[z] += sum(n for a, n in serie.items() if a > FIN[z] - 10)
+    for v in tous_pop.values():
+        for (z, _), (n, _) in v.items():
+            tot_pop[z] += n
     tot_zones = {z: sum(sum(par_sexe(v, (z,), DER - 2)) for v in pays.values()) for z in AILLEURS}
-    fiches, L_pren, L_graph, L_stat, L_notes, L_zones = [], [], [], [], [], []
+    fiches, L_pren, L_graph, L_stat, L_notes, L_zones, L_monde = [], [], [], [], [], [], []
     for p in sorted(lire_prenoms(), key=lambda p: cle(p["prenom"])):
         nom = p["prenom"]
         S = defaultdict(int)
         zones = defaultdict(lambda: defaultdict(int))
+        monde = defaultdict(lambda: defaultdict(int))
+        pop = {}
         vus = set()
         for g in [nom] + graph.get(nom, []):
             k = cle(g)
@@ -147,11 +219,22 @@ def main():
                 L_zones.append([z, nom, k, s, " ".join(f"{a}:{n}" for a, n in sorted(serie.items()))])
                 for a, n in serie.items():
                     zones[z, s][a] += entier(n)
+            for zs, serie in tous_monde.get(k, {}).items():
+                for a, n in serie.items():
+                    monde[zs][a] += n
+            for zs, (n, ages) in tous_pop.get(k, {}).items():
+                p0 = pop.setdefault(zs, [0, None if ages is None else 0])
+                p0[0] += n
+                if ages is not None:
+                    p0[1] += ages
             L_graph.append([nom, g, "retenue" if g == nom else "meme_son", k, " ".join(sorted(formes.get(k, []))),
                             sum(stats.get(k, {}).values()), sum(n for (s, a), n in stats.get(k, {}).items() if a >= DER - 2)])
-        if sum(S.values()) < MIN_NAISSANCES and not any(sum(par_sexe(zones, (z,), DER - 9)) >= n for z, n in MIN_ZONE.items()):
-            raise SystemExit(f"{nom} : trop peu donné en France, en Suisse et au Canada")
-        calc, faits, sexe = calculer(nom, S, tot, zones)
+        if sum(S.values()) < MIN_NAISSANCES and not any(sum(par_sexe(zones, (z,), DER - 9)) >= n for z, n in MIN_ZONE.items()) \
+                and not any(n >= max(MIN_MONDE_NAISSANCES, MIN_MONDE * tot_monde10[z]) for z in tot_monde for n in [sum(par_sexe(monde, (z,), FIN[z] - 9))]) \
+                and not any(sum(pop.get((z, s), [0])[0] for s in "fm") >= MIN_POPULATION for z in tot_pop):
+            raise SystemExit(f"{nom} : trop peu donné dans tous les pays")
+        L_monde += usages(nom, monde, pop)
+        calc, faits, sexe = calculer(nom, S, tot, zones, monde, pop)
         absent = faits["total_1900_2025"] == ""
         j = dict(p["j"], voy={"v": 9, "n": 5, "c": 0}[p["finale"]])
         note = {a: calc[a] if a in calc else p["o"].get(a, 0) if a in ORIGINES else j[a] for a in ATTR}
@@ -165,8 +248,11 @@ def main():
             est = ATTR[a][3] == "estimé"
             L_notes.append([nom, a, v, round(c - malus, 2) if est else 0 if absent and a == "hau" else 1, "estimation_ia_ajustee_insee" if a in ajustees else "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION_LOT[p["lot"]]])
         L_pren.append([nom, cle(nom), sexe, *faits.values(), "", ""])
-        ailleurs = ou_ailleurs(zones, faits["moyenne_2023_2025"] or 0, tot, tot_zones)
-        fiches.append(dict(n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
+        recent_fr = faits["moyenne_2023_2025"] or 0
+        (proche, part_proche), (loin, part_loin) = ou_ailleurs(zones, recent_fr, tot, tot_zones), ou_monde(monde, pop, recent_fr, S, tot, tot_monde, tot_pop)
+        ailleurs = loin if part_loin > 3 * part_proche else proche
+        jeu = p["lot"] != "monde" or note["epe"] >= EPELER_JEU or recent_fr >= NAISSANCES_JEU
+        fiches.append(dict(jeu=jeu, n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
                            **({"filles": faits["part_filles_2016_2025"]} if sexe == "x" and faits["part_filles_2016_2025"] != "" else {})))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)
     ecrire("faits/graphies.csv", ["prenom", "graphie", "type", "cle", "formes_insee", "total_1900_2025", "total_2023_2025"], L_graph)
@@ -175,6 +261,7 @@ def main():
     L_zones.sort(key=lambda r: (cle(r[1]), r[2], r[0], r[3]))
     for fichier, debut in (("habitants_suisse", "CH"), ("naissances_canada", "CA")):
         ecrire(f"faits/{fichier}.csv", ["pays", "prenom", "cle_graphie", "sexe", "serie"], [l for l in L_zones if l[0].startswith(debut)])
+    ecrire("faits/usages_monde.csv", ["pays", "prenom", "sexe", "total", "moyenne_recente", "annee_pic", "age_moyen"], L_monde)
     ecrire("notes/notes.csv", ["prenom", "attribut", "note", "certitude", "source", "culture", "version"], L_notes)
     ecrire("notes/attributs.csv", ["code", "nom", "sens_0", "sens_9", "obtention"], [[c, *d[:4]] for c, d in ATTR.items()])
     noms = {f["n"] for f in fiches}
@@ -184,10 +271,11 @@ def main():
         if not {l["prenom_a"], l["prenom_b"]} <= noms:
             raise SystemExit(f"lien vers un prénom absent : {l}")
     ecrire("notes/liens.csv", ["prenom_a", "prenom_b", "type", "commentaire", "source"], [[*l.values(), "de_memoire_a_verifier"] for l in liens])
-    ecrire("relecture.csv", ["Prénom", "Sexe", "Naissances par an (2023-2025)", "Année du pic"] + [d[0] for d in ATTR.values()],
-           [[f["n"], {"f": "Fille", "m": "Garçon", "x": "Mixte"}[f["g"]], f["moyenne_2023_2025"], f["annee_pic"], *f["v"]] for f in fiches])
-    (RACINE / "base.json").write_text(json.dumps(dict(version=VERSION, source="INSEE, Fichier des prénoms, édition 2025 ; Suisse et Canada : voir faits/zones.csv", attributs=list(ATTR), prenoms=fiches), ensure_ascii=False, separators=(",", ":")).replace('{"n"', '\n{"n"'), encoding="utf-8")
-    print(len(fiches), "prénoms", {s: sum(f["g"] == s for f in fiches) for s in "fmx"}, len(L_notes), "notes", len(L_stat), "lignes de statistiques")
+    ecrire("relecture.csv", ["Prénom", "Dans le jeu", "Sexe", "Naissances par an (2023-2025)", "Année du pic"] + [d[0] for d in ATTR.values()],
+           [[f["n"], "oui" if f["jeu"] else "non", {"f": "Fille", "m": "Garçon", "x": "Mixte"}[f["g"]], f["moyenne_2023_2025"], f["annee_pic"], *f["v"]] for f in fiches])
+    fiches = [{k: v for k, v in f.items() if k != "jeu"} for f in fiches if f["jeu"]]
+    (RACINE / "base.json").write_text(json.dumps(dict(version=VERSION, source="INSEE, Fichier des prénoms, édition 2025 ; autres pays : voir faits/zones.csv", attributs=list(ATTR), prenoms=fiches), ensure_ascii=False, separators=(",", ":")).replace('{"n"', '\n{"n"'), encoding="utf-8")
+    print(len(L_pren), "prénoms dont", len(fiches), "dans le jeu", {s: sum(f["g"] == s for f in fiches) for s in "fmx"}, len(L_notes), "notes", len(L_stat), "lignes de statistiques")
 
 if __name__ == "__main__":
     main()

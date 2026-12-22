@@ -6,9 +6,12 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 SRC = RACINE / "sources"
 
+# Lettres que la décomposition Unicode ne ramène pas à une lettre simple.
+LETTRES = str.maketrans({"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ð": "d", "Ð": "D", "þ": "th", "Þ": "Th", "ß": "ss", "æ": "ae", "Æ": "Ae"})
+
 def cle(s):
     """Clé de recherche : minuscules, sans accents (Léo -> leo, Søren -> soren)."""
-    s = s.replace("ø", "o").replace("Ø", "O")
+    s = s.translate(LETTRES)
     s = unicodedata.normalize("NFD", s)
     return "".join(c for c in s if unicodedata.category(c) != "Mn").lower().strip()
 
@@ -25,7 +28,7 @@ def lire_prenoms():
         d = dict(zip(JUGES_PROTO, map(int, "".join(b))))
         fin = {0: "c", 9: "v"}.get(d["voy"], "n")
         out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=d, o=origines(o), lot="prototype"))
-    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada")):
+    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada"), ("monde.txt", "monde")):
         for l in (SRC / fichier).read_text().splitlines():
             if l.startswith("#") or not l.strip():
                 continue
@@ -58,6 +61,31 @@ def lire_pays():
                     else:
                         s[an] += int(n)
     return series
+
+def lire_monde():
+    """Naissances des autres pays : {clé: {(zone, sexe): {année: nombre}}}. Une année absente est inconnue, pas nulle."""
+    series = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    with zipfile.ZipFile(SRC / "pays_monde.zip") as z:
+        with z.open("pays_monde.csv") as f:
+            for r in csv.DictReader(io.TextIOWrapper(f, "utf-8")):
+                s = series[cle(r["prenom"])][r["zone"], r["sexe"]]
+                for t in r["serie"].split():
+                    an, n = t.split(":")
+                    s[int(an)] += int(n)
+    return series
+
+def lire_population():
+    """Finlande et Espagne, sans année de naissance : {clé: {(zone, sexe): [habitants, somme des âges ou None]}}"""
+    pop = defaultdict(dict)
+    with zipfile.ZipFile(SRC / "pays_monde.zip") as z:
+        with z.open("population.csv") as f:
+            for r in csv.DictReader(io.TextIOWrapper(f, "utf-8")):
+                n, age = int(r["habitants"]), r["age_moyen"]
+                p = pop[cle(r["prenom"])].setdefault((r["zone"], r["sexe"]), [0, 0.0 if age else None])
+                p[0] += n
+                if age:
+                    p[1] += n * float(age)
+    return pop
 
 def lire_insee():
     """{clé: {(sexe, année): nombre}}, {clé: formes INSEE}, {(sexe, année): total}"""

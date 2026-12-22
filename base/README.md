@@ -2,7 +2,7 @@
 
 Base `name-finder`. Elle contient deux sortes de tables :
 
-- **Référence** : `zones`, `prenoms`, `graphies`, `naissances`, `habitants`, `attributs`, `notes`, `liens`. Copie des CSV de `donnees/`, à ne jamais modifier à la main.
+- **Référence** : `zones`, `prenoms`, `graphies`, `naissances`, `habitants`, `usages`, `attributs`, `notes`, `liens`. Copie des CSV de `donnees/`, à ne jamais modifier à la main.
 - **Parties** : `parties`, `reponses`, `affichages`. Elles n'existent que dans D1 et l'import n'y touche pas.
 
 ## Mettre à jour
@@ -16,6 +16,8 @@ Base `name-finder`. Elle contient deux sortes de tables :
     npm test
 
 L'import n'écrit que les différences. L'offre gratuite permet 100 000 lignes écrites par jour. Un nouveau prénom en demande environ 36, dont 30 notes : jusqu'à 2 500 nouveaux prénoms par jour, modifications comprises. Les naissances annuelles sont regroupées en une ligne par graphie et par sexe (colonne JSON `annees`).
+
+La table `usages` résume les 13 autres zones en une ligne par prénom, pour économiser les écritures.
 
 La colonne `pays` renvoie à la table `zones` : France, Suisse, Suisse romande, Canada, Québec. `naissances` contient des naissances (FR, CA, CA-QC), `habitants` des personnes vivantes par année de naissance (CH, CH-romande) : ne pas les additionner. CA contient déjà CA-QC, et CH contient déjà CH-romande. Une année absente est inconnue, pas nulle ; `"<5"` veut dire de 1 à 4 naissances.
 

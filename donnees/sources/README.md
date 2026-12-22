@@ -11,3 +11,18 @@
   - Suisse : Office fédéral de la statistique (OFS), STATPOP, prénoms de la population selon l'année de naissance, 2025, feuilles « Suisse » et « Région linguistique française ». [Garçons](https://dam-api.bfs.admin.ch/hub/api/dam/assets/36752505/master), [filles](https://dam-api.bfs.admin.ch/hub/api/dam/assets/36752511/master). Utilisation libre, source à citer.
   - Canada : adapté de Statistique Canada, [tableau 17-10-0147-01](https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1710014701), Prénoms à la naissance selon le sexe à la naissance, 1991-2025, consulté le 22/12/2026. Cela ne constitue pas une approbation de ce produit par Statistique Canada. Licence ouverte de Statistique Canada.
   - Québec : Retraite Québec, Banque de prénoms, 1980-2025, [garçons](https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-garcons) et [filles](https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-filles), Données Québec, licence CC BY 4.0. Données regroupées par orthographe.
+- `monde.txt` : même format, 974 prénoms donnés dans les autres pays, ajoutés le 22/12/2026. Notes estimées par IA, sans relecture humaine.
+- `pays_monde.zip` : extrait des fichiers ci-dessous, réduit par `scripts/extraire_monde.py` (`pays_monde.csv` pour les naissances, `population.csv` pour les habitants). Chiffres non modifiés ; prénoms en plusieurs mots ou à moins de 10 naissances au total écartés. Téléchargés le 22/12/2026.
+  - États-Unis : Social Security Administration, 1880-2017, copie du paquet R [babynames](https://cran.r-project.org/package=babynames) 1.0.1, CC0. Le site officiel refuse le téléchargement automatique.
+  - Angleterre et pays de Galles : Office for National Statistics, [Baby names 1996-2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996), Open Government Licence 3.0.
+  - Écosse : National Records of Scotland, [Babies' First Names 1974-2025](https://www.nrscotland.gov.uk/publications/babies-first-names-2025/), Open Government Licence 3.0.
+  - Irlande du Nord : NISRA, [Full Name List 1997-2024](https://www.nisra.gov.uk/publications/baby-names-2024), Open Government Licence 3.0.
+  - Irlande : Central Statistics Office, tableaux [VSA50](https://data.cso.ie/table/VSA50) et [VSA60](https://data.cso.ie/table/VSA60), 1964-2025, CC BY 4.0.
+  - Autriche : Statistik Austria, [Vornamen 1984-2025](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), CC BY 4.0.
+  - Munich : Landeshauptstadt München, [Vornamen von Neugeborenen 2013-2025](https://opendata.muenchen.de/dataset/vornamen-von-neugeborenen), Datenlizenz Deutschland Namensnennung 2.0.
+  - Pologne : registre PESEL, [prénoms donnés 2000-2025](https://dane.gov.pl/pl/dataset/219), CC0.
+  - Norvège : Statistisk sentralbyrå, [tableau 10467](https://www.ssb.no/en/statbank/table/10467), CC BY 4.0.
+  - Suède : Statistiska centralbyrån, [prénoms des nouveau-nés 1998-2022](https://www.statistikdatabasen.scb.se), CC BY 4.0.
+  - Finlande : Digi- ja väestötietovirasto, [prénoms au 3 août 2026](https://avoindata.suomi.fi/data/fi/dataset/none), CC BY 4.0.
+  - Espagne : Instituto Nacional de Estadística, [prénoms portés par 20 habitants ou plus au 1er janvier 2022](https://www.ine.es/daco/daco42/nombyapel/nombyapel2.htm), CC BY 4.0.
+  - Chili : Servicio de Registro Civil e Identificación, 1920-2021, compilation du paquet R [guaguas](https://cran.r-project.org/package=guaguas) 0.3.0, CC0 déclarée par l'auteure du paquet.

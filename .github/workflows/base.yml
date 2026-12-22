@@ -61,6 +61,6 @@ jobs:
         run: npm run base:enligne
       - name: Vérifier le contenu
         run: |
-          npx wrangler d1 execute name-finder --remote --json --command "SELECT (SELECT count(*) FROM prenoms) AS prenoms, (SELECT count(*) FROM graphies) AS graphies, (SELECT count(*) FROM naissances) AS naissances, (SELECT count(*) FROM habitants) AS habitants, (SELECT count(*) FROM zones) AS zones, (SELECT count(*) FROM attributs) AS attributs, (SELECT count(*) FROM notes) AS notes, (SELECT count(*) FROM liens) AS liens" | jq -c '.[0].results[0]' | tee contenu.json
+          npx wrangler d1 execute name-finder --remote --json --command "SELECT (SELECT count(*) FROM prenoms) AS prenoms, (SELECT count(*) FROM graphies) AS graphies, (SELECT count(*) FROM naissances) AS naissances, (SELECT count(*) FROM habitants) AS habitants, (SELECT count(*) FROM usages) AS usages, (SELECT count(*) FROM zones) AS zones, (SELECT count(*) FROM attributs) AS attributs, (SELECT count(*) FROM notes) AS notes, (SELECT count(*) FROM liens) AS liens" | jq -c '.[0].results[0]' | tee contenu.json
           python3 base/scripts/importer.py --compter > attendu.json
           diff <(jq -S . attendu.json) <(jq -S . contenu.json)
