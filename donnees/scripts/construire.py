@@ -2,8 +2,8 @@
 import json
 from commun import *
 
-VERSION = 5
-VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3, "monde": 5}  # version où les notes d'un prénom sont entrées
+VERSION = 6
+VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3, "monde": 5, "monde_2": 6}  # version où les notes d'un prénom sont entrées
 SEUIL_MIXTE = 0.075      # part du sexe minoritaire, 2016-2025
 MIN_RECENTES = 100       # naissances 2016-2025 en dessous desquelles le sexe se lit sur 1900-2025
 MIN_SEXE = 100            # total 1900-2025 en dessous duquel le sexe se lit dans les autres pays
@@ -34,12 +34,18 @@ ZONES = [  # code, nom, mesure, première et dernière année, seuil de publicat
  ("NO", "Norvège", "naissances", 1945, 2025, "4 par an, prénoms portés par 200 personnes ou plus", "Statistisk sentralbyrå, tableau 10467", "CC BY 4.0", "https://www.ssb.no/en/statbank/table/10467"),
  ("SE", "Suède", "naissances", 1998, 2022, "10 par an, puis 2 depuis 2004", "Statistiska centralbyrån, Nyfödda, tilltalsnamn", "CC BY 4.0", "https://www.statistikdatabasen.scb.se"),
  ("CL", "Chili", "naissances", 1920, 2021, "aucun repéré", "Servicio de Registro Civil e Identificación, compilation du paquet R guaguas 0.3.0", "CC0", "https://cran.r-project.org/package=guaguas"),
+ ("AU-NSW", "Nouvelle-Galles du Sud (Australie)", "naissances", 1952, 2025, "100 premiers prénoms par an et par sexe", "NSW Registry of Births, Deaths and Marriages, Popular Baby Names", "CC BY 3.0 AU", "https://data.nsw.gov.au/data/dataset/a677cbe2-91e1-4e45-b771-08830d3d9e41"),
+ ("AU-SA", "Australie-Méridionale", "naissances", 1944, 2025, "aucun jusqu'en 2017, puis 100 premiers prénoms par an et par sexe", "Government of South Australia, Attorney-General's Department, Popular Baby Names", "CC BY 3.0 AU", "https://data.sa.gov.au/data/dataset/9849aa7f-e316-426e-8ab5-74658a62c7e6"),
+ ("CZ", "Tchéquie", "naissances", 2010, 2025, "100 premiers prénoms par sexe, 2010, 2011 et 2025 seulement", "Český statistický úřad (ČSÚ), Nejoblíbenější dětská jména, données adaptées", "CC BY 4.0", "https://csu.gov.cz/nejoblibenejsi_detska_jmena"),
+ ("AR", "Argentine", "naissances", 2012, 2024, "aucun repéré ; le deuxième prénom compte aussi, le sexe est déduit", "Registro Nacional de las Personas (RENAPER), Nombres propios en Argentina", "CC BY 4.0", "https://datos.gob.ar/dataset/renaper-nombres-propios-argentina"),
  ("FI", "Finlande", "habitants", 2026, 2026, "5 personnes, sans année de naissance", "Digi- ja väestötietovirasto (DVV), prénoms au 3 août 2026", "CC BY 4.0", "https://avoindata.suomi.fi/data/fi/dataset/none"),
  ("ES", "Espagne", "habitants", 2022, 2022, "20 personnes, sans année de naissance", "Instituto Nacional de Estadística (INE), Estadística del Padrón Continuo, 1er janvier 2022", "CC BY 4.0", "https://www.ine.es/daco/daco42/nombyapel/nombyapel2.htm"),
 ]
 AILLEURS = {"CH": "en Suisse", "CH-romande": "en Suisse romande", "CA": "au Canada", "CA-QC": "au Québec"}
 # La Suisse et le Canada, plus proches du français, gardent la priorité, sauf si un autre pays donne le prénom 3 fois plus.
-AILLEURS_MONDE = {"US": "aux États-Unis", "GB-EAW": "en Angleterre", "GB-SCT": "en Écosse", "IE": "en Irlande", "AT": "en Autriche", "DE-MUC": "à Munich", "PL": "en Pologne", "NO": "en Norvège", "SE": "en Suède", "CL": "au Chili", "FI": "en Finlande", "ES": "en Espagne"}
+AILLEURS_MONDE = {"US": "aux États-Unis", "GB-EAW": "en Angleterre", "GB-SCT": "en Écosse", "IE": "en Irlande", "AT": "en Autriche", "DE-MUC": "à Munich", "PL": "en Pologne", "NO": "en Norvège", "SE": "en Suède", "CL": "au Chili", "AU-NSW": "en Australie", "AU-SA": "en Australie", "CZ": "en Tchéquie", "AR": "en Argentine", "FI": "en Finlande", "ES": "en Espagne"}
+# Part des naissances couverte par les 100 premiers prénoms : mesurée en Australie-Méridionale en 2017 (46 %), approximative ailleurs.
+COUVERTURE = {"AU-NSW": .45, "AU-SA": .45, "CZ": .7}
 FIN = {z[0]: z[4] for z in ZONES}
 
 ATTR = {  # code: (nom, sens de 0, sens de 9, obtention, certitude de départ)
@@ -87,7 +93,9 @@ def sexe_ailleurs(zones, monde, pop):
     f, m = par_sexe(zones, ("CH", "CA"), DER - 9)
     if f + m >= 20:
         return f, m
-    parts = [par_sexe(monde, (z,), FIN[z] - 9) for z in {z for z, _ in monde}] + [tuple(pop.get((z, s), [0])[0] for s in "fm") for z in {z for z, _ in pop}]
+    # L'Argentine ne publie pas le sexe : elle ne sert que si aucun autre pays ne le donne.
+    connus = {z for z, _ in monde}
+    parts = [par_sexe(monde, (z,), FIN[z] - 9) for z in connus - {"AR"} or connus] + [tuple(pop.get((z, s), [0])[0] for s in "fm") for z in {z for z, _ in pop}]
     parts = [(f / (f + m), m / (f + m)) for f, m in parts if f + m >= MIN_MONDE_NAISSANCES]
     return tuple(sum(p[i] for p in parts) for i in (0, 1)) if parts else (f, m)
 
@@ -198,6 +206,9 @@ def main():
     for v in tous_pop.values():
         for (z, _), (n, _) in v.items():
             tot_pop[z] += n
+    for z, part in COUVERTURE.items():  # le total publié ne compte que les prénoms de la liste
+        tot_monde[z] /= part
+        tot_monde10[z] /= part
     tot_zones = {z: sum(sum(par_sexe(v, (z,), DER - 2)) for v in pays.values()) for z in AILLEURS}
     fiches, L_pren, L_graph, L_stat, L_notes, L_zones, L_monde = [], [], [], [], [], [], []
     for p in sorted(lire_prenoms(), key=lambda p: cle(p["prenom"])):
@@ -251,7 +262,7 @@ def main():
         recent_fr = faits["moyenne_2023_2025"] or 0
         (proche, part_proche), (loin, part_loin) = ou_ailleurs(zones, recent_fr, tot, tot_zones), ou_monde(monde, pop, recent_fr, S, tot, tot_monde, tot_pop)
         ailleurs = loin if part_loin > 3 * part_proche else proche
-        jeu = p["lot"] != "monde" or note["epe"] >= EPELER_JEU or recent_fr >= NAISSANCES_JEU
+        jeu = p["lot"] not in ("monde", "monde_2") or note["epe"] >= EPELER_JEU or recent_fr >= NAISSANCES_JEU
         fiches.append(dict(jeu=jeu, n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
                            **({"filles": faits["part_filles_2016_2025"]} if sexe == "x" and faits["part_filles_2016_2025"] != "" else {})))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)

@@ -1,6 +1,6 @@
-# Base de prénoms, version 5
+# Base de prénoms, version 6
 
-3 068 prénoms notés sur 30 attributs, de 0 à 9. 2 777 sont proposés dans le jeu (1 316 filles, 1 293 garçons, 168 mixtes), les autres restent dans la base seulement.
+3 742 prénoms notés sur 30 attributs, de 0 à 9. 3 165 sont proposés dans le jeu (1 502 filles, 1 460 garçons, 203 mixtes), les autres restent dans la base seulement.
 
 | Fichier | Contenu | Nature |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | `faits/statistiques_insee.csv` | naissances par graphie, sexe et année, 1900-2025 | INSEE |
 | `faits/habitants_suisse.csv` | habitants fin 2025 par année de naissance, Suisse et Suisse romande | OFS |
 | `faits/naissances_canada.csv` | naissances par année, Canada et Québec | Statistique Canada, Retraite Québec |
-| `faits/usages_monde.csv` | total, moyenne récente et année du pic dans 13 autres zones : États-Unis, Royaume-Uni (3), Irlande, Autriche, Munich, Pologne, Norvège, Suède, Finlande, Chili, Espagne | organismes cités dans `zones.csv` |
+| `faits/usages_monde.csv` | total, moyenne récente et année du pic dans 17 autres zones : États-Unis, Royaume-Uni (3), Irlande, Autriche, Munich, Pologne, Norvège, Suède, Finlande, Chili, Espagne, Australie (2), Tchéquie, Argentine | organismes cités dans `zones.csv` |
 | `faits/zones.csv` | pour chaque zone : mesure, période, seuil, source, licence | organismes cités |
 | `notes/attributs.csv` | définition des 30 attributs | grille |
 | `notes/notes.csv` | une ligne par prénom et par attribut, avec certitude et source | 24 attributs estimés par IA, 6 calculés |
@@ -36,10 +36,10 @@ Pour corriger une note, modifier `sources/`, puis lancer :
 - **Part de filles** (`filles` dans `base.json`) : pour les prénoms mixtes, 2016-2025. Le jeu ne propose pas un prénom mixte sous 7,5 % pour le genre cherché.
 - **Certitude** : fixée par règle, selon l'attribut, avec 0,1 de moins sous 5 000 naissances depuis 1900. Elle n'est pas mesurée.
 - **Entrée dans la base** : au moins 50 naissances en France depuis 1900, ou bien, de 2016 à 2025, au moins 100 enfants en Suisse, 20 en Suisse romande, 300 au Canada ou 50 au Québec. Choix à la main, pour varier styles, origines et raretés. La plupart des prénoms typiques des années 1930-1980 et presque plus donnés sont laissés de côté.
-- **Entrée par un autre pays** : au moins 1 naissance sur 10 000 sur les dix dernières années publiées (et 20 naissances) dans une zone, ou 900 habitants en Finlande ou en Espagne.
-- **Dans le jeu** : un prénom de `monde.txt` n'est écrit dans `base.json` que si « Facile à épeler » vaut au moins 6, ou s'il compte au moins 20 naissances par an en France. Krzysztof ou Caoimhe restent donc dans la base sans être proposés.
-- **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026, 3 pour les 305 prénoms venus de Suisse et du Canada, 5 pour les 974 prénoms des autres pays.
-- **Autres pays** : fréquence, tendance, « marqué 1970-1999 » et mixité restent calculés sur la France. Seule exception : sous 100 naissances en France depuis 1900, le sexe et la mixité se lisent en Suisse et au Canada, ou à défaut dans les autres pays. La Finlande et l'Espagne comptent des habitants, sans année de naissance. Les zones ne s'additionnent pas : la Suisse compte des habitants, le Canada des naissances.
+- **Entrée par un autre pays** : au moins 1 naissance sur 10 000 sur les dix dernières années publiées (et 20 naissances) dans une zone, ou 900 habitants en Finlande ou en Espagne. `monde.txt` est un choix à la main au-dessus de ce seuil. `monde_2.txt` ajoute tous ceux qui manquaient au-dessus de 2,5 naissances sur 10 000, ou de 300 naissances en France de 2016 à 2025. Restent dehors environ 1200 orthographes entre 1 et 2,5 sur 10 000, les composés à trait d'union (Ella-Rose) et Syed et Syeda, qui sont des titres.
+- **Dans le jeu** : un prénom de `monde.txt` ou `monde_2.txt` n'est écrit dans `base.json` que si « Facile à épeler » vaut au moins 6, ou s'il compte au moins 20 naissances par an en France. Krzysztof ou Caoimhe restent donc dans la base sans être proposés.
+- **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026, 3 pour les 305 prénoms venus de Suisse et du Canada, 5 pour les 974 prénoms des autres pays, 6 pour les 674 suivants.
+- **Autres pays** : fréquence, tendance, « marqué 1970-1999 » et mixité restent calculés sur la France. Seule exception : sous 100 naissances en France depuis 1900, le sexe et la mixité se lisent en Suisse et au Canada, ou à défaut dans les autres pays. La Finlande et l'Espagne comptent des habitants, sans année de naissance. L'Argentine compte aussi les deuxièmes prénoms et ne publie pas le sexe, déduit des autres listes. La Nouvelle-Galles du Sud, la Tchéquie et, depuis 2018, l'Australie-Méridionale ne publient que les 100 premiers prénoms : la part d'un prénom y est rapportée à une couverture estimée (`COUVERTURE` dans `construire.py`). Les zones ne s'additionnent pas : la Suisse compte des habitants, le Canada des naissances.
 - **Inconnu** : un prénom ou une année absents d'un fichier sont sous le seuil de publication, donc laissés vides et non mis à zéro. Au Québec, `<5` veut dire de 1 à 4.
 - **Plus donné ailleurs** (`ailleurs` dans `base.json`) : prénom à moins de 50 naissances par an en France, dont la part dans une autre zone est au moins 5 fois plus grande (trois dernières années publiées ; part des habitants en Finlande et en Espagne). La Suisse et le Canada gardent la priorité, sauf si un autre pays le donne 3 fois plus.
 

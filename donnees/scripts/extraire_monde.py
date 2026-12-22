@@ -13,6 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import openpyxl, pyreadr, xlrd
+from commun import cle
 
 SORTIE = Path(__file__).resolve().parent.parent / "sources" / "pays_monde.zip"
 TOTAL_MIN = 10
@@ -125,6 +126,62 @@ def suede(d):
                 if n.isdigit() and n != "0":
                     yield "SE", {"boys": "m", "girls": "f"}[sx], nom, an, int(n)
 
+def australie(d):
+    for l in lignes_csv(d / "aus/nsw.csv"):
+        if l[0].isdigit():
+            yield "AU-NSW", {"Male": "m", "Female": "f"}[l[3]], l[1], int(l[4]), int(l[2])
+    # Australie-Méridionale : listes complètes jusqu'en 2017, 100 premiers prénoms ensuite. Un fichier par sexe et par an, garçons d'abord.
+    def lire(contenu):
+        return [(l[0], int(l[1])) for l in csv.reader(io.StringIO(contenu.decode("cp1252"))) if len(l) > 2 and l[1].isdigit()]
+    with zipfile.ZipFile(d / "aus/sa26.zip") as z:
+        for f in z.namelist():
+            m = re.search(r"/(female|male)_cy(\d{4})_top", f)
+            for nom, n in lire(z.read(f)):
+                yield "AU-SA", m[1][0], nom, int(m[2]), n
+    for i in range(26):
+        if i in (20, 21):  # 2016 publié deux fois
+            continue
+        an, sx = 2025 - i // 2 + (i > 21), "mf"[i % 2]
+        if i < 2:
+            wb = openpyxl.load_workbook(d / f"aus/sa{i:02}.xlsx", read_only=True)
+            l = [(str(r[0]), int(r[1])) for r in wb.active.iter_rows(min_row=2, values_only=True) if r[0]]
+        else:
+            l = lire((d / f"aus/sa{i:02}.csv").read_bytes())
+        for nom, n in l:
+            yield "AU-SA", sx, nom, an, n
+
+def tchequie(d):
+    for an, sx, f in ((2010, "f", "2010f.xls"), (2010, "m", "2010m.xls"), (2011, "f", "2011f.xls"), (2011, "m", "2011m.xls")):
+        ws = xlrd.open_workbook(d / "cz" / f).sheet_by_index(0)
+        col = [c.lower() for c in ws.row_values(0)]
+        for i in range(1, ws.nrows):
+            r = ws.row_values(i)
+            yield "CZ", sx, r[col.index("jméno")], an, int(r[col.index("počet")])
+    wb = openpyxl.load_workbook(d / "cz/2025.xlsx", read_only=True)
+    for feuille, sx in (("Chlapci", "m"), ("Dívky", "f")):
+        for nom, n, _ in wb[feuille].iter_rows(min_row=2, values_only=True):
+            if nom and nom != "NEZJIŠTĚNO":  # « non déterminé »
+                yield "CZ", sx, nom, 2025, int(n)
+
+def argentine(d, sexes):
+    """Chaque prénom d'état civil compte, le deuxième aussi. Le fichier ne donne pas le sexe : il est déduit des vingt
+    prénoms les plus donnés par province, sinon du Chili, sinon de l'ensemble des autres pays. Sexe introuvable : écarté."""
+    officiel = defaultdict(lambda: defaultdict(int))
+    for r in csv.DictReader(open(d / "ar/f.csv", encoding="utf-8-sig")):
+        if r["sexo"] in ("F", "M"):
+            officiel[cle(r["nombre"])][r["sexo"].lower()] += int(r["cantidad"])
+    perdus = defaultdict(int)
+    for r in csv.DictReader(open(d / "ar/r.csv", encoding="utf-8-sig")):
+        nom, n, k = r["nombre"], int(r["cantidad"]), cle(r["nombre"])
+        if nom == "NOMBRE UNICO" or PLUSIEURS_MOTS.search(nom):
+            continue
+        s = officiel.get(k) or sexes["CL"].get(k) or sexes["*"].get(k)
+        if s:
+            yield "AR", max("fm", key=lambda x: s.get(x, 0)), nom, int(r["anio"]), n
+        else:
+            perdus[nom] += n
+    print("Argentine, sexe introuvable :", sorted(perdus.items(), key=lambda x: -x[1])[:15])
+
 def finlande(d):
     wb = openpyxl.load_workbook(d / "fi/n.xlsx", read_only=True)
     for feuille, sx in (("Miehet ens", "m"), ("Naiset ens", "f")):
@@ -141,12 +198,20 @@ def espagne(d):
             if str(o).split(".")[0].isdigit():
                 yield "ES", sx, str(nom), int(n), age
 
+def par_cle(series):
+    """{zone ou "*": {clé: {sexe: nombre}}}, pour lire le sexe d'un prénom."""
+    r = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    for (zone, sx, nom), s in series.items():
+        for z in (zone, "*"):
+            r[z][cle(nom)][sx] += sum(s.values())
+    return r
+
 def main(dossier):
     d = Path(dossier)
     series = defaultdict(lambda: defaultdict(int))
-    for source in (etats_unis, chili, angleterre, ecosse, irlande_nord, irlande, autriche, munich, pologne, norvege, suede):
+    for source in (etats_unis, chili, angleterre, ecosse, irlande_nord, irlande, autriche, munich, pologne, norvege, suede, australie, tchequie, argentine):
         avant = len(series)
-        for zone, sx, nom, an, n in source(d):
+        for zone, sx, nom, an, n in source(d, par_cle(series)) if source is argentine else source(d):
             nom = nom.strip()
             if n > 0 and nom and not PLUSIEURS_MOTS.search(nom):
                 series[zone, sx, nom.title() if nom.isupper() else nom][an] += n

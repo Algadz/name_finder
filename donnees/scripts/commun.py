@@ -28,7 +28,7 @@ def lire_prenoms():
         d = dict(zip(JUGES_PROTO, map(int, "".join(b))))
         fin = {0: "c", 9: "v"}.get(d["voy"], "n")
         out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=d, o=origines(o), lot="prototype"))
-    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada"), ("monde.txt", "monde")):
+    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada"), ("monde.txt", "monde"), ("monde_2.txt", "monde_2")):
         for l in (SRC / fichier).read_text().splitlines():
             if l.startswith("#") or not l.strip():
                 continue

@@ -10,4 +10,4 @@ Un jeu qui aide des parents à trouver un prénom, à partir de questions sur le
 
 Jouer : https://algadz.github.io/name_finder/
 
-Statistiques : INSEE (France), Office fédéral de la statistique (Suisse), Statistique Canada et Retraite Québec, et les organismes de 11 autres pays. Sources et licences : [`donnees/sources/`](donnees/sources/README.md).
+Statistiques : INSEE (France), Office fédéral de la statistique (Suisse), Statistique Canada et Retraite Québec, et les organismes de 14 autres pays. Sources et licences : [`donnees/sources/`](donnees/sources/README.md).
