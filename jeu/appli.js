@@ -94,7 +94,8 @@ function carte(i) {
   const texte = moteur.raisons(s, i).join(', '), nuance = r && r !== 'o' && r !== 'n';
   const bouton = (k, mot, actif) => `<button data-r="${k}" aria-pressed="${!!actif}">${mot}</button>`;
   const parAn = p.moyenne_2023_2025;
-  const faits = [parAn ? `En moyenne ${parAn.toLocaleString('fr-FR')} naissance${parAn > 1 ? 's' : ''} par an` : 'Presque plus donné aujourd’hui', ...(p.graphies.length ? [`s’écrit aussi ${p.graphies.slice(0, 3).join(', ')}`] : [])].join(', ');
+  const faits = [parAn ? `En moyenne ${parAn.toLocaleString('fr-FR')} naissance${parAn > 1 ? 's' : ''} par an en France` : 'Presque jamais donné en France aujourd’hui',
+    ...(p.ailleurs ? [`plus donné ${p.ailleurs}`] : []), ...(p.graphies.length ? [`s’écrit aussi ${p.graphies.slice(0, 3).join(', ')}`] : [])].join(', ');
   document.querySelector(`[data-n="${i}"]`).innerHTML = `<span class="ruban">${p.n}</span>${a.surprise ? '<span class="surprise">La surprise</span>' : ''}
 <p>${s.o.famille ? `<strong>${echapper(`${p.n} ${s.o.famille}`)}</strong><br>` : ''}${texte ? texte[0].toUpperCase() + texte.slice(1) + '.' : 'Un pas de côté par rapport à vos réponses.'}<br><small>${faits}.</small></p>
 <div class="rang">${bouton('o', 'J’aime', r === 'o')}${bouton('p', 'Presque', nuance)}${bouton('n', 'Non', r === 'n')}</div>

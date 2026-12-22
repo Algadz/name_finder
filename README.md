@@ -4,10 +4,10 @@ Un jeu qui aide des parents à trouver un prénom, à partir de questions sur le
 
 | Dossier | Contenu |
 | --- | --- |
-| [`donnees/`](donnees/README.md) | la référence : prénoms, orthographes, statistiques INSEE, grille d'attributs, notes |
+| [`donnees/`](donnees/README.md) | la référence : prénoms, orthographes, statistiques par pays, grille d'attributs, notes |
 | [`jeu/`](jeu/README.md) | le jeu : page web, moteur, tests |
 | [`base/`](base/README.md) | la base en ligne (Cloudflare D1) : tables, import des CSV, tests |
 
 Jouer : https://algadz.github.io/name_finder/
 
-Statistiques : INSEE, Fichier des prénoms, édition 2025, Licence Ouverte 2.0.
+Statistiques : INSEE (France), Office fédéral de la statistique (Suisse), Statistique Canada et Retraite Québec. Sources et licences : [`donnees/sources/`](donnees/sources/README.md).

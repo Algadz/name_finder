@@ -19,6 +19,7 @@ TAILLE_MAX = 40_000  # octets de données par instruction (D1 : 100 000 octets p
 # table: (fichier, clé primaire, colonnes numériques, colonnes ajoutées)
 # L'ordre compte : une table vient après celles qu'elle référence.
 TABLES = {
+    "zones": ("faits/zones.csv", ["code"], {"debut": int, "fin": int}, {}),
     "prenoms": ("faits/prenoms.csv", ["prenom"],
                 {"total_1900_2025": int, "moyenne_2023_2025": int, "annee_pic": int,
                  "part_1970_1999": float, "part_filles_2016_2025": float}, {}),
@@ -27,16 +28,23 @@ TABLES = {
                  {"total_1900_2025": int, "total_2023_2025": int}, {}),
     "naissances": ("faits/statistiques_insee.csv", ["prenom", "pays", "cle_graphie", "sexe"],
                    {"annee": int, "nombre": int}, {"pays": lambda i: "FR"}),
+    "habitants": ("faits/habitants_suisse.csv", ["prenom", "pays", "cle_graphie", "sexe"], {}, {}),
     "notes": ("notes/notes.csv", ["prenom", "attribut", "culture"],
               {"note": int, "certitude": float, "version": int}, {}),
     "liens": ("notes/liens.csv", ["prenom_a", "prenom_b", "type"], {}, {}),
 }
+# Séries déjà regroupées, à ajouter à une table : autres pays où l'on compte aussi des naissances.
+COMPLEMENTS = {"naissances": "faits/naissances_canada.csv"}
+
+
+def lire_csv(fichier):
+    with open(DONNEES / fichier, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 def lire(table):
     fichier, cle, nombres, ajouts = TABLES[table]
-    with open(DONNEES / fichier, encoding="utf-8", newline="") as f:
-        lignes = list(csv.DictReader(f))
+    lignes = lire_csv(fichier)
     if not lignes:
         raise SystemExit(f"{fichier} est vide : import refusé, il viderait la table {table}")
     for i, l in enumerate(lignes):
@@ -46,6 +54,10 @@ def lire(table):
             l[c] = f(i)
     if table == "naissances":
         lignes = regrouper_annees(lignes)
+    if table == "habitants":
+        lignes = lire_series(lignes)
+    if table in COMPLEMENTS:
+        lignes += lire_series(lire_csv(COMPLEMENTS[table]))
     vues = {tuple(l[c] for c in cle) for l in lignes}
     if len(vues) != len(lignes):
         raise SystemExit(f"{fichier} : clé en double ({', '.join(cle)})")
@@ -62,6 +74,14 @@ def regrouper_annees(lignes):
         serie[l["annee"]] = l["nombre"]
     return [dict(zip(("pays", "prenom", "cle_graphie", "sexe"), k), annees=json.dumps(dict(sorted(v.items())), separators=(",", ":")))
             for k, v in series.items()]
+
+
+def lire_series(lignes):
+    """« 1998:12 1999:<5 » devient {"1998":12,"1999":"<5"}. Une année absente est inconnue, pas nulle."""
+    def annees(serie):
+        paires = (t.split(":") for t in serie.split())
+        return json.dumps({a: n if n == "<5" else int(n) for a, n in paires}, separators=(",", ":"))
+    return [{**{c: l[c] for c in ("pays", "prenom", "cle_graphie", "sexe")}, "annees": annees(l["serie"])} for l in lignes]
 
 
 def texte(v):

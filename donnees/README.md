@@ -1,12 +1,15 @@
-# Base de prénoms, version 2
+# Base de prénoms, version 3
 
-1 789 prénoms (854 filles, 843 garçons, 92 mixtes) notés sur 29 attributs, de 0 à 9.
+2 094 prénoms (1 008 filles, 972 garçons, 114 mixtes) notés sur 29 attributs, de 0 à 9.
 
 | Fichier | Contenu | Nature |
 | --- | --- | --- |
 | `faits/prenoms.csv` | prénom, sexe, naissances, année du pic | calculé depuis l'INSEE |
 | `faits/graphies.csv` | orthographes de même son, avec leurs effectifs | effectifs INSEE, regroupement jugé |
 | `faits/statistiques_insee.csv` | naissances par graphie, sexe et année, 1900-2025 | INSEE |
+| `faits/habitants_suisse.csv` | habitants fin 2025 par année de naissance, Suisse et Suisse romande | OFS |
+| `faits/naissances_canada.csv` | naissances par année, Canada et Québec | Statistique Canada, Retraite Québec |
+| `faits/zones.csv` | pour chaque zone : mesure, période, seuil, source, licence | organismes cités |
 | `notes/attributs.csv` | définition des 29 attributs | grille |
 | `notes/notes.csv` | une ligne par prénom et par attribut, avec certitude et source | 24 attributs estimés par IA, 5 calculés |
 | `notes/liens.csv` | même origine, dérivé, féminin et masculin | de mémoire, à vérifier |
@@ -28,13 +31,18 @@ Pour corriger une note, modifier `sources/`, puis lancer :
 - **Marqué 1970-1999** : part des naissances de cette période, pondérée par l'ampleur du pic.
 - **Mixité** : part du sexe minoritaire, 9 à partir de 30 %.
 - **Certitude** : fixée par règle, selon l'attribut, avec 0,1 de moins sous 5 000 naissances depuis 1900. Elle n'est pas mesurée.
-- **Entrée dans la base** : au moins 50 naissances depuis 1900. Choix à la main, pour varier styles, origines et raretés. La plupart des prénoms typiques des années 1930-1980 et presque plus donnés sont laissés de côté.
-- **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026.
+- **Entrée dans la base** : au moins 50 naissances en France depuis 1900, ou bien, de 2016 à 2025, au moins 100 enfants en Suisse, 20 en Suisse romande, 300 au Canada ou 50 au Québec. Choix à la main, pour varier styles, origines et raretés. La plupart des prénoms typiques des années 1930-1980 et presque plus donnés sont laissés de côté.
+- **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026, 3 pour les 305 prénoms venus de Suisse et du Canada.
+- **Autres pays** : fréquence, tendance, « marqué 1970-1999 » et mixité restent calculés sur la France. Seule exception : sous 50 naissances en France, le sexe et la mixité se lisent en Suisse et au Canada. Les zones ne s'additionnent pas : la Suisse compte des habitants, le Canada des naissances.
+- **Inconnu** : un prénom ou une année absents d'un fichier sont sous le seuil de publication, donc laissés vides et non mis à zéro. Au Québec, `<5` veut dire de 1 à 4.
+- **Plus donné ailleurs** (`ailleurs` dans `base.json`) : prénom à moins de 50 naissances par an en France, dont la part dans une autre zone est au moins 5 fois plus grande (2023-2025).
 
 ## Limites
 
 - Les notes estimées n'ont pas encore été comparées à des notes humaines.
 - `origine` est vide : aucune étymologie n'est inscrite sans source.
 - Effectifs INSEE arrondis au multiple de 5 ; les prénoms très rares sont incomplets.
+- Les fichiers canadiens n'ont pas d'accents. Le total canadien contient des valeurs tirées au hasard de 1 à 4 pour les petits effectifs du Québec. L'année 2025 y est provisoire.
+- La Suisse compte les habitants actuels, y compris ceux nés à l'étranger, sans les personnes décédées ou parties.
 
-Source : INSEE, Fichier des prénoms, édition 2025, Licence Ouverte 2.0.
+Sources et licences : [`sources/README.md`](sources/README.md).

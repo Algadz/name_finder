@@ -18,7 +18,12 @@ for s in stat:
     tot[s["prenom"]] += int(s["nombre"])
     if int(s["annee"]) < 1950: avant1950[s["prenom"]] += int(s["nombre"])
 for p in pren:
-    if tot[p["prenom"]] != int(p["total_1900_2025"]): err.append(f"total faux : {p['prenom']}")
+    if tot[p["prenom"]] != int(p["total_1900_2025"] or 0): err.append(f"total faux : {p['prenom']}")
+for f in ("habitants_suisse", "naissances_canada"):
+    for l in lire(f"faits/{f}.csv"):
+        if l["cle_graphie"] not in cles: err.append(f"{f} : graphie inconnue {l['cle_graphie']}")
+        if any(n == "0" for n in (t.split(":")[1] for t in l["serie"].split())): err.append(f"{f} : zéro pour {l['cle_graphie']}, une valeur inconnue doit rester absente")
+if any((p["total_1900_2025"] == "") != (tot[p["prenom"]] == 0) for p in pren): err.append("absent de l'INSEE : le total doit être vide, pas nul")
 saisi = {p["prenom"]: p["sexe_saisi"] for p in lire_prenoms()}
 print("Sexe INSEE différent du sexe saisi :", [(p["n"], saisi[p["n"]], p["g"]) for p in P if saisi[p["n"]] != p["g"]])
 print("\nCorrélation des anciennes estimations avec l'INSEE (171 prénoms du prototype) :")

@@ -15,18 +15,18 @@ Théo: Téo
 Timothée: Timothé, Timoté, Timothey
 Malo: Mahlo
 Titouan: Titouane
-Loïc: Loic
+Loïc: Loic, Loïk, Loick
 Ewen: Ewenn
 Soren: Søren, Sören
 Ivan: Yvan
 Milo: Mylo
 Ilyès: Ilyes, Ilies, Iliès, Eliès
-Rayan: Rayane
+Rayan: Rayane, Rayyan
 Nassim: Nassime, Nacim
 Ismaël: Ismael, Ismail
 Marco: Marko
 Thibault: Thibaut, Thibaud, Tibo
-Nicolas: Nikolas
+Nicolas: Nikolas, Nicholas
 Liam: Lyam
 Ethan: Éthan, Etan
 Sacha: Sasha
@@ -36,15 +36,15 @@ Andréa: Andrea
 Alix: Alyx
 Lou: Loo
 Swann: Swan
-Margaux: Margot
+Margaux: Margot, Margo
 Apolline: Appoline, Apoline
 Emma: Ema
 Nathalie: Natalie
 Inès: Ines, Inés
 Maëlys: Maelys, Maëlis, Maélys, Maélis
-Romy: Romie
+Romy: Romie, Romi
 Anna: Ana, Hanna, Hannah
-Chloé: Cloé
+Chloé: Cloé, Khloé, Kloé
 Suzanne: Suzane
 Colette: Collette
 Adèle: Adele
@@ -62,7 +62,7 @@ Nolwenn: Nolwen
 Rozenn: Rozen
 Lina: Lyna, Leena
 Nour: Nur, Noor
-Leïla: Leila, Leyla, Layla
+Leïla: Leila, Leyla, Layla, Lejla
 Naomi: Naomy, Naomie
 Sarah: Sara
 Rachel: Rachelle
@@ -72,16 +72,16 @@ Daphné: Daphnée
 Maya: Maïa, Maia, Mayah
 Aya: Haya
 Vanessa: Vanesa
-Maxime: Maxim
+Maxime: Maxim, Maksim
 Maël: Mael
-Lucas: Luca, Luka, Lukas
+Lucas: Luca, Luka, Lukas, Lucca
 Nathan: Natan, Nathane
 Isaac: Isaak
 Aaron: Aron
 Naël: Nael, Nahel, Nahël
 Tiago: Thiago
 Nolan: Nolhan, Nolann
-Mathéo: Matéo, Matteo, Mattéo, Mateo
+Mathéo: Matéo, Matteo, Mattéo, Mateo, Matthéo
 Alexandre: Aleksandre
 Timéo: Timeo, Thiméo, Tymeo, Thymeo
 Tom: Thom
@@ -111,7 +111,7 @@ Clara: Klara
 Gabrielle: Gabriele
 Théa: Téa, Thea
 Aria: Arya
-Élise: Elise
+Élise: Elise, Elyse
 Lily: Lili, Lilly, Lilie
 Assia: Asya
 Élisabeth: Elisabeth, Élizabeth, Elizabeth
@@ -130,7 +130,7 @@ Gwenaëlle: Gwénaëlle, Gwenaelle
 Aliénor: Alienor
 Stéphanie: Stephanie
 Sixtine: Sixtyne
-Noémie: Noemie, Noémy
+Noémie: Noemie, Noémy, Noémi
 Déborah: Debora, Deborah, Débora
 Myriam: Miriam
 Talia: Thalia, Talya
@@ -166,7 +166,7 @@ Esmée: Esmé
 Lyana: Liana, Lyanna, Liyana
 Jannah: Jana, Janna, Janah
 Jenna: Jennah, Djenna, Djennah
-Éline: Elyne, Hélyne
+Éline: Elyne, Hélyne, Elin
 Elina: Elyna
 Aylin: Ayline, Ayleen, Eylin
 Naïa: Naya, Nahia
@@ -219,7 +219,7 @@ Lydia: Lidia
 Léonie: Léony
 Mélodie: Mélody
 Abby: Aby, Abbie
-Abigaël: Abigaëlle, Abygaël, Avigaïl
+Abigaël: Abigaëlle, Abygaël, Avigaïl, Abygaëlle, Abbygaelle, Abbygael
 Abigail: Abygail
 Sienna: Siena
 Alana: Alanna, Allana
@@ -295,7 +295,7 @@ Katia: Katya
 Tania: Tanya, Thania
 Yelena: Iéléna
 Yana: Yanna
-Anya: Ania, Hania
+Anya: Ania, Hania, Anja
 Milena: Mylena
 Milana: Mylana
 Ilona: Illona, Hilona
@@ -374,7 +374,7 @@ Grégory: Grégori
 Cédric: Cedrick
 Christophe: Cristophe
 Stefan: Stephan
-Philippe: Philipe
+Philippe: Philipe, Filip, Philip, Philipp
 Frédéric: Frédérick
 Franck: Frank, Franc
 Yannick: Yanick, Yannic
@@ -445,7 +445,7 @@ Elouan: Elouann
 Gurvan: Gurvann
 Sven: Swen
 Pavel: Pavle
-Youri: Yuri, Iouri
+Youri: Yuri, Iouri, Juri
 Mikhaïl: Mikail
 Alexis: Alexy
 Igor: Ygor
@@ -508,7 +508,7 @@ Bakary: Bakari
 Boubacar: Boubakar
 Amadou: Ahmadou
 Riley: Ryley
-Jessy: Jessie
+Jessy: Jessie, Jesse
 Gaby: Gabi, Gabie
 Misha: Micha
 Marley: Marlay
@@ -521,3 +521,74 @@ Ernest: Erneste
 Edgar: Edgard
 Denis: Denys, Dennis
 Erwin: Ervin
+# ajoutées avec la Suisse et le Canada
+Lexie: Lexi, Lexy
+Maélie: Maely
+Léane: Léanne
+Célina: Selina
+Kira: Kyra
+Everly: Everleigh, Everlee
+Mégane: Mégan
+Kylie: Kylee
+Lauralie: Loralie, Lauraly
+Alexane: Alexanne
+Laurianne: Lauriane
+Évalie: Evaly
+Rhéa: Réa
+Luana: Louana
+Joline: Jolyne
+Malorie: Mallorie, Mallaury
+Mayline: Maylyne
+Rosemarie: Rose-Marie
+Lenya: Lenja, Lénia
+Ylenia: Ilénia
+Maéline: Maëlyne
+Maverick: Mavrick, Mavrik
+Kian: Kyan, Kiyan, Kiaan, Kyann, Kiann
+Luan: Louan
+Ayan: Ayaan
+Nico: Niko
+Derek: Dereck, Derrick
+Mika: Micah
+Noan: Nohan, Nohann, Noann
+Alexander: Aleksander
+Ludovic: Ludovick, Ludovik
+Océane: Océanne
+Georges: George
+Dominic: Dominik, Dominick
+Emily: Emely
+Jason: Jayson
+Jacob: Jakob
+Isabelle: Isabel
+Victor: Viktor
+Oscar: Oskar
+Marcus: Markus
+Théodore: Theodor, Teodor
+Arthur: Artur
+Alexandra: Aleksandra
+Nelly: Nellie
+Roxane: Roxanne
+Catherine: Katherine
+Juliane: Julianne
+Raphaëlle: Rafaelle
+Rosalie: Rosaly
+Coralie: Koralie
+Jackson: Jaxon, Jaxson
+John: Jon
+Moussa: Musa
+Emmanuel: Emanuel
+Ricardo: Riccardo
+Rohan: Roan
+Malcolm: Malcom
+Christian: Cristian
+Basile: Basil
+Raoul: Raul
+Annika: Anika
+Malia: Malya
+Hélène: Helen
+Elsa: Elza
+Liliane: Lilianne
+Laura: Lora
+Lily-Rose: Lili-Rose
+Ariane: Arianne
+Charline: Charlyne

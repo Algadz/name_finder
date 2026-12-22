@@ -1,0 +1,6 @@
+code,nom,mesure,debut,fin,seuil,source,licence,adresse
+FR,France,naissances,1900,2025,3 par an et 20 sur la période,"INSEE, Fichier des prénoms, édition 2025",Licence Ouverte 2.0,https://www.insee.fr/fr/statistiques/8595130
+CH,Suisse,habitants,1919,2025,3 habitants,"Office fédéral de la statistique (OFS), STATPOP, prénoms de la population selon l'année de naissance, 2025","Utilisation libre, obligation de citer la source",https://www.bfs.admin.ch
+CH-romande,Suisse romande (région linguistique française),habitants,1916,2025,aucun,"Office fédéral de la statistique (OFS), STATPOP, prénoms de la population selon l'année de naissance, 2025","Utilisation libre, obligation de citer la source",https://www.bfs.admin.ch
+CA,Canada (Québec compris),naissances,1991,2025,5 par an,"Adapté de Statistique Canada, tableau 17-10-0147-01, 2026. Cela ne constitue pas une approbation de ce produit par Statistique Canada",Licence ouverte de Statistique Canada,https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1710014701
+CA-QC,Québec,naissances,1980,2025,"effectifs de 1 à 4 notés <5, prénoms donnés une seule fois absents","Retraite Québec, Banque de prénoms, 1980-2025, Données Québec",CC BY 4.0,https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-filles

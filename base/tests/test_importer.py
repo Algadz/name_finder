@@ -55,8 +55,8 @@ class TestImport(unittest.TestCase):
                         return None
                     l[c] = nouveau
             return l
-        for t in importer.TABLES.values():
-            self.modifier(t[0], f)
+        for fichier in [t[0] for t in importer.TABLES.values()] + list(importer.COMPLEMENTS.values()):
+            self.modifier(fichier, f)
 
     def un(self, sql, *p):
         return self.db.execute(sql, p).fetchone()[0]
@@ -83,7 +83,17 @@ class TestImport(unittest.TestCase):
             db.executemany("INSERT INTO statistiques VALUES ('FR', :prenom, :cle_graphie, :sexe, :annee, :nombre)", csv.DictReader(f))
         db.executescript(m[2].read_text(encoding="utf-8"))
         self.assertEqual(set(db.execute("SELECT pays, prenom, cle_graphie, sexe, annees FROM naissances")),
-                         set(self.db.execute("SELECT pays, prenom, cle_graphie, sexe, annees FROM naissances")))
+                         set(self.db.execute("SELECT pays, prenom, cle_graphie, sexe, annees FROM naissances WHERE pays = 'FR'")))
+
+    def test_inconnu_n_est_pas_zero(self):
+        """Absent de l'INSEE : vide. Moins de 5 au Québec : « <5 ». La Suisse compte des habitants, pas des naissances."""
+        self.assertEqual(self.db.execute("SELECT total_1900_2025, moyenne_2023_2025, annee_pic FROM prenoms WHERE prenom = 'Andrin'").fetchone(), (None, None, None))
+        self.assertEqual(self.un("SELECT count(*) FROM prenoms WHERE total_1900_2025 = 0"), 0)
+        self.assertGreater(self.un("SELECT count(*) FROM naissances, json_each(annees) WHERE pays = 'CA-QC' AND value = '<5'"), 0)
+        self.assertEqual(self.un("SELECT count(*) FROM naissances, json_each(annees) WHERE value = 0"), 0)
+        self.assertEqual(self.un("SELECT count(*) FROM naissances WHERE pays LIKE 'CH%'"), 0)
+        self.assertEqual(self.un("SELECT count(*) FROM naissances n LEFT JOIN zones z ON z.code = n.pays WHERE z.mesure IS NOT 'naissances'"), 0)
+        self.assertEqual(self.un("SELECT count(*) FROM habitants h LEFT JOIN zones z ON z.code = h.pays WHERE z.mesure IS NOT 'habitants'"), 0)
 
     def test_une_note_corrigee_ecrit_une_ligne(self):
         def f(l):
@@ -99,7 +109,7 @@ class TestImport(unittest.TestCase):
         self.db.execute("INSERT INTO affichages (partie, liste, position, prenom, reaction) VALUES ('p', 1, 1, 'Gaspard', 'aime')")
         self.remplacer_prenom("Gaspard", None)
         self.importer()
-        for t in ("prenoms", "graphies", "naissances", "notes"):
+        for t in ("prenoms", "graphies", "naissances", "habitants", "notes"):
             self.assertEqual(self.un(f"SELECT count(*) FROM {t} WHERE prenom = 'Gaspard'"), 0, t)
         self.assertEqual(self.un("SELECT count(*) FROM affichages"), 1)
 
