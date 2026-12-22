@@ -14,6 +14,7 @@ export const T = {
   plusieurs: 'Plusieurs réponses possibles.', valider: 'Valider',
   enJeu: n => `Vos réponses changent l’ordre des ${pl(n, 'prénom')}, sans en écarter aucun.`,
   auDepart: n => `${pl(n, 'prénom')} au départ`,
+  plusDeQuestions: 'Affiner avec d’autres questions',
   avanceQuestions: (n, total) => `Question ${n} sur ${total}`,
 
   // Prénoms

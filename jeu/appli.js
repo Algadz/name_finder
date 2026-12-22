@@ -1,4 +1,4 @@
-import { creerMoteur, adapter, SEQUENCE, QUESTIONS, LIBELLES } from './moteur.js';
+import { creerMoteur, adapter, QUESTIONS, LIBELLES } from './moteur.js';
 import { emballer, deballer } from './sauvegarde.js';
 import { T } from './textes.js';
 
@@ -71,7 +71,8 @@ function accueil() {
 function question() {
   const q = s.question, bouton = (texte, i) => `<button data-i="${i}">${texte}</button>`;
   const nomme = (i, z) => `<button class="etiquette" data-i="${z}">${nom(i)}</button>`;
-  couture(s.qn, SEQUENCE.length, T.avanceQuestions(s.qn + 1, SEQUENCE.length));
+  const { faits, total } = moteur.avancementQuestions(s);
+  couture(faits, total, T.avanceQuestions(faits + 1, total));
   let haut, bas, etoffe = '';
   if (q.t === 'D') {
     haut = `<h2 tabindex="-1">${T.duel}</h2><div class="noms">${nomme(q.a, 0)}${nomme(q.b, 1)}</div>`;
@@ -122,7 +123,7 @@ function prenom() {
   couture(n, s.liste.length, T.avanceListe(n + 1, s.liste.length));
   $('scene').innerHTML = `<div class="haut tissu" ${tissu(s.montres.length + n)}>${COL}<h2 tabindex="-1" class="${coince ? '' : 'entre'}">${etiquette(a.i, 'grand')}</h2>${a.surprise ? `<span class="surprise">${T.surprise}</span>` : ''}</div>
 <div class="panneau">${coince ? raisonsPresque(moteur.nuances(a.i), 'r', 'p')
-    : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p><small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}`}</div>`;
+    : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p><small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}${moteur.questionsRestantes(s) ? `<button class="lien plus" data-plus>${T.plusDeQuestions}</button>` : ''}`}</div>`;
 }
 
 // On propose la finale au moment où elle devient utile, sans jamais l'imposer.
@@ -234,7 +235,7 @@ function faire(action) {
 
 /** Choisit l'écran suivant selon l'état de la partie. */
 function suivre() {
-  if (s.qn < SEQUENCE.length) {
+  if (moteur.avancementQuestions(s)) {
     s.question ??= moteur.prochaineQuestion(s);
     ecran = 'question';
   } else if (s.finale) ecran = 'finale';
@@ -242,7 +243,7 @@ function suivre() {
   else {
     if (!s.liste) {
       s.liste = moteur.composerListe(s);
-      annoncer(T.premiers);
+      annoncer(s.montres.length ? T.ajuste : T.premiers);
     } else if (s.liste.length && !courant()) {
       moteur.affiner(s);
       annoncer(T.ajuste);
@@ -278,7 +279,8 @@ $('scene').onclick = e => {
   } else if (b.id === 'valider' || d.i) {
     const reponse = d.i ? +d.i : choisis();
     faire(() => moteur.repondre(s, reponse));
-  } else if (d.r === '?') faire(() => { coince = true; });
+  } else if ('plus' in d) faire(() => moteur.demanderQuestions(s));
+  else if (d.r === '?') faire(() => { coince = true; });
   else if (d.r) faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
   else if (d.f) faire(() => {
     if (d.f === 'demarrer') moteur.demarrerFinale(s);

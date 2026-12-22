@@ -241,3 +241,29 @@ test('la seconde chance ne dépend pas des réponses aux questions', () => {
   delete s.sansQuestions; // partie enregistrée avant cette règle
   assert.equal(m.composerListe(s).length, 8);
 });
+
+test('« Affiner avec d’autres questions » pose des lots de 4, jamais deux fois la même, puis redonne une liste', () => {
+  const s = jouer({ genre: 'f' }, 5), h = graine(9), lots = [];
+  assert.equal(m.questionsRestantes(s), 12);
+  const [vu, ...reste] = s.liste.map(a => a.i);
+  m.reagir(s, vu, 'o');
+  while (m.demanderQuestions(s)) {
+    assert.equal(s.liste, null);
+    assert.equal(m.demanderQuestions(s), false);
+    let n = 0;
+    while (m.avancementQuestions(s)) {
+      assert.equal(m.avancementQuestions(s).faits, n);
+      s.question = m.prochaineQuestion(s, h);
+      assert.equal(s.question.t, 'S');
+      m.repondre(s, 0);
+      n++;
+    }
+    lots.push(n);
+    s.liste = m.composerListe(s);
+    assert.equal(s.liste.length, 8);
+    assert.ok(!s.liste.some(a => a.i === vu));
+  }
+  assert.deepEqual(lots, [4, 4, 4]);
+  assert.equal(new Set(s.posees).size, QUESTIONS.length);
+  assert.ok(s.favoris.includes(vu) && reste.every(i => !s.montres.includes(i) && !s.refuses.includes(i)));
+});

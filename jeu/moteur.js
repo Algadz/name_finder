@@ -20,6 +20,8 @@ const PART_MIN = .075;
 const PLAFOND_CLASSE = 2500;
 // En dessous de ce nombre de naissances par an, un prénom recule, sauf si le joueur montre qu'il aime la rareté.
 const TRES_RARE = 50, MALUS_RARE = .25;
+// Questions posées à chaque « Affiner avec d'autres questions ».
+const LOT_QUESTIONS = 4;
 // Étape finale : duels entre coups de cœur, jusqu'à en garder FINALISTES au plus.
 const FINALE_MIN = 6, FINALE_CONSEIL = 10, FINALE_RAPPEL = 5, FINALISTES = 5;
 
@@ -188,7 +190,7 @@ export function creerMoteur(base, liens = []) {
 
   // Choisit la question qui départage le mieux les prénoms encore bien placés.
   function prochaineQuestion(s, hasard = Math.random) {
-    const type = SEQUENCE[s.qn];
+    const type = SEQUENCE[s.qn] ?? 'S'; // au-delà des étapes prévues : questions demandées en plus
     if (parCode[type]) return { t: 'S', k: type };
     const r = classement(s);
     const tete = r.slice(0, Math.max(12, Math.min(40, Math.ceil(r.length * .4)))).map(a => prenoms[a[0]].x);
@@ -286,6 +288,7 @@ export function creerMoteur(base, liens = []) {
     }
     s.qn++;
     s.question = null;
+    if (s.plus && ++s.plus.faits >= s.plus.total) s.plus = null;
   }
 
   function proximite(a, b) {
@@ -327,6 +330,27 @@ export function creerMoteur(base, liens = []) {
     s.reactions[i] = r;
     s.favoris = s.favoris.filter(q => q !== i);
     if (r === 'o') s.favoris.push(i);
+  }
+
+  /** Nombre de questions de goût pas encore posées. */
+  const questionsRestantes = s => QUESTIONS.filter(q => !s.posees.includes(q[0])).length;
+  /** Avancement des questions en cours { faits, total }, ou null quand c'est au tour des prénoms. */
+  const avancementQuestions = s => (s.qn < SEQUENCE.length ? { faits: s.qn, total: SEQUENCE.length } : s.plus ?? null);
+
+  // « Affiner avec d'autres questions » : quelques questions de plus, à tout moment entre deux prénoms.
+  // Les réactions déjà données comptent ; les prénoms sans réponse pourront revenir dans la liste suivante.
+  function demanderQuestions(s) {
+    const total = Math.min(LOT_QUESTIONS, questionsRestantes(s));
+    if (!total || avancementQuestions(s)) return false;
+    const vus = (s.liste ?? []).filter(a => s.reactions[a.i]), sansCoup = s.sansCoup;
+    if (vus.length) {
+      s.liste = vus;
+      affiner(s);
+      if (s.sansCoup) s.sansCoup = sansCoup; // liste interrompue : elle ne compte pas comme une liste sans coup de cœur
+    }
+    s.liste = null;
+    s.plus = { faits: 0, total };
+    return true;
   }
 
   // Tient compte des réactions, puis prépare la liste suivante.
@@ -396,5 +420,5 @@ export function creerMoteur(base, liens = []) {
     .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
     .slice(0, FINALISTES);
 
-  return { finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, parents, nuances };
+  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, parents, nuances };
 }
