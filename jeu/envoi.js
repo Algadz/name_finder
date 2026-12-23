@@ -1,7 +1,7 @@
 // Enregistrement anonyme des parties. Rien ici ne doit pouvoir gêner le jeu : sans réseau, on joue pareil.
 import { MOTEUR } from './moteur.js';
 
-export const SERVICE = 'https://name-finder.SOUSDOMAINE.workers.dev';
+export const SERVICE = 'https://name-finder.name-finder-jeu.workers.dev';
 // Ni les essais sur un ordinateur, ni les navigateurs automatiques n'enregistrent de partie.
 const actif = () => location.hostname === 'algadz.github.io' && !navigator.webdriver;
 const PAS = 8; // un envoi toutes les 8 actions, et quand on quitte la page
