@@ -26,7 +26,7 @@ Nassim: Nassime, Nacim
 Ismaël: Ismael, Ismail
 Marco: Marko
 Thibault: Thibaut, Thibaud, Tibo
-Nicolas: Nikolas, Nicholas
+Nicolas: Nikolas, Nicholas, Nicollas, Nycolas, Nycollas
 Liam: Lyam
 Ethan: Éthan, Etan, Ithan, Eythan, Eathan
 Sacha: Sasha
@@ -39,7 +39,7 @@ Swann: Swan
 Margaux: Margot, Margo
 Apolline: Appoline, Apoline
 Emma: Ema
-Nathalie: Natalie, Natali, Nataly
+Nathalie: Natalie, Natali, Nataly, Nathaly
 Inès: Ines, Inés, Inez
 Maëlys: Maelys, Maëlis, Maélys, Maélis
 Romy: Romie, Romi
@@ -51,11 +51,11 @@ Adèle: Adele
 Mathilde: Matilde, Mathylde
 Charlotte: Charlote
 Zoé: Zoe, Zoey, Zoee
-Elena: Éléna, Eléna, Helena, Héléna, Ellena
+Elena: Éléna, Eléna, Helena, Héléna, Ellena, Hellena
 Mila: Myla, Mylah, Milla
 Anouk: Anouck
 Vera: Véra, Wera, Veera
-Sofia: Sophia, Sofija, Sofiia
+Sofia: Sophia, Sofija, Sofiia, Sofhia, Sophya
 Freya: Freyja, Freja
 Maïwenn: Maïwen, Maiwenn, Maywenn
 Nolwenn: Nolwen
@@ -128,11 +128,11 @@ Thaïs: Thais, Tais
 Sibylle: Sybille, Sybil
 Gwenaëlle: Gwénaëlle, Gwenaelle
 Aliénor: Alienor
-Stéphanie: Stephanie, Stefanie
+Stéphanie: Stephanie, Stefanie, Stefany, Stephany, Stefani
 Sixtine: Sixtyne
 Noémie: Noemie, Noémy, Noémi
 Déborah: Debora, Deborah, Débora
-Myriam: Miriam
+Myriam: Miriam, Mirian
 Talia: Thalia, Talya
 Yaël: Yael, Yaelle, Yaëlle
 Maé: Maë, Mahé
@@ -210,7 +210,7 @@ Lilou: Lylou
 Ellie: Elly, Elli
 Ivy: Aivy
 Evy: Evie, Evi
-Ayla: Aïla
+Ayla: Aïla, Aylla
 Amy: Ami
 Suzie: Suzy, Susie
 Lucie: Lucy
@@ -264,7 +264,7 @@ Annabelle: Anabelle, Annabel, Anabel, Annabell
 Amélie: Amely, Ameli
 Oriane: Auriane, Orianne, Aurianne
 Orlane: Orlanne
-Clarisse: Clarysse
+Clarisse: Clarysse, Clarice
 Coline: Colyne
 Line: Lyne
 Aline: Alyne
@@ -279,7 +279,7 @@ Clotilde: Clothilde
 Laurine: Laureen, Lauryne
 Laurène: Laurenne
 Laurie: Laury, Lorie, Lory
-Lorraine: Loraine
+Lorraine: Loraine, Lorrane, Lorane
 Karine: Carine, Karyne, Karin
 Michèle: Michelle
 Évelyne: Éveline
@@ -325,7 +325,7 @@ Mariana: Marianna
 Marianne: Mariane, Maryanne
 Catalina: Katalina
 Letizia: Leticia
-Manuela: Manuella
+Manuela: Manuella, Manoela, Manoella
 Daniela: Daniella
 Adriana: Adrianna
 Ariana: Arianna, Aryana
@@ -406,7 +406,7 @@ Loris: Lorys, Lorris
 Johan: Yohan, Johann
 Yoann: Yohann, Yoan
 Alan: Allan, Alann
-Michael: Mickaël, Mikaël, Micheal
+Michael: Mickaël, Mikaël, Micheal, Micael
 Anthony: Antony, Anthonny, Antoni
 Dorian: Doryan, Doriann
 Melvin: Melvyn, Melwin
@@ -445,7 +445,7 @@ Elouan: Elouann
 Gurvan: Gurvann
 Sven: Swen
 Pavel: Pavle
-Youri: Yuri, Iouri, Juri
+Youri: Yuri, Iouri, Juri, Iuri, Iury, Yure
 Mikhaïl: Mikail
 Alexis: Alexy, Aleksy, Aleksi
 Igor: Ygor
@@ -556,14 +556,14 @@ Ludovic: Ludovick, Ludovik
 Océane: Océanne
 Georges: George
 Dominic: Dominik, Dominick
-Emily: Emely, Emelie, Emmeli
+Emily: Emely, Emelie, Emmeli, Emilly, Emelly
 Jason: Jayson
 Jacob: Jakob
-Isabelle: Isabel, Isabell
+Isabelle: Isabel, Isabell, Isabele, Izabele, Izabelle
 Victor: Viktor, Wiktor
 Oscar: Oskar
 Marcus: Markus
-Théodore: Theodor, Teodor
+Théodore: Theodor, Teodor, Theodoro
 Arthur: Artur
 Alexandra: Aleksandra
 Nelly: Nellie
@@ -576,7 +576,7 @@ Coralie: Koralie
 Jackson: Jaxon, Jaxson
 John: Jon, Jhon
 Moussa: Musa
-Emmanuel: Emanuel
+Emmanuel: Emanuel, Emanoel
 Ricardo: Riccardo
 Rohan: Roan
 Malcolm: Malcom
@@ -627,7 +627,7 @@ Maïté: Mayte, Maithe, Maythe, Maitte
 Amaya: Amaia, Amayah
 Nayara: Naiara
 Paul: Pol
-Iago: Yago
+Iago: Yago, Hiago, Hyago
 Holly: Hollie
 Reid: Reed
 Thomas: Tomasz, Tomás
@@ -652,7 +652,7 @@ Niklas: Niclas, Nicklas
 Vincent: Vinzent, Wincent
 Teresa: Theresa, Tereza
 Jonah: Jona
-Annie: Anni
+Annie: Anni, Anny
 Raffaella: Rafaela, Rafaella, Raphaela
 Balthazar: Baltazar, Baltasar
 Violette: Violet
@@ -670,7 +670,7 @@ Ludwig: Ludvig
 Édouard: Eduard
 Edward: Edvard
 Caroline: Karoline
-Jonathan: Jonatan, Johnathan, Joonatan
+Jonathan: Jonatan, Johnathan, Joonatan, Jhonatan, Jhonata, Jhonatas
 Christopher: Christoffer
 Walter: Valter
 Esther: Ester
@@ -690,7 +690,7 @@ Anneli: Annelie
 Caitlín: Caitlyn, Kaitlyn, Katelyn
 Dorothea: Dorotea
 Ellinor: Elinor, Ellinore
-Evelyn: Evelin, Evelynn
+Evelyn: Evelin, Evelynn, Evellyn
 Hedvig: Hedwig
 Hilma: Ilma
 Jannis: Janis
@@ -714,7 +714,7 @@ Herman: Hermann
 Jannik: Janik
 Kristoffer: Kristopher, Cristofer, Cristopher
 Louie: Loui
-Mateusz: Matheus, Matteus
+Mateusz: Matteus
 Tor: Thor, Tore
 Valdemar: Waldemar
 Ainara: Aynara
@@ -811,10 +811,10 @@ Radosław: Radoslaw
 Władysław: Wladyslaw
 Francesca: Franchesca, Franccesca, Franchezca
 Francesco: Franchesco
-Yasmine: Yasmin, Yazmin
+Yasmine: Yasmin, Yazmin, Yasmim, Iasmim, Iasmin
 Gennaro: Genaro
 Brianna: Briana
-Nicole: Nicol, Nikol
+Nicole: Nicol, Nikol, Nicolle
 Justyna: Justina
 Fabrizio: Fabricio
 Dana: Danna
@@ -838,8 +838,8 @@ Sheila: Sheyla
 Santino: Zantino
 Antoine: Antuan
 Loreleï: Loreley
-Giovanna: Giovana
-William: Williams
+Giovanna: Giovana, Geovana, Geovanna, Jeovana
+William: Williams, Willian, Wilian
 Ximena: Jimena, Gimena
 Stella: Stela
 Valentina: Valentýna
@@ -866,7 +866,7 @@ Marthe: Marte
 Alice: Alise
 Konrad: Conrad
 Jenny: Jennie
-Agatha: Agata
+Agatha: Agata, Aghata, Hagata
 Max: Maks
 Nikola: Nicola
 Séverin: Seweryn
@@ -889,7 +889,7 @@ Alai: Alay
 Eitan: Eithan, Ehitan
 Jeremías: Geremias
 Yoselin: Joselin, Joselyn
-Maikol: Maicol
+Maikol: Maicol, Maicon, Maycon
 Kimey: Quimey
 Neythan: Neithan, Naithan
 Tahiel: Thaiel, Taiel
@@ -910,6 +910,66 @@ Camryn: Kamryn
 Cadence: Kaydence
 Mckenna: Makenna
 Yuthiel: Yutiel
-Miqueas: Mikeas
+Miqueas: Mikeas, Miqueias
 Byron: Bayron, Bairon
 Jules: Jule
+Nicolò: Niccolò
+Mirko: Mirco
+Jacopo: Iacopo
+Siria: Syria
+Otávio: Ottavio
+Luis: Luiz
+Isabelly: Isabely, Isabeli, Izabelly, Isabelli, Izabeli
+Emmanuelle: Emanuelle, Manuelle
+Emanuelly: Emanueli, Emanuely, Emanuelli
+Kauan: Cauan
+Ruan: Rhuan
+Ravi: Ravy, Rhavi
+Breno: Brenno
+Murilo: Murillo
+Caio: Kaio, Kayo
+Vinícius: Vinicios
+Heloísa: Heloiza, Eloiza, Heloysa
+Kauã: Cauã
+Ícaro: Ikaro, Ycaro
+Isaque: Izaque
+Laís: Lays
+Pietra: Pyetra
+Mirella: Mirela, Myrella
+Benjamin: Benjamim, Beijamin
+Maísa: Maysa, Maiza
+Kauê: Cauê
+Kaique: Caique, Kaike, Kayke, Kayque, Kaik
+Éloa: Eloah, Heloá, Elloá
+Bernardo: Bernado
+Gabrielly: Gabriely, Gabrieli, Gabrielli
+Nicolly: Nicoly, Nicoli
+Calebe: Kalebe, Kalleb
+Kauane: Kauany, Cauane, Kauanne
+Talita: Thalita
+Tainá: Tayná, Thainá, Thayná
+Lys: Lis
+Camille: Camile
+Heitor: Eitor, Heytor
+Manuel: Manoel
+Jefferson: Jeferson
+Thales: Tales, Thalles, Talles
+Isadora: Izadora
+Thayla: Taila, Tayla, Thaila, Thaylla
+Enzo: Henzo
+Luna: Lunna
+Enrico: Henrico
+Adrielle: Adriele
+Laísa: Laiza, Laysa
+Estefany: Estefani, Estefane, Stefane
+Bettina: Betina
+Mayara: Maiara
+Kamilly: Camilly, Kamily, Camily
+Ellen: Hellen
+Pietro: Pyetro
+Tamires: Thamires
+Poliana: Pollyana
+Apollo: Apolo
+Andreï: Andrey
+Jasmin: Jasmim
+Mateus: Matheus

@@ -1,0 +1,44 @@
+# Facilité à épeler hors de France, pour les prénoms absents du jeu en français. Estimation par IA, de 0 à 9 : anglais, espagnol, allemand, portugais, italien.
+Abbe 54644 Abdiel 58656 Abdirahman 44444 Abdullahi 44444 Ace 84444 Adalyn 53433 Adelyn 64533 Ådne 11211 Agnieszka 11211 Aifric 31211 Ailbhe 20101
+Áine 42222 Ainsley 72322 Aisling 42222 Aixa 38366 Aizah 43333 Ajla 32522 Åke 22422 Alaina 65565 Alasdair 62322 Aleena 53333 Alejandra 69565 Alejo 38455
+Algot 56766 Alicja 32433 Alvilde 46766 Alžběta 21211 Amiyah 43333 Anastázie 33433 Andrej 53743 Andrzej 21311 Anežka 32423 Ángeles 59566 Aniyah 43333 Anniken 54744 Aodha 10000
+Aodhán 20000 Aodhla 10000 Aoibh 10000 Aoibhe 10000 Aoibheann 00000 Aoibhín 10000 Aoibhinn 10000 Aoife 30100 Arantza 47444 Archer 82422 Arkadiusz 32422 Arttu 34444 Asbjørn 32522
+Åse 22422 Ashlyn 72322 Ashton 83433 Asja 33632 Åsmund 34533 Aubrey 73332 Aune 34644 Autumn 81211 Aylén 38465 Ayse 34633 Bartłomiej 11211 Bartosz 43533 Beauden 41211
+Beibhinn 10000 Beñat 36343 Beniamin 56768 Beth 84433 Bethany 84433 Blaine 72322 Bláithín 20000 Bláthnaid 20000 Błażej 11211 Blossom 84444 Borja 37444 Bosse 43744 Braden 74544
+Brage 34655 Braian 36445 Brajan 32432 Brantley 72322 Braylon 63322 Breagha 21111 Brede 34644 Bronagh 41211 Brooks 83422 Brynlee 51211 Brynn 53433 Cadáin 33333 Cadhla 10000
+Caelan 53333 Cahir 43333 Cailean 32222 Cain 74333 Cáit 32222 Callen 64333 Callum 85644 Campbell 83433 Camryn 53333 Can 32632 Caodhán 10000 Caoimhe 20000 Caoimhín 10000
+Caolán 32222 Caragh 42222 Cathair 32222 Cathal 42222 Cathaoir 10000 Catriel 58656 Cayetana 38545 Chandler 84433 Ché 55444 Cian 43334 Ciaran 53333 Cillian 53333 Claragh 42222
+Clayton 84444 Clíodhna 10000 Clodagh 42222 Coen 43533 Cohan 54444 Colm 54444 Concepción 38434 Conleth 43322 Conn 54433 Connie 85544 Connla 43333 Courtney 72322 Craig 83422
+Croía 23223 Croíadh 10000 Cuán 36335 Dáire 33333 Dáithí 21111 Dariusz 43533 Darragh 42222 Dearbhla 10000 Delaney 73322 Demián 58666 Diarmuid 32222 Doireann 21111 Donagh 42222
+Donnacha 32222 Dottie 74433 Drew 83422 Dulce 48476 Ea 34344 Éabha 20000 Éadaoin 10000 Éala 34344 Éanna 34345 Eesa 32222 Efraín 57555 Eibhlín 10000 Eidan 35444
+Eija 23422 Eilidh 31111 Eilif 44644 Eimear 32222 Éireann 32222 Eiril 34433 Eitan 57655 Eivind 44633 Elaina 65665 Eleah 53422 Eliška 43533 Elspeth 63422 Eluney 36333
+Elżbieta 22322 Encarnación 28333 Endre 45755 Eoghan 21111 Eoin 32222 Erle 34633 Euan 45344 Ewelina 43555 Faith 82322 Faolán 33333 Faustyna 44544 Faye 73333 Fearne 52222
+Felicja 32533 Ffion 42222 Fiachra 32222 Fiadh 20000 Findlay 63422 Fionn 54544 Fletcher 82522 Franciszek 21311 František 22422 Frej 32522 Fride 34644 Fritz 75854 Fritzi 54854
+Frøya 33533 Fryderyk 32433 Gadiel 58656 Garrett 73433 Gaute 34533 Gearóid 20000 Georg 54955 Georgios 45656 Germán 58566 Gerónimo 57556 Gianella 54557 Gianluca 54639 Gillis 63544
+Gösta 32733 Gracjan 32422 Graham 82422 Gráinne 32222 Grzegorz 11111 Guadalupe 59576 Guillermina 38434 Guillermo 48434 Gunner 74644 Hadley 73422 Haizea 24222 Håkon 33533 Hallie 63433
+Harlow 73433 Harriet 85655 Hattie 73433 Håvard 33533 Heather 82322 Heikki 43633 Heine 43833 Helge 54933 Helle 44833 Hennie 54733 Hernán 58656 Hilding 65744 Hjalmar 43733 Hugh 72222
+Huxley 73422 Hynek 32433 Iarla 34333 Iarlaith 10000 Ignacy 32433 Iisa 33433 Ilkka 33433 Imogen 74644 Imre 45755 Inaaya 32222 Iñaki 38444 Ine 35644 Ingeborg 45844 Ingvild 43633
+Inmaculada 38455 Ioannis 44656 Irupé 26343 Islay 42222 Itatí 26266 Jaakko 32433 Jacek 32422 Jáchym 11311 Jaime 49356 Janosch 32622 Jaroslav 44644 Jaśmina 43544 Jazlyn 42222 Jędrzej 11111
+Jeffrey 83544 Jensen 74744 Jeppe 33633 Jeremiasz 32422 Jerónimo 48465 Jerzy 32322 Jillian 73433 Jindřich 11211 Jiří 11211 Joaquín 48454 Joaquina 37465 Johannes 64944 Jone 45544 Jordyn 63433
+Jorge 49586 Jørgen 43733 Jorgie 53422 Jorja 53333 Josiah 73422 Journey 72211 Judah 74433 Judyta 43544 Juho 33433 Jukka 33533 Julen 46644 Jussi 34533 Justyna 43544 Kacper 43533
+Kade 64433 Kaja 34732 Kajetan 34633 Kajsa 33533 Katarzyna 32322 Kateřina 34434 Kathryn 73433 Kayleigh 62211 Kazimierz 21311 Keegan 73433 Keelan 63433 Keir 52422 Kelsey 74433 Kenneth 84644
+Kenzie 73433 Kerr 53422 Kerttu 33433 Kiia 34434 Kimey 35333 Kingston 84544 Kinley 64422 Knut 44944 Konstancja 32533 Konstantinos 45755 Korbinian 44844 Kornelius 54955 Kryštof 43533 Krzysztof 11111
+Ksawery 22322 Kyleigh 52211 Kyler 64422 Lachlan 52322 Ladislav 45644 Landen 64544 Lane 74433 Laoise 20000 Laurits 43633 Lauritz 43733 Leighton 62322 Leontýna 45644 Liadh 31111 Lieselotte 43833
+Live 33333 Lluc 25222 Lochlan 52322 Londyn 53333 Lourdes 48465 Łucja 32432 Lucjan 33533 Luján 37333 Lyder 43533 Lykke 32422 Lyle 62322 Lyric 73433 Maciej 21211 Mackenzie 73433
+Madilyn 53322 Magne 43534 Maialen 35433 Maikol 36446 Mailén 47555 Maitén 47455 Maj 33532 Majken 32522 Makayla 63333 Malachy 53322 Malakai 53433 Małgorzata 21322 Manne 35735 Måns 33433
+Marcin 44533 Marjut 33433 Markéta 44534 Matej 44643 Mateusz 43533 Matouš 32422 Matthäus 33833 Matvij 22322 Matyáš 33533 Maurycy 33432 Maxmilián 55644 Maylén 37444 Mckenna 62322 Méabh 20000
+Meadow 72211 Merjem 33533 Messiah 73322 Mhairi 31111 Michał 33433 Mieszko 21322 Mihajlo 33422 Mikołaj 22322 Mikuláš 34534 Milagros 49555 Miley 74333 Milica 45645 Millaray 36333 Minttu 33433
+Miqueas 38264 Miroslav 45644 Mitchell 73422 Mons 54644 Montserrat 38433 Muireann 21111 My 33322 Nahitan 45444 Nairn 42322 Naoise 10000 Neasa 34344 Nehemiah 53422 Nehemías 37455 Nehuén 36333
+Nepomuk 34844 Nevaeh 42211 Neythan 33333 Niall 53322 Niamh 31000 Nieve 38344 Nike 55744 Nikolaos 45655 Oakley 72322 Odhrán 21111 Oier 35333 Oisín 32222 Oleksandr 44644 Olgierd 32522
+Olve 45644 Ondřej 11211 Orlaith 31111 Oseias 36473 Øyvind 22422 Pádraig 32222 Páidí 32222 Paige 72222 Paisley 73322 Päivi 22422 Pascuala 38445 Patrycja 32533 Paudie 33322 Pauric 44333
+Paweł 32433 Peadar 33333 Pearse 52222 Petr 44644 Piotr 43544 Przemysław 00000 Pyry 22322 Quim 34354 Quirin 34844 Radosław 32422 Rae 63322 Raegan 52322 Raelynn 52211 Rafał 43533
+Rafe 53333 Rafferty 73433 Ragnhild 32633 Ralphie 73533 Reagan 73433 Reese 62322 Reeva 63433 Reggie 73433 Reid 63422 Reign 62211 Remigiusz 32422 Remington 74544 Rhett 62322 Riikka 33433
+Ríoghnach 10000 Ríonach 32222 Róise 33333 Roisin 42222 Rozárie 34444 Rua 37475 Ruadh 21111 Ruadhán 21111 Ruairí 32222 Ruairidh 20000 Ruaridh 31111 Ryder 73533 Ryker 63533 Ryszard 22322
+Sadhbh 10000 Saerlaith 10000 Saibh 21111 Saoirse 30000 Saorla 32222 Saorlaith 20000 Sayén 37433 Sé 34333 Séamie 32222 Séamus 52322 Séimí 32222 Shane 82422 Shauna 63433 Shay 63322
+Shea 52211 Sigge 33633 Signe 34634 Sigve 34633 Silje 32533 Sinéad 42222 Síofra 33333 Síomha 10000 Siún 32222 Sjur 11311 Skylar 73433 Snorre 44744 Sorcha 32322 Štěpán 33533
+Štěpánka 33433 Struan 45544 Stuart 84644 Sverre 43644 Synne 32522 Synnøve 32422 Syver 33533 Szymon 33422 Tabitha 74644 Tadeáš 44533 Tadeusz 43633 Tadhg 20000 Tage 34644 Tahiel 47444
+Tale 45655 Tallulah 52322 Tarjei 32422 Terezie 34444 Thale 33533 Thian 43433 Thorvald 54744 Tiarnán 45444 Tiernan 64544 Timotej 44633 Torbjørn 32522 Trenton 84644 Trygve 32422 Tucker 83433
+Ture 34644 Tuukka 33433 Ty 63322 Tymoteusz 32422 Ulrikke 43633 Urho 34533 Urszula 32422 Uxue 24222 Uziel 47656 Václav 22422 Väinö 23622 Varg 44643 Vårin 33433 Vasilije 34633 Vebjørn 32422
+Veikko 33533 Vemund 44633 Vetle 34533 Vide 34433 Viivi 33433 Vilho 34434 Vilje 33533 Ville 33533 Vít 34434 Vítek 45644 Vojtěch 11211 Vuokko 32433 Walker 84643 Waylon 63433
+Wilhelm 65954 Wilton 74555 Wincenty 32433 Władysław 11111 Wojciech 11111 Wren 62322 Xabier 37344 Xaver 45843 Ximena 38355 Xiomara 47345 Xoel 25223 Yahir 46443 Yaïr 57554 Yanet 46443
+Yigit 32522 Ylvi 32633 Yoselin 47444 Yuthiel 34333 Zackarias 55744 Zdeněk 22422 Zehra 34633 Žofie 33532

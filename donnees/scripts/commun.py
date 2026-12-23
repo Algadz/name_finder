@@ -28,7 +28,7 @@ def lire_prenoms():
         d = dict(zip(JUGES_PROTO, map(int, "".join(b))))
         fin = {0: "c", 9: "v"}.get(d["voy"], "n")
         out.append(dict(prenom=p, sexe_saisi=sx, finale=fin, j=d, o=origines(o), lot="prototype"))
-    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada"), ("monde.txt", "monde"), ("monde_2.txt", "monde_2")):
+    for fichier, lot in (("nouveaux_prenoms.txt", "ajout"), ("elargissement.txt", "elargissement"), ("suisse_canada.txt", "suisse_canada"), ("monde.txt", "monde"), ("monde_2.txt", "monde_2"), ("latin.txt", "latin")):
         for l in (SRC / fichier).read_text().splitlines():
             if l.startswith("#") or not l.strip():
                 continue
@@ -73,6 +73,11 @@ def lire_monde():
                     an, n = t.split(":")
                     s[int(an)] += int(n)
     return series
+
+def lire_bresil():
+    """Brésil, recensement de 2022 : {clé: (nés de 2010 à 2019, nés de 2020 à 2022, part de filles ou None)}"""
+    with open(SRC / "bresil.csv", encoding="utf-8") as f:
+        return {cle(r["prenom"]): (int(r["nes_2010_2019"] or 0), int(r["nes_2020_2022"] or 0), float(r["part_filles"]) if r["part_filles"] else None) for r in csv.DictReader(f)}
 
 def lire_population():
     """Finlande et Espagne, sans année de naissance : {clé: {(zone, sexe): [habitants, somme des âges ou None]}}"""

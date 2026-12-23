@@ -1,4 +1,5 @@
 import { creerMoteur, adapter, plusieursReponses } from './moteur.js';
+import { adapterBase, fichierLangue } from './base-langue.js';
 import { emballer, deballer, retenir } from './sauvegarde.js';
 import { envoyerPartie, chargerAppris } from './envoi.js';
 import { LANGUE, T, traduirePage } from './langue.js';
@@ -16,7 +17,7 @@ let affiche = 0;
 const pile = [];       // états précédents, pour le retour
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const nom = i => moteur.prenoms[i].n;
+const nom = i => moteur.prenoms[i].nom;
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(emballer(s, moteur.prenoms, attributs))); } catch { /* navigation privée */ } };
 function relire() {
   try { return deballer(JSON.parse(localStorage.getItem(CLE)), moteur.prenoms, attributs); } catch { return null; }
@@ -25,7 +26,7 @@ function relire() {
 const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE_MEMOIRE)) ?? {}; } catch { return {}; } };
 /** Retient la question à laquelle on vient de répondre, pour que la prochaine partie en pose d'autres. */
 function memoriser(q) {
-  const noms = [q.a, q.b, ...(q.l ?? [])].filter(i => i !== undefined).map(nom);
+  const noms = [q.a, q.b, ...(q.l ?? [])].filter(i => i !== undefined).map(i => moteur.prenoms[i].n);
   try { localStorage.setItem(CLE_MEMOIRE, JSON.stringify(retenir(memoire(), { code: q.k, noms }))); } catch { /* navigation privée */ }
 }
 
@@ -362,11 +363,14 @@ document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML(
 // Après un rechargement, la pile est vide : on remonte à l'entrée de l'accueil.
 if (history.state?.n) history.go(-history.state.n);
 try {
-  const [base, liens, appris] = await Promise.all([
+  const complements = fichierLangue(LANGUE);
+  const [baseFr, liens, appris, propres] = await Promise.all([
     charger('../donnees/base.json').then(r => r.json()),
     charger('../donnees/notes/liens.csv').then(r => r.text()),
     chargerAppris(LANGUE),
+    complements && charger(`../${complements}`).then(r => r.json()),
   ]);
+  const base = adapterBase(baseFr, propres);
   moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)), T, appris);
   attributs = base.attributs;
   versionBase = base.version;

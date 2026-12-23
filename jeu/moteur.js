@@ -185,7 +185,8 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
   const ecart = K.map((_, j) => Math.sqrt(base.prenoms.reduce((s, p) => s + (p.v[j] - moy[j]) ** 2, 0) / n) || 1);
   const prenoms = base.prenoms.map(p => ({
     ...p,
-    cles: [p.n, ...p.graphies].map(simplifier),
+    nom: p.nom ?? p.n, // orthographe de la langue du joueur, pour l'affichage seulement
+    cles: [p.n, ...p.graphies, ...(p.nom ? [p.nom] : [])].map(simplifier),
     // Les notes de style sont des estimations : les réactions des joueurs les corrigent un peu.
     x: p.v.map((a, j) => Math.max(-2.2, Math.min(2.2, (a - moy[j]) / ecart[j])) * (ORIGINES.includes(K[j]) ? .7 : 1) + (appris.styles?.[p.n]?.[K[j]] ?? 0)),
     attrait: appris.attraits?.[p.n] ?? 0,
@@ -202,7 +203,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
 
   // Naissances par an pour le genre cherché : Max est donné surtout aux garçons, même s'il est mixte.
   const part = (p, genre) => (genre === 'a' ? 1 : p.g === 'x' ? (genre === 'f' ? p.filles ?? .5 : 1 - (p.filles ?? .5)) : p.g === genre ? 1 : 0);
-  const naissances = (p, genre) => (p.moyenne_2023_2025 ?? 0) * part(p, genre);
+  const naissances = (p, genre) => (p.naissances ?? p.moyenne_2023_2025 ?? 0) * part(p, genre);
   // Point de départ : un prénom que des parents choisissent aujourd'hui a plus de chances de plaire. Plafonné à 300 par an.
   const depart = (p, genre) => .3 * Math.min(1, Math.log10(1 + naissances(p, genre)) / 2.5);
   // Au-dessus du plafond, le prénom recule ; juste en dessous, un peu ; en dessous de la moitié, pas du tout.
@@ -393,7 +394,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
       tracer(s, 'reponses', ['D', A.n, B.n, i]);
       s.vus.push(q.a, q.b);
       if (i === 3) s.refuses.push(q.a, q.b);
-      s.journal.push(`${A.n} ${mots.ou} ${B.n} → ${[A.n, B.n, mots.lesDeux, mots.aucun][i]}`);
+      s.journal.push(`${A.nom} ${mots.ou} ${B.nom} → ${[A.nom, B.nom, mots.lesDeux, mots.aucun][i]}`);
     } else if (q.t === 'T') {
       const noms = q.l.map(z => prenoms[z].n);
       if (i < 3) for (const z of q.l) { if (z !== q.l[i]) observer(s, moins(prenoms[q.l[i]].x, prenoms[z].x), 1, .8); }
@@ -401,7 +402,8 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
       tracer(s, 'reponses', ['T', ...noms, i]);
       s.vus.push(...q.l);
       if (i === 3) s.refuses.push(...q.l);
-      s.journal.push(`${noms.join(', ')} → ${noms[i] ?? mots.aucun}`);
+      const montres = q.l.map(z => prenoms[z].nom);
+      s.journal.push(`${montres.join(', ')} → ${montres[i] ?? mots.aucun}`);
     } else if (q.t === 'R') {
       s.vus.push(q.a);
       if (i === 1) { s.question = { t: 'P', a: q.a }; return; } // même étape : on demande ce qui coince
@@ -409,14 +411,14 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
       tracer(s, 'reponses', ['R', prenoms[q.a].n, i ? 'n' : 'o']);
       if (i) s.refuses.push(q.a);
       else reagir(s, q.a, 'o'); // déjà aimé : coup de cœur, inutile de le remontrer
-      s.journal.push(`${prenoms[q.a].n} → ${i ? mots.non : mots.oui}`);
+      s.journal.push(`${prenoms[q.a].nom} → ${i ? mots.non : mots.oui}`);
     } else {
       const r = nuances(q.a)[i]?.[0] ?? 'p';
       nuancer(s, q.a, r);
       s.refuses.push(q.a);
       tracer(s, 'reponses', ['R', prenoms[q.a].n, r]);
       s.reactions[q.a] = r;
-      s.journal.push(`${prenoms[q.a].n} → ${textes.reactions[r]}`);
+      s.journal.push(`${prenoms[q.a].nom} → ${textes.reactions[r]}`);
     }
     s.qn++;
     s.question = null;

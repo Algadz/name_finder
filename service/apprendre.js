@@ -2,6 +2,7 @@
 // Le journal de GitHub est public : n'y écrire que des totaux, jamais une partie.
 import { readFileSync } from 'node:fs';
 import { creerMoteur } from '../jeu/moteur.js';
+import { adapterBase, fichierLangue } from '../jeu/base-langue.js';
 import { apprendre } from '../jeu/apprentissage.js';
 
 const { CLOUDFLARE_API_TOKEN: cle, CLOUDFLARE_ACCOUNT_ID: compte } = process.env;
@@ -20,13 +21,13 @@ async function sql(requete, params = []) {
 }
 
 // Change quand le calcul, la base de prénoms ou les parties changent.
-const VERSION = 1;
-const base = JSON.parse(lire('donnees/base.json'));
+const VERSION = 2;
+const baseFr = JSON.parse(lire('donnees/base.json'));
 const liens = lire('donnees/notes/liens.csv').trim().split('\n').slice(1).map(l => l.split(',', 2));
 const faites = new Map((await sql('SELECT langue, signature FROM appris')).map(l => [l.langue, l.signature]));
 
 for (const { langue, n, envois } of await sql('SELECT langue, count(*) AS n, sum(envoi) AS envois FROM parties GROUP BY langue')) {
-  const signature = [VERSION, base.version, n, envois].join('/');
+  const signature = [VERSION, baseFr.version, n, envois].join('/');
   if (faites.get(langue) === signature) { console.log(`${langue} : rien de nouveau (${n} parties)`); continue; }
   const parties = [];
   for (let id = ''; ;) {
@@ -35,6 +36,8 @@ for (const { langue, n, envois } of await sql('SELECT langue, count(*) AS n, sum
     if (page.length < PAGE) break;
     id = page.at(-1).id;
   }
+  const complements = fichierLangue(langue);
+  const base = adapterBase(baseFr, complements && JSON.parse(lire(complements)));
   const appris = apprendre(base, liens, parties);
   creerMoteur(base, liens, undefined, appris); // doit se charger, sinon on garde la version précédente
   await sql(`INSERT INTO appris (langue, parties, signature, contenu) VALUES (?, ?, ?, ?)

@@ -11,7 +11,7 @@ from pathlib import Path
 import openpyxl
 
 SORTIE = Path(__file__).resolve().parent.parent / "sources" / "pays_ch_ca.zip"
-FEUILLES = {"Suisse": "CH", "Région linguistique française": "CH-romande"}
+FEUILLES = {"Suisse": "CH", "Région linguistique française": "CH-romande", "Région linguistique italienne": "CH-it"}
 
 def suisse(fichier, sexe):
     wb = openpyxl.load_workbook(fichier, read_only=True)
