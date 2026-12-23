@@ -45,6 +45,7 @@ export default {
   finale: 'Lequel gardez-vous ?',
   avanceFinale: (n, total) => `Duel ${n} sur ${total} environ`,
   finalistes: 'Vos finalistes', autres: 'Autres coups de cœur', refaire: 'Refaire les duels',
+  utile: { question: 'Avez-vous trouvé un prénom que vous pourriez vraiment choisir ?', oui: 'Oui', peutEtre: 'Peut-être', non: 'Non', merci: 'Merci, c’est noté.' },
 
   // Carnet
   carnet: 'Mes coups de cœur',

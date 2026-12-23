@@ -43,6 +43,7 @@ export default {
   finale: 'Welchen behaltet ihr?',
   avanceFinale: (n, total) => `Duell ${n} von etwa ${total}`,
   finalistes: 'Eure Finalisten', autres: 'Weitere Favoriten', refaire: 'Duelle wiederholen',
+  utile: { question: 'Habt ihr einen Namen gefunden, den ihr wirklich nehmen würdet?', oui: 'Ja', peutEtre: 'Vielleicht', non: 'Nein', merci: 'Danke, ist notiert.' },
 
   // Carnet
   carnet: 'Unsere Favoriten',
