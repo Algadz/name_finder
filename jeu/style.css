@@ -34,6 +34,8 @@ button.etiquette[aria-pressed=true]{background:#fffdf8;color:var(--rouge);outlin
 .col{position:absolute;inset:0 0 auto;width:100%;height:clamp(70px,24%,120px);pointer-events:none}
 
 /* Accueil */
+.attente body{visibility:hidden}
+.langue{justify-self:end;display:flex;align-items:center;gap:8px;font-size:15px}.langue select{font:inherit;font-weight:600;color:inherit;background:var(--fond);border:2px solid var(--trait);border-radius:12px;min-height:44px;padding:4px 10px}
 #accueil{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .penderie{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(84px,14dvh,130px)}
 .penderie .etiquette{font-size:clamp(15px,4.2vw,24px);padding:.5em .6em;transform:rotate(-2deg)}.penderie .tissu:nth-child(even) .etiquette{transform:rotate(1.5deg)}

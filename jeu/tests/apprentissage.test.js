@@ -19,7 +19,7 @@ test('sans partie, rien ne change', () => {
   const a = apprendre(base, [], []);
   assert.deepEqual(a, { parties: 0, attraits: {}, styles: {}, aussi: {} });
   const s = m.nouvellePartie({ genre: 'f' });
-  assert.deepEqual(creerMoteur(base, [], a).classement(s), m.classement(s));
+  assert.deepEqual(creerMoteur(base, [], undefined, a).classement(s), m.classement(s));
 });
 
 test('la correction d’un prénom grandit avec le nombre de joueurs, sans dépasser le plafond', () => {
@@ -33,7 +33,7 @@ test('deux prénoms aimés par les mêmes joueurs se rapprochent', () => {
   const a = apprendre(base, [], parties(80, z => (z % 2 ? { Romy: 'o', Agathe: 'o' } : { Romy: 'n', Agathe: 'n' })));
   assert.equal(a.aussi.Romy[0][0], 'Agathe');
   const rang = moteur => { const s = moteur.nouvellePartie({ genre: 'f' }); moteur.reagir(s, moteur.trouver('Romy'), 'o'); return moteur.classement(s).findIndex(l => l[0] === moteur.trouver('Agathe')); };
-  assert.ok(rang(creerMoteur(base, [], { aussi: a.aussi })) < rang(m));
+  assert.ok(rang(creerMoteur(base, [], undefined, { aussi: a.aussi })) < rang(m));
 });
 
 test('une partie bizarre ou trop courte n’apprend rien et ne casse rien', () => {

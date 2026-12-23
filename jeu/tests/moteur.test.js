@@ -12,7 +12,7 @@ const m = creerMoteur(base, liens);
 // Hasard reproductible.
 const graine = n => () => (n = (n * 16807) % 2147483647) / 2147483647;
 
-function jouer(options, n, choisir = (q, h) => Math.floor(h() * (q.t === 'S' ? QUESTIONS.find(z => z[0] === q.k)[2].length : q.t === 'P' ? 7 : q.t === 'R' ? 3 : 4))) {
+function jouer(options, n, choisir = (q, h) => Math.floor(h() * (q.t === 'S' ? QUESTIONS.find(z => z[0] === q.k)[1].length : q.t === 'P' ? 7 : q.t === 'R' ? 3 : 4))) {
   const h = graine(n), s = m.nouvellePartie(options);
   while (s.qn < SEQUENCE.length) {
     s.question = m.prochaineQuestion(s, h);
@@ -223,7 +223,7 @@ test('la finale est conseillée à 10 coups de cœur ou après deux listes sans'
 });
 
 test('une réponse de goût n’élimine aucun prénom, et n’écarte pas tous les prénoms courants', () => {
-  for (const genre of ['f', 'm']) for (const [k, , choix] of QUESTIONS) choix.forEach((_, z) => {
+  for (const genre of ['f', 'm']) for (const [k, choix] of QUESTIONS) choix.forEach((_, z) => {
     const s = m.nouvellePartie({ genre }), n = m.classement(s).length;
     s.question = { t: 'S', k };
     m.repondre(s, plusieursReponses(k) ? [z] : z);
@@ -294,12 +294,9 @@ test('une nouvelle partie change de questions, de trio et de prénoms', () => {
   }
 });
 
-test('chaque question a un code unique, et les prénoms cités en exemple existent', () => {
+test('chaque question a un code unique et des effets connus', () => {
   assert.equal(new Set(QUESTIONS.map(q => q[0])).size, QUESTIONS.length);
-  for (const [k, , choix] of QUESTIONS) for (const [texte, effets] of choix) {
-    for (const [, f, g] of texte.matchAll(/\{(.+?)\|(.+?)\}/g)) for (const n of [f, g]) assert.ok(m.trouver(n) >= 0, n);
-    assert.ok(Object.keys(effets).every(e => base.attributs.includes(e)), k);
-  }
+  for (const [k, choix] of QUESTIONS) for (const [effets] of choix) assert.ok(Object.keys(effets).every(e => base.attributs.includes(e)), k);
 });
 
 test('une partie enregistrée avant la réserve de questions continue', () => {

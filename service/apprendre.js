@@ -36,7 +36,7 @@ for (const { langue, n, envois } of await sql('SELECT langue, count(*) AS n, sum
     id = page.at(-1).id;
   }
   const appris = apprendre(base, liens, parties);
-  creerMoteur(base, liens, appris); // doit se charger, sinon on garde la version précédente
+  creerMoteur(base, liens, undefined, appris); // doit se charger, sinon on garde la version précédente
   await sql(`INSERT INTO appris (langue, parties, signature, contenu) VALUES (?, ?, ?, ?)
     ON CONFLICT (langue) DO UPDATE SET parties = excluded.parties, signature = excluded.signature, contenu = excluded.contenu`,
   [langue, appris.parties, signature, JSON.stringify(appris)]);

@@ -30,7 +30,7 @@ export function rejouer(m, partie) {
     const noms = r.slice(0, -1).map(rang);
     if (type === 'S') {
       const q = QUESTIONS.find(z => z[0] === r[0]);
-      if (!q || !r[1].length || r[1].some(i => i >= q[2].length)) continue;
+      if (!q || !r[1].length || r[1].some(i => i >= q[1].length)) continue;
       s.question = { t: 'S', k: r[0] };
       m.repondre(s, r[1]);
     } else if (noms.includes(undefined)) continue; // prénom retiré de la base

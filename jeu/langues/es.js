@@ -1,0 +1,186 @@
+// Espagnol. Mêmes clés que fr.js.
+import { compteur } from './commun.js';
+const pl = compteur('es-ES');
+
+export default {
+  commencer: 'Empezar',
+  chargementImpossible: 'No se pudo cargar',
+  enCours: n => (n ? `Tienes ${pl(n, 'favorito', 'favoritos')}. Una partida nueva los borraría.` : 'Una partida nueva borraría esta.'),
+
+  // Questions
+  duel: '¿Cuál prefieres?', trio: '¿Y entre estos tres?', reaction: '¿Y este?', coince: '¿Qué es lo que no encaja?',
+  lesDeux: 'Los dos', aucunDeux: 'Ninguno de los dos', aucunTrois: 'Ninguno de los tres',
+  oui: 'Me gusta', presque: 'Casi', non: 'No', jeNeSaisPas: 'No lo sé',
+  plusieurs: 'Puedes elegir varias respuestas.', valider: 'Confirmar',
+  enJeu: n => `Tus respuestas cambian el orden de los ${pl(n, 'nombre', 'nombres')}, sin descartar ninguno.`,
+  auDepart: n => `${pl(n, 'nombre', 'nombres')} para empezar`,
+  plusDeQuestions: 'Afinar con más preguntas',
+  avanceQuestions: (n, total) => `Pregunta ${n} de ${total}`,
+
+  // Prénoms
+  avanceListe: (n, total) => `Nombre ${n} de ${total} antes del próximo ajuste`,
+  surprise: 'La sorpresa',
+  decale: 'Se aparta un poco de tus respuestas',
+  parAn: n => (n ? `${pl(n, 'nacimiento', 'nacimientos')} al año en Francia` : 'Casi nunca se pone hoy en Francia'),
+  ailleurs: lieu => `más frecuente ${lieu}`,
+  graphies: l => `también se escribe ${l.join(', ')}`,
+  ajuste: 'Los siguientes nombres tienen en cuenta tus reacciones.',
+  premiers: 'Aquí tienes tus primeros nombres.',
+  toutVu: 'Ya lo has visto todo', toutVuTexte: 'Se han mostrado todos los nombres que cumplen tus criterios.',
+  voirFavoris: 'Ver mis favoritos',
+
+  // Étape finale
+  conseil: (n, panne) => (panne ? 'Los últimos nombres no te han convencido. ¿Elegimos entre tus favoritos?' : `Ya tienes ${pl(n, 'favorito', 'favoritos')}. ¿Elegimos entre ellos?`),
+  conseilTexte: 'Unos cuantos duelos y quedarán cinco como máximo. Los demás siguen en tu lista.',
+  departager: 'Elegir entre mis favoritos', continuer: 'Seguir buscando', garderDeux: 'Quedarme con los dos',
+  finale: '¿Con cuál te quedas?',
+  avanceFinale: (n, total) => `Duelo ${n} de unos ${total}`,
+  finalistes: 'Tus finalistas', autres: 'Otros favoritos', refaire: 'Repetir los duelos',
+
+  // Carnet
+  carnet: 'Mis favoritos',
+  carnetBouton: n => pl(n, 'favorito', 'favoritos'),
+  vide: 'Los nombres que te gusten se guardarán aquí.',
+  presqueTitre: 'Casi', presqueTexte: 'Toca un nombre para darle otra oportunidad.',
+  retirer: 'Quitar', remettre: 'Añadir a mis favoritos',
+  fermer: 'Cerrar',
+  envoyer: 'Enviar la lista', envoi: noms => `Nuestros nombres preferidos: ${noms.join(', ')}`,
+  listeCopiee: 'Lista copiada.',
+  bilan: 'Copiar mi resumen', bilanCopie: 'Resumen copiado, sin tu apellido.',
+
+  // Bilan à copier
+  resume: {
+    titre: 'El juego de los nombres, resumen', recherche: 'Búsqueda', f: 'niña', m: 'niño', a: 'da igual', anglais: 'inglés', allemand: 'alemán',
+    enTete: 'Ya en mente', favoris: 'Favoritos', listes: 'Listas vistas', finalistes: 'Finalistas', reactions: 'Reacciones', reponses: 'Respuestas',
+    aucun: 'ninguno', separateur: ': ',
+  },
+  reactions: { o: 'me gusta', p: 'casi', n: 'no', son: 'casi (el sonido)', sty: 'casi (el estilo)', fre: 'casi (demasiado común)', lon: 'casi (la longitud)', epe: 'casi (la ortografía)', con: 'casi (alguien conocido)' },
+  journal: { ou: 'o', lesDeux: 'los dos', aucun: 'ninguno', oui: 'sí', non: 'no' },
+
+  nuances: { son: 'El sonido', sty: 'El estilo', fre: 'Demasiado común', lon: ['Demasiado corto', 'Demasiado largo'], epe: 'La ortografía', con: 'Conocemos a alguien' },
+
+  lieux: {
+    'en Suisse': 'en Suiza', 'en Suisse romande': 'en la Suiza francófona', 'au Canada': 'en Canadá', 'au Québec': 'en Quebec',
+    'aux États-Unis': 'en Estados Unidos', 'en Angleterre': 'en Inglaterra', 'en Écosse': 'en Escocia', 'en Irlande': 'en Irlanda',
+    'en Autriche': 'en Austria', 'à Munich': 'en Múnich', 'en Pologne': 'en Polonia', 'en Norvège': 'en Noruega', 'en Suède': 'en Suecia',
+    'au Chili': 'en Chile', 'en Australie': 'en Australia', 'en Tchéquie': 'en Chequia', 'en Argentine': 'en Argentina', 'en Finlande': 'en Finlandia', 'en Espagne': 'en España',
+  },
+
+  // « voy » et « epe » sont notés à la française : rien à en dire dans une autre langue.
+  mots: {
+    lon: ['corto', 'largo y sonoro'], dou: ['de sonido firme', 'de sonido suave'], voy: [null, null],
+    epe: [null, null], ang: [null, 'fácil en inglés'], all: [null, 'fácil en alemán'],
+    ret: ['sin aire de antaño', 'con encanto de antaño'], mar: ['sin huella de los 80 y 90', 'típico de la Francia de los 80 y 90'],
+    hau: ['ajeno a las modas en Francia', 'de moda en Francia'], fre: ['poco frecuente hoy en Francia', 'muy frecuente hoy en Francia'],
+    cla: ['fuera de los clásicos', 'clásico'], mod: [null, 'moderno'], boh: ['formal', 'un toque bohemio'], chi: ['sin pretensiones', 'refinado'],
+    dec: ['elegante', 'desenfadado'], rom: [null, 'de novela'], nat: [null, 'inspirado en la naturaleza'], ant: [null, 'llegado de la Antigüedad'],
+    rel: ['sin vínculo religioso marcado', 'ligado a una tradición religiosa'], esp: ['sereno', 'travieso'], mix: [null, 'unisex'],
+    des: [null, 'por redescubrir'],
+    F: [null, 'muy francés'], A: [null, 'de aire anglosajón'], N: [null, 'de aire nórdico'], M: [null, 'de aire mediterráneo'],
+    C: [null, 'de aire bretón o celta'], S: [null, 'de aire eslavo'], R: [null, 'de aire árabe'], H: [null, 'de aire hebreo'],
+  },
+
+  questions: {
+    // rarete
+    classe: ['En su clase, tres niños tienen el mismo nombre.', ['Me molestaría', 'Da igual', 'Más bien me tranquiliza']],
+    square: ['En el parque gritas su nombre y se giran tres niños.', ['Vaya', 'Nos haría gracia', 'Será que gusta']],
+    bol: ['En una tienda hay un estante de tazas con nombres. El suyo…', ['No está, y mejor así', 'Da igual', 'Está, ¡qué bien!']],
+    neveu: ['«¡Como mi sobrino!», te contestan cuando dices su nombre.', ['Qué pena', '¿Y qué?', 'Buena señal']],
+    // autrefois
+    aieul: ['Un nombre de bisabuelos es…', ['Encantador', 'Depende', 'Anticuado']],
+    album: ['En un viejo álbum familiar aparece un nombre olvidado.', ['¡Lo recuperamos!', 'Ya veremos', 'Está muy bien donde está']],
+    carte: ['Un nombre firmado en el dorso de una postal de 1910.', ['Qué encanto', 'Por qué no', 'Demasiado antiguo']],
+    brode: ['Un nombre bordado en un pañuelo antiguo.', ['Precioso', 'Depende del nombre', 'Un poco polvoriento']],
+    // image
+    compliment: ['Anuncias el nombre. ¿Qué reacción te haría más ilusión?', ['«Qué elegante»', '«No lo había oído nunca, me encanta»', '«Qué mono»', '«Un valor seguro»']],
+    fairepart: ['Al recibir la noticia del nacimiento, tus amigos deberían pensar…', ['«Qué porte»', '«Qué hallazgo»', '«Qué ricura»', '«Un gran clásico»']],
+    mot: ['¿Una sola palabra para describir su nombre?', ['Refinado', 'Inesperado', 'Travieso', 'Atemporal']],
+    rentree: ['Primer día de clase, leen su nombre en voz alta. La clase piensa…', ['«Impresiona»', '«Anda, es la primera vez que lo oigo»', '«Nos lo vamos a pasar bien»', '«Fácil de recordar»']],
+    // airs
+    ori: ['¿Qué aire te gustaría darle?', ['Francés', 'Anglosajón', 'Nórdico', 'Mediterráneo', 'Celta', 'Eslavo', 'Árabe', 'Hebreo', 'Da igual']],
+    voyage: ['Su nombre te hace viajar. ¿Adónde?', ['París, Lyon', 'Londres, Nueva York', 'Oslo, Berlín', 'Roma, Sevilla', 'Bretaña, Irlanda', 'Praga, Varsovia', 'Túnez, Beirut', 'Jerusalén', 'Da igual']],
+    // enfant
+    huit: ['Con 8 años, te lo imaginas más bien…', ['Con zapatillas y rodillas raspadas', 'Con un libro en la mano', 'Imposible saberlo']],
+    gouter: ['¿Su fiesta de cumpleaños?', ['Cabaña y carrera de sacos', 'Disfraces y búsqueda del tesoro', 'Mesa bonita y una gran tarta']],
+    costume: ['Del baúl de los disfraces necesita…', ['El sombrero de pirata', 'La capa y la corona', 'Una sábana de fantasma y listo']],
+    bulletin: ['¿Qué nota del colegio te haría sonreír?', ['«Habla y ríe mucho»', '«A menudo está en las nubes»', '«Trabajo muy cuidado»']],
+    // ambiance
+    vac: ['¿Tus vacaciones ideales?', ['Furgoneta y hoguera', 'La misma casa de siempre, en familia', 'Una gran ciudad']],
+    maison: ['Tu casa, real o soñada, es más bien…', ['Plantas y muebles de rastro', 'Parqué, molduras y libros', 'Líneas limpias y grandes ventanales']],
+    musique: ['¿La música del domingo por la mañana?', ['Una guitarra folk', 'Un piano clásico', 'El pop del momento']],
+    samedi: ['¿Un sábado perfecto?', ['Rastro y pícnic', 'Museo y salón de té', 'Concierto y hamburguesa']],
+    // temps
+    temps: ['Dentro de cincuenta años, su nombre…', ['No habrá envejecido nada', 'Hablará de su época', 'Ya veremos']],
+    photo: ['Dentro de treinta años, bajo la foto de clase, su nombre…', ['Seguirá siendo actual', 'Delatará la época, ¿y qué?', 'No pensamos en eso']],
+    vetement: ['¿Y si su nombre fuera una prenda?', ['Un abrigo bien cortado', 'Unas zapatillas a estrenar', 'Un jersey de segunda mano']],
+    // avis
+    famille: ['La familia tuerce el gesto al oír el nombre.', ['Nos mantenemos firmes', 'Nos haría dudar', 'No lo diremos hasta que nazca']],
+    voisin: ['«Ah… qué original», dice un vecino.', ['¡Gracias!', 'Uy, dudamos', 'Su opinión importa poco']],
+    cv: ['Un día, su nombre encabezará un currículum.', ['Tiene que servir en todas partes', 'Puede sorprender', 'No pensamos en eso']],
+    // mode
+    mode: ['Un nombre que se oye cada vez más…', ['Buena señal', 'Da igual', 'Lo dejamos']],
+    palmares: ['El nombre que te gustaba entra en la lista de los más puestos del año.', ['Teníamos buen ojo', 'Da igual', 'Buscamos otro']],
+    serie: ['Una serie de éxito pone de moda un nombre.', ['Lo tiene todo para gustar', 'Da igual', 'Cualquiera menos ese']],
+    // generation
+    ecole: ['¿Un nombre que tenían tus compañeros de clase?', ['Me gusta', 'Por qué no', 'Ni hablar']],
+    tube: ['¿Un nombre que recuerda a los éxitos de los 80 y 90?', ['Sube el volumen', 'Por qué no', 'Cambiemos de disco']],
+    collegues: ['¿Un nombre que ya tienen varios compañeros de trabajo?', ['No me molesta nada', 'Ya veremos', 'No, es otra generación']],
+    // ecriture
+    epeler: ['Tener que deletrear su nombre toda la vida…', ['Mejor evitarlo', 'Qué se le va a hacer', 'Es una seña de identidad']],
+    gobelet: ['En la cafetería escriben mal su nombre en el vaso.', ['Preferimos evitarlo', 'Son cosas que pasan', 'Da para una anécdota']],
+    trema: ['Una diéresis, una y inesperada, una letra muda…', ['Lo más sencillo posible', 'Da igual', 'Me encantan esos detalles']],
+    // roman
+    roman: ['¿Un nombre de personaje de novela?', ['Me encanta', 'Por qué no', 'Demasiado']],
+    heros: ['¿Ponerle el nombre de un personaje que te gustó?', ['Qué buena idea', 'Por qué no', 'Que escriba su propia historia']],
+    cape: ['¿Un nombre de capa y espada?', ['Con mucho estilo', 'Por qué no', 'Un poco teatral']],
+    // nature
+    nature: ['¿Una flor, una piedra o una estrella en su nombre?', ['Sí, qué bonito', 'Por qué no', 'No es para nosotros']],
+    balade: ['Un paseo por el bosque te da una idea de nombre.', ['La apuntamos', 'Ya hablaremos', 'Se la dejamos a los árboles']],
+    fenetre: ['¿Un nombre que huele a jardín o a mar?', ['Aire fresco', 'Por qué no', 'No nos va nada']],
+    // antique
+    mytho: ['Ulises, Aquiles, Dafne: la mitología…', ['Me gusta', 'Sin opinión', 'Pesa demasiado']],
+    statue: ['En el museo, una estatua antigua tiene un nombre bonito.', ['Lo tenemos en cuenta', 'Sin opinión', 'Está bien en su pedestal']],
+    toge: ['¿Un nombre llegado de la antigua Roma o de Grecia?', ['Con mucho gusto', 'Sin opinión', 'Demasiado solemne']],
+    // religion
+    rel: ['¿Un nombre con un vínculo religioso visible?', ['Es un punto a favor', 'Neutro', 'Mejor evitarlo']],
+    textes: ['¿Un nombre de la Biblia o del Corán?', ['Es importante para nosotros', 'Neutro', 'Mejor no']],
+    // mixte
+    mix: ['¿Un nombre que llevan tanto niñas como niños?', ['Me gusta', 'Por qué no', 'No']],
+    liste: ['En una lista no se sabe si es una niña o un niño.', ['Me gusta la idea', 'No importa', 'Prefiero que quede claro']],
+    // son
+    son: ['Al oído, prefieres…', ['Suave y redondo, como {Emilia|Milo}', 'Firme y rotundo, como {Astrid|Victor}', 'Da igual']],
+    instrument: ['¿Y si su nombre fuera un instrumento?', ['Una flauta, con dulzura', 'Un tambor, bien marcado', 'Toda la banda']],
+    berceuse: ['Dicho en voz baja, por la noche, su nombre…', ['Tiene que derretirse, como {Luna|Gabriel}', 'Puede restallar, como {Ingrid|Hector}', 'Da igual']],
+    // finale
+    fin: ['En voz alta, termina más bien…', ['En vocal, como {Alma|Hugo}', 'En consonante, como {Carmen|Daniel}', 'Da igual']],
+    echo: ['Gritas su nombre en la montaña. El eco…', ['Alarga la vocal, como {Emma|Romeo}', 'Se corta en seco, como {Beatriz|David}', 'Da igual']],
+    // longueur
+    parc: ['En el parque, le llamas desde lejos.', ['Un nombre breve, como {Mia|Max}', 'Da igual', 'Un nombre largo, como {Valentina|Francisco}']],
+    gateau: ['Hay que escribir su nombre en la tarta.', ['Cuatro letras y listo', 'Da igual', 'Compraremos una tarta grande']],
+    diminutif: ['¿Un nombre largo y un diminutivo para el día a día?', ['Me gusta la idea', 'Da igual', 'Mejor elegirlo corto']],
+  },
+
+  accueil: {
+    titrePage: 'El juego de los nombres',
+    description: 'Responde a 15 preguntas y descubre, uno a uno, nombres elegidos según tus gustos.',
+    langue: 'Idioma',
+    titre: 'El nombre que no se te había ocurrido',
+    intro: '15 preguntas sobre tus gustos y, después, nombres para descubrir uno a uno.',
+    reprendre: 'Continuar mi partida', recommencer: 'Empezar una partida nueva',
+    cherche: 'Buscas un nombre', fille: 'de niña', garcon: 'de niño', lesDeux: 'los dos',
+    preciser: 'Precisar la búsqueda', preciserDetail: 'apellido, hermanos, idiomas',
+    famille: 'Apellido', familleAide: 'Para evitar combinaciones desafortunadas. Se queda en tu navegador.',
+    fratrie: 'Nombres de sus hermanos y hermanas', fratrieAide: 'Para mantener el mismo estilo. Se quedan en tu navegador.',
+    enTete: 'Nombres que ya tienes en mente', enTeteAide: 'Orientan el juego y no se te volverán a proponer.',
+    eviter: 'Nombres que quieres evitar',
+    prononcer: 'También debe pronunciarse bien', anglais: 'en inglés', allemand: 'en alemán',
+    chargement: 'Cargando…',
+    enregistrement: 'Tus respuestas y reacciones se guardan de forma anónima para mejorar las sugerencias.',
+    erreur: 'No se han podido cargar los nombres. Comprueba tu conexión y vuelve a cargar la página.',
+    sources: 'De dónde vienen las cifras',
+    sourcesTexte: 'Nacimientos en Francia: INSEE, fichero de nombres, edición 2025. Suiza: Oficina Federal de Estadística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabla 17-10-0147-01, 2026; esto no constituye una aprobación de este producto por parte de Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licencia CC BY 4.0, datos agrupados. Otros países, datos agrupados por grafía: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland y NISRA (Open Government Licence 3.0); Irlanda, CSO; Austria, Statistik Austria; Argentina, RENAPER, sexo deducido; Chequia, ČSÚ, datos adaptados; Noruega, SSB; Suecia, SCB; Finlandia, DVV; España, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages y Government of South Australia (CC BY 3.0 AU); Múnich, Landeshauptstadt München (dl-de/by-2-0); Polonia, registro PESEL (CC0); Chile, Registro Civil, paquete guaguas (CC0).',
+    sourcesLien: 'Enlaces y licencias (en francés)',
+    sourcesFin: 'El estilo y el sonido de cada nombre son estimaciones.',
+    retour: 'Volver', favoris: 'Mis favoritos',
+  },
+};
