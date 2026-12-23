@@ -113,3 +113,13 @@ test('le lien garde les réglages communs après le #, hors de portée du serveu
   assert.deepEqual(lireInvitation(u.hash), { code, reglages });
   for (const mauvais of ['', '#duo=x', '#langue=fr']) assert.equal(lireInvitation(mauvais), null);
 });
+
+test('un prénom écrit autrement dans l’autre langue garde la même identité', () => {
+  const autre = creerMoteur({ ...base, prenoms: base.prenoms.map(p => (p.n === 'Louise' ? { ...p, nom: 'Luisa', cache: true } : p)) }), d3 = creerDuo(autre, base.attributs, fr.mots);
+  const a = partie(autre, {}, 12, ['Alma']), c = envoyer(d.partager(partie(m, {}, 13, ['Louise'])));
+  const i = d3.aRegarder(a, c).find(z => autre.prenoms[z].nom === 'Luisa');
+  assert.equal(d3.identite(i), 'Louise');
+  assert.deepEqual(d3.rangs([d3.identite(i)]), [i]);
+  d3.reagir(a, i, 'o');
+  assert.deepEqual(d3.accords(a, c), [i]);
+});

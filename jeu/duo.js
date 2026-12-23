@@ -19,7 +19,8 @@ export const nouveauDuo = () => ({ vetos: [], finale: null });
 export function creerDuo(moteur, attributs, mots) {
   const parNom = moteur.rangs;
   const rangs = noms => noms.map(n => parNom.get(n)).filter(i => i !== undefined);
-  const nom = i => moteur.prenoms[i].n;
+  /** Le nom qui désigne ce prénom sur les deux téléphones. L'orthographe affichée (p.nom) dépend de la langue. */
+  const identite = i => moteur.prenoms[i].n;
   const langues = o => [...(o.anglais ? ['en'] : []), ...(o.allemand ? ['de'] : [])];
 
   /** Ce que ce parent partage quand il a fini. Format relu par service/duo.js. */
@@ -29,7 +30,7 @@ export function creerDuo(moteur, attributs, mots) {
     return {
       gouts: Object.fromEntries(attributs.map((k, j) => [k, Math.round(s.w[j] * 1000) / 1000])),
       plafond: Number.isFinite(s.plafond) ? Math.round(s.plafond) : null, rare: !!s.rare, langues: langues(s.o),
-      aimes: s.favoris.map(nom), non: [...non].filter(i => !s.favoris.includes(i)).map(nom),
+      aimes: s.favoris.map(identite), non: [...non].filter(i => !s.favoris.includes(i)).map(identite),
       vetos: s.duo.vetos, finale: f && { n: f.n, enJeu: f.enJeu, ordre: f.ordre, gardes: f.gardes },
     };
   }
@@ -116,7 +117,7 @@ export function creerDuo(moteur, attributs, mots) {
   const vetosRestants = s => VETOS - s.duo.vetos.length;
   /** Pose ou retire un véto. */
   function basculerVeto(s, i) {
-    const n = nom(i), l = s.duo.vetos;
+    const n = identite(i), l = s.duo.vetos;
     if (l.includes(n)) s.duo.vetos = l.filter(q => q !== n);
     else if (vetosRestants(s) > 0) s.duo.vetos = [...l, n];
   }
@@ -133,10 +134,10 @@ export function creerDuo(moteur, attributs, mots) {
     const v = vetos(s, c), rejoindre = mancheEnAttente(s, c);
     const enJeu = rejoindre ? rangs(c.finale.enJeu).filter(i => !v.has(i)) : accords(s, c);
     if (!enJeu.length) return false;
-    s.duo.finale = { n: rejoindre ? c.finale.n : (s.duo.finale?.n ?? 0) + 1, enJeu: enJeu.map(nom), etat: null, ordre: [], gardes: 0 };
+    s.duo.finale = { n: rejoindre ? c.finale.n : (s.duo.finale?.n ?? 0) + 1, enJeu: enJeu.map(identite), etat: null, ordre: [], gardes: 0 };
     const p = partie(s);
     if (moteur.demarrerFinale(p)) s.duo.finale.etat = p.finale;
-    else Object.assign(s.duo.finale, { ordre: place(s, enJeu).map(nom), gardes: enJeu.length }); // assez peu de prénoms : on les garde tous
+    else Object.assign(s.duo.finale, { ordre: place(s, enJeu).map(identite), gardes: enJeu.length }); // assez peu de prénoms : on les garde tous
     return true;
   }
   const finaleEnCours = s => !!s.duo?.finale && !s.duo.finale.ordre.length;
@@ -149,7 +150,7 @@ export function creerDuo(moteur, attributs, mots) {
     // Classement complet : les gardés, puis les sortis, du dernier au premier.
     const gardes = moteur.finalistes(p), reste = f.etat.restants.filter(i => !gardes.includes(i));
     const sortis = f.etat.joues.flat().filter(i => !f.etat.restants.includes(i)).reverse();
-    Object.assign(f, { ordre: [...new Set([...gardes, ...reste, ...sortis])].map(nom), gardes: gardes.length, etat: null });
+    Object.assign(f, { ordre: [...new Set([...gardes, ...reste, ...sortis])].map(identite), gardes: gardes.length, etat: null });
   }
 
   /** Résultat commun { deux: gardés par les deux, proches: pour aller jusqu'à 3 }, ou null si l'un n'a pas fini ses duels. */
@@ -163,7 +164,7 @@ export function creerDuo(moteur, attributs, mots) {
     return { deux: rangs(deux.slice(0, RETENUS_MAX).map(q => q.n)), proches: rangs(autres.slice(0, Math.max(0, RETENUS_MIN - deux.length)).map(q => q.n)) };
   }
 
-  return { partager, accords, aRegarder, sesAutres, pourDeux, raisonsAutre, analyser, reagir, vetosRestants, basculerVeto, mancheEnAttente, demarrerFinale, finaleEnCours, duel, avancement, choisir, resultat, rangs };
+  return { partager, accords, aRegarder, sesAutres, pourDeux, raisonsAutre, analyser, reagir, vetosRestants, basculerVeto, mancheEnAttente, demarrerFinale, finaleEnCours, duel, avancement, choisir, resultat, rangs, identite };
 }
 
 // ---------- Lien d'invitation. Les réglages communs sont après le « # » : le navigateur ne les envoie à aucun serveur.
