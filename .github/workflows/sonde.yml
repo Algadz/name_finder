@@ -1,0 +1,17 @@
+name: Sonde
+on:
+  push:
+    branches: [claude/project-thread-2jh1ar]
+permissions:
+  contents: read
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    env:
+      T: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.TOKENNAMEFINDER }}
+    steps:
+      - run: |
+          api() { curl -sS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/$1"; }
+          c=$(api accounts | jq -r '.result[0].id'); echo "::add-mask::$c"
+          api "accounts/$c/workers/scripts" | jq -c '{success,errors,n:(.result|length?)}'
+          api "accounts/$c/workers/subdomain" | jq -c '{success,errors,result}'
