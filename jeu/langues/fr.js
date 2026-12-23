@@ -55,6 +55,8 @@ export default {
   fermer: 'Fermer',
   envoyer: 'Envoyer la liste', envoi: noms => `Nos prénoms préférés : ${noms.join(', ')}`,
   listeCopiee: 'Liste copiée.',
+  // Image des prénoms retenus. fichier : nom du fichier enregistré.
+  image: { partager: 'Partager en image', titre: 'Nos prénoms préférés', envoyer: 'Envoyer l’image', enregistrer: 'Enregistrer l’image', fichier: 'nos-prenoms-preferes', echec: 'L’image n’a pas pu être créée. Vous pouvez envoyer la liste.' },
   bilan: 'Copier mon bilan', bilanCopie: 'Bilan copié, sans votre nom de famille.',
 
   // Mode à deux

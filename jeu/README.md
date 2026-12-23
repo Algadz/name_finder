@@ -16,6 +16,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `duo.js` | mode à deux : accords, prénoms pour les deux, analyse, vétos, duels communs, lien d'invitation |
 | `duo-ecran.js` | mode à deux : écrans |
 | `salon.js` | mode à deux : échanges avec l'autre téléphone, par [`../service/duo.js`](../service/duo.js) |
+| `image.js` | image des prénoms retenus, à envoyer aux proches ; le nom du jeu vient du titre de la page et l'adresse vient du site : rien à changer ici s'ils changent |
 | `tests/` | tests du moteur |
 
 ## Ajouter ou corriger un texte

@@ -53,6 +53,7 @@ export default {
   fermer: 'Close',
   envoyer: 'Share the list', envoi: noms => `Our favourite names: ${noms.join(', ')}`,
   listeCopiee: 'List copied.',
+  image: { partager: 'Share as an image', titre: 'Our favourite names', envoyer: 'Send the image', enregistrer: 'Save the image', fichier: 'our-favourite-names', echec: 'The image couldn’t be created. You can share the list instead.' },
   bilan: 'Copy my summary', bilanCopie: 'Summary copied, without your surname.',
 
   duo: {

@@ -53,6 +53,7 @@ export default {
   fermer: 'Schließen',
   envoyer: 'Liste senden', envoi: noms => `Unsere Lieblingsnamen: ${noms.join(', ')}`,
   listeCopiee: 'Liste kopiert.',
+  image: { partager: 'Als Bild teilen', titre: 'Unsere Lieblingsnamen', envoyer: 'Bild senden', enregistrer: 'Bild speichern', fichier: 'unsere-lieblingsnamen', echec: 'Das Bild konnte nicht erstellt werden. Ihr könnt stattdessen die Liste senden.' },
   bilan: 'Übersicht kopieren', bilanCopie: 'Übersicht kopiert, ohne euren Nachnamen.',
 
   // Hier spielt jeder für sich: « du » für eine Person, « ihr » für beide.

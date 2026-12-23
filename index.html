@@ -10,8 +10,8 @@
 <link rel="icon" href="jeu/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
-<link rel="stylesheet" href="jeu/style.css?v=4">
-<script type="module" src="jeu/appli.js?v=6"></script>
+<link rel="stylesheet" href="jeu/style.css?v=5">
+<script type="module" src="jeu/appli.js?v=7"></script>
 <!-- La page reste cachée le temps de choisir la langue, 3 secondes au plus. -->
 <script>document.documentElement.classList.add('attente');setTimeout(()=>document.documentElement.classList.remove('attente'),3000)</script>
 </head>
@@ -84,6 +84,12 @@
 </div>
 
 <dialog id="carnet" data-t-label="favoris" aria-label="Mes coups de cœur"></dialog>
+<dialog id="image"><div class="pages">
+  <div class="tete"><button class="lien" id="image-fermer">Fermer</button></div>
+  <div id="image-vue"></div>
+  <div class="choix" id="image-actions"></div>
+  <textarea class="champ" id="image-texte" rows="3" readonly hidden></textarea>
+</div></dialog>
 <p id="annonce" role="status"></p>
 </body>
 </html>

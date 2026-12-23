@@ -6,7 +6,7 @@ import { salon, creerSalon, terminer, echanger, echangerBientot } from './salon.
 const PAQUET_SIENS = 12, PAQUET_DEUX = 6;
 const RELIRE = 15_000;
 
-/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, faits, avecNom, echapper, avis, couture, tissu, COL, faire, afficher, annoncer, envoyer }). */
+/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, faits, avecNom, echapper, avis, couture, tissu, COL, faire, afficher, annoncer, montrerImage }). */
 export function creerEcranDuo(jeu) {
   const { duo, nom, etiquette, echapper } = jeu, T = jeu.T.duo;
   let ouvert = null, lienVisible = false;
@@ -89,7 +89,7 @@ ${bouton('inviter', T.inviter, true)}<small>${T.vie}</small>` };
     if (duo.mancheEnAttente(s, c)) return `<p>${T.aVous}</p>${bouton('duels', T.duels, true)}`;
     if (f && (!c.finale || c.finale.n < f.n)) return `<p>${T.duelsFaits}</p>`;
     if (accords.length > 5) return bouton('duels', f ? jeu.T.refaire : T.duels);
-    return accords.length > 2 ? `<p>${T.dejaCourt}</p>${bouton('envoyer', jeu.T.envoyer)}` : '';
+    return accords.length > 2 ? `<p>${T.dejaCourt}</p>${bouton('image', jeu.T.image.partager)}` : '';
   }
 
   function analyse(c) {
@@ -105,7 +105,7 @@ ${a.ecarts.length ? `<table><caption>${T.ecarts}</caption><thead><tr><th scope="
     const mesVetos = duo.rangs(s.duo.vetos), sesVetos = duo.rangs(c.vetos).filter(i => !mesVetos.includes(i));
     const finalistes = r ? [...r.deux, ...r.proches] : [];
     const palmares = finalistes.length ? `<div class="haut tissu palmares" ${jeu.tissu(4)}>${jeu.COL}${r.deux.length ? `<h3>${T.gardes}</h3>${r.deux.map(i => etiquette(i)).join('')}` : ''}${r.proches.length ? `<h3>${T.proches}</h3>${r.proches.map(i => etiquette(i)).join('')}` : ''}</div>
-${bouton('envoyer', jeu.T.envoyer, true)}` : '';
+${bouton('image', jeu.T.image.partager, true)}` : '';
     return { page: `<h2 tabindex="-1">${T.titre}</h2>${probleme()}${palmares}
 ${groupe(T.accords(accords.length), '', accords, boutonVeto)}${accords.length ? '' : `<p>${T.aucunAccord}</p>`}
 <div class="choix">${siens ? bouton('siens', T.siens(siens), true) : ''}${bouton('deux', T.deux, !siens)}</div>
@@ -166,7 +166,7 @@ ${sesVetos.length ? `<section><h3>${T.sesVetos}</h3><div class="rangee">${sesVet
       solo: () => jeu.faire(() => {}),
       retour: () => jeu.faire(() => {}, 'duo'),
       voir() { ouvert = ouvert === n ? null : n; jeu.rafraichir(); },
-      envoyer() { const r = duo.resultat(s, c); jeu.envoyer(r ? [...r.deux, ...r.proches] : duo.accords(s, c), b); },
+      image() { const r = duo.resultat(s, c); jeu.montrerImage(r ? [...r.deux, ...r.proches] : duo.accords(s, c)); },
       veto() { jeu.faire(() => duo.basculerVeto(s, n), 'duo'); plusTard(); },
       aimer() { jeu.faire(() => { jeu.aimer(n); }, 'duo'); plusTard(); },
       siens() { jeu.faire(() => { s.duo.paquet = { type: 'siens', noms: duo.aRegarder(s, c).slice(0, PAQUET_SIENS).map(duo.identite), vus: 0 }; }, 'duo-prenom'); },
