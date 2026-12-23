@@ -169,11 +169,11 @@ ${sesVetos.length ? `<section><h3>${T.sesVetos}</h3><div class="rangee">${sesVet
       envoyer() { const r = duo.resultat(s, c); jeu.envoyer(r ? [...r.deux, ...r.proches] : duo.accords(s, c), b); },
       veto() { jeu.faire(() => duo.basculerVeto(s, n), 'duo'); plusTard(); },
       aimer() { jeu.faire(() => { jeu.aimer(n); }, 'duo'); plusTard(); },
-      siens() { jeu.faire(() => { s.duo.paquet = { type: 'siens', noms: duo.aRegarder(s, c).slice(0, PAQUET_SIENS).map(nom), vus: 0 }; }, 'duo-prenom'); },
+      siens() { jeu.faire(() => { s.duo.paquet = { type: 'siens', noms: duo.aRegarder(s, c).slice(0, PAQUET_SIENS).map(duo.identite), vus: 0 }; }, 'duo-prenom'); },
       deux() {
         const l = duo.pourDeux(s, c, PAQUET_DEUX);
         if (!l.length) return jeu.annoncer(jeu.T.toutVu);
-        jeu.faire(() => { s.duo.paquet = { type: 'deux', noms: l.map(nom), vus: 0 }; }, 'duo-prenom');
+        jeu.faire(() => { s.duo.paquet = { type: 'deux', noms: l.map(duo.identite), vus: 0 }; }, 'duo-prenom');
       },
       'veto-paquet'() { jeu.faire(() => { const i = enTete(); duo.reagir(s, i, 'n'); duo.basculerVeto(s, i); s.duo.paquet.vus++; return suivant(); }); plusTard(); },
       duels() { jeu.faire(() => { duo.demarrerFinale(s, c); return duo.duel(s) ? 'duo-duels' : 'duo'; }); plusTard(); },
