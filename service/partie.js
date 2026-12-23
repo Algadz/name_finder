@@ -8,6 +8,7 @@
 //   reactions  { prénom: réaction } ; o = aimé, n = non, p = presque, ou la raison du presque (son, sty, fre, lon, epe, con)
 //   finale     duels entre coups de cœur : [a, b, rang], 2 = garder les deux
 //   finalistes prénoms gardés à la fin
+//   utile      « Avez-vous trouvé un prénom que vous pourriez vraiment choisir ? » : oui, peutEtre, non, ou null sans réponse
 
 import { exiger, texte, nom, rang, parmi, liste } from './formes.js';
 
@@ -45,6 +46,7 @@ export function lirePartie(p) {
       reactions: Object.fromEntries(reactions.map(([n, r]) => [nom(n), parmi(r, REACTIONS)])),
       finale: liste(p.finale, 1000, d => { exiger(Array.isArray(d) && d.length === 3); return [nom(d[0]), nom(d[1]), rang(d[2], 2)]; }),
       finalistes: liste(p.finalistes, 10, nom),
+      utile: parmi(p.utile ?? null, ['oui', 'peutEtre', 'non', null]),
     }),
   };
 }

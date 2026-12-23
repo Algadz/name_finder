@@ -6,12 +6,14 @@ import { LANGUE, T, traduirePage } from './langue.js';
 import { creerDuo, nouveauDuo, lireInvitation } from './duo.js';
 import { salon, rejoindreSalon, remettreSalon, quitterSalon, echanger } from './salon.js';
 import { creerEcranDuo } from './duo-ecran.js';
+import { creerImage, adresseJeu } from './image.js';
 
 const $ = id => document.getElementById(id);
 const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
 const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
+const IMAGE_MAX = 5;
 let moteur, attributs, versionBase, s = null;
 let origines = {};     // origine et sens, par prénom ; un prénom sans source sûre n'y est pas
 let ecranDuo, invite = null; // invite : invitation à jouer à deux, lue dans l'adresse
@@ -200,12 +202,28 @@ function finale() {
   }
   couture(1, 1, T.finalistes);
   $('scene').innerHTML = `<div class="haut tissu palmares" ${tissu(4)}>${COL}<h2 tabindex="-1">${T.finalistes}</h2>${moteur.finalistes(s).map(i => etiquette(i, 'entre')).join('')}</div>
-<div class="panneau"><div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+<div class="panneau">${sondage()}<div class="choix deux"><button class="principal" data-image>${T.image.partager}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
 }
 
 function fini() {
   couture(1, 1, T.toutVu);
-  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau"><button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
+  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau">${sondage()}<button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
+}
+
+// ---------- « Avez-vous trouvé ? » : la seule mesure directe de l'utilité du jeu
+
+const UTILE = ['oui', 'peutEtre', 'non'];
+// Tout le monde ne va pas jusqu'aux finalistes : à partir de quelques coups de cœur, le carnet pose aussi la question.
+const UTILE_MIN = 3;
+const surFin = () => ecran === 'fini' || (ecran === 'finale' && !moteur.duelFinale(s));
+const sondage = () => `<div class="utile" role="group" aria-label="${T.utile.question}"><strong>${T.utile.question}</strong><div>${UTILE.map(u => `<button data-utile="${u}" aria-pressed="${s.utile === u}">${T.utile[u]}</button>`).join('')}</div><small role="status">${s.utile ? T.utile.merci : ''}</small></div>`;
+/** Ne change pas d'écran et n'entre pas dans « Retour ». On peut changer d'avis. */
+function repondreUtile(u) {
+  s.utile = u;
+  garder();
+  envoyerPartie(s, moteur.prenoms, versionBase, true); // tout de suite : c'est souvent le dernier geste
+  document.querySelectorAll('[data-utile]').forEach(b => b.setAttribute('aria-pressed', b.dataset.utile === u));
+  document.querySelectorAll('.utile small').forEach(e => { e.textContent = T.utile.merci; });
 }
 
 // ---------- Carnet : un panneau à droite sur ordinateur, une feuille sur téléphone
@@ -218,11 +236,13 @@ function carnet() {
   const rangee = l => `<div class="rangee">${l.map(i => `<button class="etiquette" data-voir="${i}" aria-pressed="${i === ouvert}">${nom(i)}</button>`).join('')}</div>`;
   const detail = l => (l.includes(ouvert) ? `<div class="detail"><h3>${s.o.famille ? avecNom(ouvert) : nom(ouvert)}</h3>${sens(ouvert, true)}<small>${faits(ouvert)}</small>${s.finale ? '' : `<button data-basculer="${ouvert}">${s.reactions[ouvert] === 'o' ? T.retirer : T.remettre}</button>`}</div>` : '');
   const finalistes = (s.finalistes ?? []).filter(i => s.favoris.includes(i)), autres = s.favoris.filter(i => !finalistes.includes(i));
+  const aMontrer = pourImage(finalistes);
   const html = `<div class="pages"><div class="tete"><h2>${n ? T.carnetBouton(n) : T.carnet}</h2><button class="lien fermer" data-fermer>${T.fermer}</button></div>
 ${n ? '' : `<p>${T.vide}</p>`}${moteur.finalePossible(s) && !s.finale ? `<button class="principal" data-departager>${T.departager}</button>` : ''}
 ${finalistes.length ? `<h3>${T.finalistes}</h3>${detail(finalistes)}${rangee(finalistes)}${autres.length ? `<h3>${T.autres}</h3>` : ''}` : ''}${detail(autres)}${rangee(autres)}
 ${presque.length ? `<h3>${T.presqueTitre}</h3><p>${T.presqueTexte}</p>${detail(presque)}${rangee(presque)}` : ''}
-<div class="actions">${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}${surDuo() ? '' : `<button data-duo="ouvrir">${T.duo.jouer}</button>`}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+${n >= UTILE_MIN && !surFin() ? sondage() : ''}
+<div class="actions">${aMontrer.length ? `<button data-image>${T.image.partager}</button>` : ''}${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}${surDuo() ? '' : `<button data-duo="ouvrir">${T.duo.jouer}</button>`}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
   $('cote').innerHTML = html;
   $('carnet').innerHTML = html;
 }
@@ -246,18 +266,67 @@ async function copier(texte, fait, b) {
     await navigator.clipboard.writeText(texte);
     b.textContent = fait;
   } catch {
-    const zone = b.closest('.pages, .panneau').querySelector('textarea');
+    const zone = b.closest('.pages, .panneau')?.querySelector('textarea');
     if (!zone) return annoncer(texte);
     zone.hidden = false;
     zone.value = texte;
     zone.select();
   }
 }
-function envoyer(noms, b) {
-  const texte = T.envoi(noms.map(nom));
+const envoyer = (rangs, b) => envoyerTexte(rangs.map(nom), b);
+function envoyerTexte(noms, b) {
+  const texte = T.envoi(noms);
   if (navigator.share) navigator.share({ text: texte }).catch(() => { /* partage annulé */ });
   else copier(texte, T.listeCopiee, b);
 }
+
+// ---------- Image à envoyer aux proches : on la montre d'abord, prête à partir
+
+/** Les finalistes encore aimés, sinon les coups de cœur s'ils tiennent sur l'image. */
+const pourImage = finalistes => (finalistes.length ? finalistes : s.favoris.length <= IMAGE_MAX ? s.favoris : []);
+let image = null; // { noms, fichier, url }
+
+async function montrerImage(rangs) {
+  const noms = rangs.map(nom), demande = image = { noms };
+  $('image-vue').innerHTML = '';
+  $('image-actions').innerHTML = '';
+  $('image-texte').hidden = true;
+  $('image-texte').setAttribute('aria-label', T.envoyer);
+  $('image').setAttribute('aria-label', T.image.partager);
+  $('image-fermer').textContent = T.fermer;
+  $('image').showModal();
+  try {
+    demande.fichier = await creerImage({ noms, titre: T.image.titre, jeu: document.title, adresse: adresseJeu(location.href), fichier: T.image.fichier });
+  } catch (e) { console.error(e); }
+  if (image !== demande) return; // refermée entre-temps
+  const { fichier } = demande;
+  if (fichier) {
+    demande.url = URL.createObjectURL(fichier);
+    const vue = new Image(1080, 1350);
+    vue.src = demande.url;
+    vue.alt = T.envoi(noms);
+    $('image-vue').replaceChildren(vue);
+  } else $('image-vue').innerHTML = `<p role="alert">${T.image.echec}</p>`;
+  const partage = fichier && navigator.canShare?.({ files: [fichier] });
+  $('image-actions').innerHTML = `${partage ? `<button class="principal" data-partir>${T.image.envoyer}</button>` : ''}${fichier ? `<button class="${partage ? '' : 'principal'}" data-enregistrer>${T.image.enregistrer}</button>` : ''}<button data-texte>${T.envoyer}</button>`;
+  $('image-actions').querySelector('button').focus();
+}
+function enregistrerImage() {
+  const a = document.createElement('a');
+  a.href = image.url;
+  a.download = image.fichier.name;
+  a.click();
+}
+$('image').onclose = () => { if (image?.url) URL.revokeObjectURL(image.url); image = null; };
+$('image').onclick = e => {
+  const b = e.target.closest('button');
+  if (e.target === $('image') || b?.id === 'image-fermer') return $('image').close();
+  if (!b) return;
+  // L'image part seule : jointe à un texte, certaines messageries n'envoient que l'un des deux.
+  if ('partir' in b.dataset) navigator.share({ files: [image.fichier] }).catch(x => { if (x.name !== 'AbortError') enregistrerImage(); });
+  else if ('enregistrer' in b.dataset) enregistrerImage();
+  else envoyerTexte(image.noms, b);
+};
 
 function surCarnet(e) {
   const b = e.target.closest('button');
@@ -267,7 +336,8 @@ function surCarnet(e) {
   if (d.duo) {
     $('carnet').close();
     ouvrirDuo();
-  } else if (d.voir) {
+  } else if (d.utile) repondreUtile(d.utile);
+  else if (d.voir) {
     ouvert = ouvert === +d.voir ? null : +d.voir;
     carnet();
   } else if (d.basculer) {
@@ -280,7 +350,8 @@ function surCarnet(e) {
   } else if ('departager' in d) {
     $('carnet').close();
     faire(() => moteur.demarrerFinale(s));
-  } else if ('envoyer' in d) envoyer(s.favoris, b);
+  } else if ('image' in d) montrerImage(pourImage((s.finalistes ?? []).filter(i => s.favoris.includes(i))));
+  else if ('envoyer' in d) envoyer(s.favoris, b);
   else if ('bilan' in d) copier(texteBilan(), T.bilanCopie, b);
 }
 $('cote').onclick = $('carnet').onclick = surCarnet;
@@ -347,10 +418,11 @@ addEventListener('popstate', e => {
   if (n > pile.length) return history.go(pile.length - n); // « Suivant » : rien à rejouer
   if (n === pile.length) return;
   $('carnet').close();
+  $('image').close();
   ouvert = null;
-  const { id, envoi } = s;
+  const { id, envoi, utile } = s;
   while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
-  if (s?.id === id) s.envoi = envoi; // le numéro d'envoi ne recule jamais
+  if (s?.id === id) Object.assign(s, { envoi, utile }); // le numéro d'envoi ne recule jamais, et l'avis reste
   // Revenir à l'accueil ne perd pas la partie.
   if (ecran === 'invitation') ecran = 'accueil';
   if (ecran === 'accueil') s = relire() ?? s;
@@ -364,6 +436,7 @@ $('scene').onclick = e => {
   if (!b || performance.now() - affiche < PAUSE) return;
   const d = b.dataset;
   if (d.duo === 'ouvrir') ouvrirDuo();
+  else if (d.utile) repondreUtile(d.utile);
   else if (d.duo || d.avis) ecranDuo.agir(b);
   else if (d.multi) {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
@@ -384,14 +457,14 @@ $('scene').onclick = e => {
       if (!moteur.duelFinale(s)) s.finalistes = moteur.finalistes(s);
     }
   });
-  else if ('envoyer' in d) envoyer(moteur.finalistes(s), b);
+  else if ('image' in d) montrerImage(moteur.finalistes(s));
   else if ('bilan' in d) copier(texteBilan(), T.bilanCopie, b);
   else if ('carnet' in d) $('ouvrir-carnet').click();
 };
 
 // Clavier : flèches pour les duels et les réactions, chiffres pour les réponses.
 addEventListener('keydown', e => {
-  if (ecran === 'accueil' || $('carnet').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,textarea')) return;
+  if (ecran === 'accueil' || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,textarea')) return;
   const trois = $('scene').querySelectorAll('.trois button'), noms = $('scene').querySelectorAll('.noms button');
   const b = trois.length ? trois[['ArrowLeft', 'ArrowDown', 'ArrowRight'].indexOf(e.key)]
     : noms.length ? noms[['ArrowLeft', 'ArrowRight'].indexOf(e.key)]
@@ -498,7 +571,7 @@ try {
   s = relire();
   ecranDuo = creerEcranDuo({
     s: () => s, ecran: () => ecran, duo: creerDuo(moteur, attributs, T.mots), raisons: i => moteur.raisons(s, i),
-    T, COL, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, envoyer, aimer, accepter,
+    T, COL, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, montrerImage, aimer, accepter,
   });
   accueil();
   $('commencer').disabled = false;

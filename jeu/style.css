@@ -80,6 +80,8 @@ summary{font-weight:600;padding:10px 0;min-height:44px}#precisions summary small
 .entre{animation:pose .22s ease-out}
 @keyframes pose{from{opacity:0;transform:translateY(-14px) rotate(-5deg)}}
 
+.utile{display:grid;gap:8px;text-align:center}.utile>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.utile button{min-height:44px;padding:4px 6px}.utile small:empty{display:none}
+
 /* Carnet */
 dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:88dvh;background:var(--panneau);color:var(--encre);border-radius:18px 18px 0 0}
 dialog::backdrop{background:#1a050acc}
@@ -118,3 +120,9 @@ dialog::backdrop{background:#1a050acc}
 .rangee-boutons{display:flex;flex-wrap:wrap;gap:8px}
 #ouvrir-duo{min-height:44px;padding:4px 14px;border-radius:99px;white-space:nowrap}#ouvrir-duo.neuf{background:var(--bouton);color:var(--sur-bouton);border-color:var(--bouton)}
 body:has(.duo) #annonce{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* Image à partager */
+#image .pages{max-width:520px;margin:auto;gap:12px;padding-top:10px}#image .tete{justify-content:end}
+#image-vue{display:grid;place-items:center;aspect-ratio:4/5;max-height:calc(88dvh - 270px);justify-self:center;max-width:100%}
+#image-vue img{width:100%;height:100%;object-fit:contain}
+@media(min-width:900px){#image{margin:auto;width:520px;border-radius:18px}}

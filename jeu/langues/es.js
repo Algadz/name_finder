@@ -51,6 +51,7 @@ export default {
   finale: '¿Con cuál te quedas?',
   avanceFinale: (n, total) => `Duelo ${n} de unos ${total}`,
   finalistes: 'Tus finalistas', autres: 'Otros favoritos', refaire: 'Repetir los duelos',
+  utile: { question: '¿Has encontrado un nombre que podrías elegir de verdad?', oui: 'Sí', peutEtre: 'Quizás', non: 'No', merci: 'Gracias, anotado.' },
 
   // Carnet
   carnet: 'Mis favoritos',
@@ -61,6 +62,7 @@ export default {
   fermer: 'Cerrar',
   envoyer: 'Enviar la lista', envoi: noms => `Nuestros nombres preferidos: ${noms.join(', ')}`,
   listeCopiee: 'Lista copiada.',
+  image: { partager: 'Compartir como imagen', titre: 'Nuestros nombres preferidos', envoyer: 'Enviar la imagen', enregistrer: 'Guardar la imagen', fichier: 'nuestros-nombres-preferidos', echec: 'No se ha podido crear la imagen. Puedes enviar la lista.' },
   bilan: 'Copiar mi resumen', bilanCopie: 'Resumen copiado, sin tu apellido.',
 
   duo: {

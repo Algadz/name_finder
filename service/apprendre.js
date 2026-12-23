@@ -43,6 +43,8 @@ for (const { langue, n, envois } of await sql('SELECT langue, count(*) AS n, sum
   await sql(`INSERT INTO appris (langue, parties, signature, contenu) VALUES (?, ?, ?, ?)
     ON CONFLICT (langue) DO UPDATE SET parties = excluded.parties, signature = excluded.signature, contenu = excluded.contenu`,
   [langue, appris.parties, signature, JSON.stringify(appris)]);
+  const utiles = u => parties.filter(p => p.contenu.utile === u).length;
+  console.log(`${langue} : prénom trouvé ? oui ${utiles('oui')}, peut-être ${utiles('peutEtre')}, non ${utiles('non')}`);
   const taille = o => Object.keys(o).length;
   console.log(`${langue} : ${n} parties, ${appris.parties} utilisables ; ${taille(appris.attraits)} attraits, ${taille(appris.styles)} prénoms aux styles corrigés, ${taille(appris.aussi)} prénoms avec des voisins`);
 }

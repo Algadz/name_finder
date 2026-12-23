@@ -51,6 +51,7 @@ export default {
   finale: 'Which one are you keeping?',
   avanceFinale: (n, total) => `Head-to-head ${n} of about ${total}`,
   finalistes: 'Your finalists', autres: 'Other favourites', refaire: 'Redo the head-to-heads',
+  utile: { question: 'Did you find a name you’d seriously consider?', oui: 'Yes', peutEtre: 'Maybe', non: 'No', merci: 'Thanks, noted.' },
 
   // Carnet
   carnet: 'My favourites',
@@ -61,6 +62,7 @@ export default {
   fermer: 'Close',
   envoyer: 'Share the list', envoi: noms => `Our favourite names: ${noms.join(', ')}`,
   listeCopiee: 'List copied.',
+  image: { partager: 'Share as an image', titre: 'Our favourite names', envoyer: 'Send the image', enregistrer: 'Save the image', fichier: 'our-favourite-names', echec: 'The image couldn’t be created. You can share the list instead.' },
   bilan: 'Copy my summary', bilanCopie: 'Summary copied, without your surname.',
 
   duo: {

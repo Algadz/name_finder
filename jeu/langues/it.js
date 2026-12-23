@@ -51,6 +51,7 @@ export default {
   finale: 'Quale tieni?',
   avanceFinale: (n, total) => `Duello ${n} di ${total} circa`,
   finalistes: 'I tuoi finalisti', autres: 'Altri preferiti', refaire: 'Ripeti i duelli',
+  utile: { question: 'Hai trovato un nome che sceglieresti davvero?', oui: 'Sì', peutEtre: 'Forse', non: 'No', merci: 'Grazie, annotato.' },
 
   // Carnet
   carnet: 'I miei preferiti',
@@ -61,6 +62,7 @@ export default {
   fermer: 'Chiudi',
   envoyer: 'Invia la lista', envoi: noms => `I nostri nomi preferiti: ${noms.join(', ')}`,
   listeCopiee: 'Lista copiata.',
+  image: { partager: 'Condividi come immagine', titre: 'I nostri nomi preferiti', envoyer: 'Invia l’immagine', enregistrer: 'Salva l’immagine', fichier: 'i-nostri-nomi-preferiti', echec: 'Non è stato possibile creare l’immagine. Puoi inviare la lista.' },
   bilan: 'Copia il riepilogo', bilanCopie: 'Riepilogo copiato, senza il tuo cognome.',
 
   duo: {

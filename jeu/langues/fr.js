@@ -53,6 +53,7 @@ export default {
   finale: 'Lequel gardez-vous ?',
   avanceFinale: (n, total) => `Duel ${n} sur ${total} environ`,
   finalistes: 'Vos finalistes', autres: 'Autres coups de cœur', refaire: 'Refaire les duels',
+  utile: { question: 'Avez-vous trouvé un prénom que vous pourriez vraiment choisir ?', oui: 'Oui', peutEtre: 'Peut-être', non: 'Non', merci: 'Merci, c’est noté.' },
 
   // Carnet
   carnet: 'Mes coups de cœur',
@@ -63,6 +64,8 @@ export default {
   fermer: 'Fermer',
   envoyer: 'Envoyer la liste', envoi: noms => `Nos prénoms préférés : ${noms.join(', ')}`,
   listeCopiee: 'Liste copiée.',
+  // Image des prénoms retenus. fichier : nom du fichier enregistré.
+  image: { partager: 'Partager en image', titre: 'Nos prénoms préférés', envoyer: 'Envoyer l’image', enregistrer: 'Enregistrer l’image', fichier: 'nos-prenoms-preferes', echec: 'L’image n’a pas pu être créée. Vous pouvez envoyer la liste.' },
   bilan: 'Copier mon bilan', bilanCopie: 'Bilan copié, sans votre nom de famille.',
 
   // Mode à deux

@@ -51,6 +51,7 @@ export default {
   finale: 'Welchen behaltet ihr?',
   avanceFinale: (n, total) => `Duell ${n} von etwa ${total}`,
   finalistes: 'Eure Finalisten', autres: 'Weitere Favoriten', refaire: 'Duelle wiederholen',
+  utile: { question: 'Habt ihr einen Namen gefunden, den ihr wirklich nehmen würdet?', oui: 'Ja', peutEtre: 'Vielleicht', non: 'Nein', merci: 'Danke, ist notiert.' },
 
   // Carnet
   carnet: 'Unsere Favoriten',
@@ -61,6 +62,7 @@ export default {
   fermer: 'Schließen',
   envoyer: 'Liste senden', envoi: noms => `Unsere Lieblingsnamen: ${noms.join(', ')}`,
   listeCopiee: 'Liste kopiert.',
+  image: { partager: 'Als Bild teilen', titre: 'Unsere Lieblingsnamen', envoyer: 'Bild senden', enregistrer: 'Bild speichern', fichier: 'unsere-lieblingsnamen', echec: 'Das Bild konnte nicht erstellt werden. Ihr könnt stattdessen die Liste senden.' },
   bilan: 'Übersicht kopieren', bilanCopie: 'Übersicht kopiert, ohne euren Nachnamen.',
 
   // Hier spielt jeder für sich: « du » für eine Person, « ihr » für beide.
