@@ -24,6 +24,14 @@ export default {
   niveaux: ['Selten in Deutschland', 'Nicht sehr häufig in Deutschland', 'Häufig in Deutschland', 'Sehr häufig in Deutschland'],
   ailleurs: lieu => `häufiger ${lieu}`,
   graphies: l => `auch ${l.join(', ')} geschrieben`,
+  origine: (langue, sens, probable) => `${probable ? 'Wahrscheinliche Herkunft: ' : 'Herkunft: '}${langue}${sens && `, ${sens}`}`,
+  source: 'Wiktionary',
+  origines: {
+    he: 'Hebräisch', arc: 'Aramäisch', akk: 'Akkadisch', ar: 'Arabisch', fa: 'Persisch', tr: 'Türkisch', grc: 'Griechisch',
+    la: 'Latein', gem: 'Germanisch', ang: 'Altenglisch', non: 'Altnordisch', en: 'Englisch', fr: 'Französisch', es: 'Spanisch',
+    it: 'Italienisch', oc: 'Okzitanisch', nl: 'Niederländisch', sv: 'Schwedisch', sla: 'Slawisch', sq: 'Albanisch', cel: 'Keltisch',
+    ga: 'Irisch', gd: 'Schottisch-Gälisch', br: 'Bretonisch', cy: 'Walisisch', kw: 'Kornisch', eu: 'Baskisch', tpn: 'Tupi',
+  },
   ajuste: 'Die nächsten Namen berücksichtigen eure Reaktionen.',
   premiers: 'Zuerst suchen wir euren Stil: Namen, die zu euren Antworten passen, und ganz andere.',
   toutVu: 'Ihr habt alles gesehen', toutVuTexte: 'Alle Namen, die zu euren Kriterien passen, wurden gezeigt.',
@@ -221,7 +229,7 @@ export default {
     sources: 'Woher die Zahlen stammen',
     sourcesTexte: 'Geburten in Frankreich: INSEE, Vornamensdatei, Ausgabe 2025. Schweiz: Bundesamt für Statistik, STATPOP 2025. Kanada: nach Statistics Canada, Tabelle 17-10-0147-01, 2026, angepasst; dies stellt keine Billigung dieses Produkts durch Statistics Canada dar. Québec: Retraite Québec, Banque de prénoms, Lizenz CC BY 4.0, zusammengefasste Daten. Weitere Länder, Daten nach Schreibweise zusammengefasst: USA, Social Security Administration (CC0); Vereinigtes Königreich, ONS, National Records of Scotland und NISRA (Open Government Licence 3.0); Irland, CSO; Österreich, Statistik Austria; Argentinien, RENAPER, Geschlecht abgeleitet; Tschechien, ČSÚ, angepasste Daten; Norwegen, SSB; Schweden, SCB; Finnland, DVV; Spanien, INE (CC BY 4.0); Australien, NSW Registry of Births, Deaths and Marriages und Government of South Australia (CC BY 3.0 AU); München, Landeshauptstadt München (dl-de/by-2-0); Polen, PESEL-Register (CC0); Chile, Registro Civil, Paket guaguas (CC0). Brasilien, IBGE, Volkszählung 2022. Häufigkeit in Deutschland: nach den Geburten in München.',
     sourcesLien: 'Links und Lizenzen (auf Französisch)',
-    sourcesFin: 'Stil und Klang jedes Namens sind Schätzungen.',
+    sourcesFin: 'Herkunft und Bedeutung der Namen sind aus Wiktionary zusammengefasst und übersetzt (CC BY-SA 4.0). Stil und Klang jedes Namens sind Schätzungen.',
     retour: 'Zurück', favoris: 'Unsere Favoriten',
   },
 };

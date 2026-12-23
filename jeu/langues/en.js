@@ -24,6 +24,14 @@ export default {
   niveaux: ['Rare in the US', 'Uncommon in the US', 'Common in the US', 'Very common in the US'],
   ailleurs: lieu => `more common ${lieu}`,
   graphies: l => `also spelled ${l.join(', ')}`,
+  origine: (langue, sens, probable) => `${probable ? 'Likely origin: ' : 'Origin: '}${langue}${sens && `, ${sens}`}`,
+  source: 'Wiktionary',
+  origines: {
+    he: 'Hebrew', arc: 'Aramaic', akk: 'Akkadian', ar: 'Arabic', fa: 'Persian', tr: 'Turkish', grc: 'Greek',
+    la: 'Latin', gem: 'Germanic', ang: 'Old English', non: 'Old Norse', en: 'English', fr: 'French', es: 'Spanish',
+    it: 'Italian', oc: 'Occitan', nl: 'Dutch', sv: 'Swedish', sla: 'Slavic', sq: 'Albanian', cel: 'Celtic',
+    ga: 'Irish', gd: 'Scottish Gaelic', br: 'Breton', cy: 'Welsh', kw: 'Cornish', eu: 'Basque', tpn: 'Tupi',
+  },
   ajuste: 'The next names take your reactions into account.',
   premiers: 'Let’s find your style first: some names close to your answers, others very different.',
   toutVu: 'You’ve seen them all', toutVuTexte: 'Every name that fits your criteria has been shown.',
@@ -221,7 +229,7 @@ export default {
     sources: 'Where the figures come from',
     sourcesTexte: 'Births in France: INSEE, first names file, 2025 edition. Switzerland: Federal Statistical Office, STATPOP 2025. Canada: adapted from Statistics Canada, Table 17-10-0147-01, 2026; this does not constitute an endorsement by Statistics Canada of this product. Quebec: Retraite Québec, Banque de prénoms, CC BY 4.0 licence, grouped data. Other countries, data grouped by spelling: United States, Social Security Administration (CC0); United Kingdom, ONS, National Records of Scotland and NISRA (Open Government Licence 3.0); Ireland, CSO; Austria, Statistik Austria; Argentina, RENAPER, sex inferred; Czechia, ČSÚ, adapted data; Norway, SSB; Sweden, SCB; Finland, DVV; Spain, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages and Government of South Australia (CC BY 3.0 AU); Munich, Landeshauptstadt München (dl-de/by-2-0); Poland, PESEL register (CC0); Chile, Registro Civil, guaguas package (CC0). Brazil, IBGE, 2022 census.',
     sourcesLien: 'Links and licences (in French)',
-    sourcesFin: 'The style and sound of each name are estimates.',
+    sourcesFin: 'The origin and meaning of names are summarised and translated from Wiktionary (CC BY-SA 4.0). The style and sound of each name are estimates.',
     retour: 'Back', favoris: 'My favourites',
   },
 };

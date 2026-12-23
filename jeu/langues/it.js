@@ -24,6 +24,14 @@ export default {
   niveaux: ['Raro in Italia', 'Poco diffuso in Italia', 'Diffuso in Italia', 'Molto diffuso in Italia'],
   ailleurs: lieu => `più diffuso ${lieu}`,
   graphies: l => `si scrive anche ${l.join(', ')}`,
+  origine: (langue, sens, probable) => `${probable ? 'Origine probabile: ' : 'Origine: '}${langue}${sens && `, ${sens}`}`,
+  source: 'Wiktionary',
+  origines: {
+    he: 'ebraico', arc: 'aramaico', akk: 'accadico', ar: 'arabo', fa: 'persiano', tr: 'turco', grc: 'greco',
+    la: 'latino', gem: 'germanico', ang: 'inglese antico', non: 'norreno', en: 'inglese', fr: 'francese', es: 'spagnolo',
+    it: 'italiano', oc: 'occitano', nl: 'olandese', sv: 'svedese', sla: 'slavo', sq: 'albanese', cel: 'celtico',
+    ga: 'irlandese', gd: 'gaelico scozzese', br: 'bretone', cy: 'gallese', kw: 'cornico', eu: 'basco', tpn: 'tupi',
+  },
   ajuste: 'I prossimi nomi tengono conto delle tue reazioni.',
   premiers: 'Prima cerchiamo il tuo stile: nomi vicini alle tue risposte e altri molto diversi.',
   toutVu: 'Hai visto tutto', toutVuTexte: 'Tutti i nomi che rispettano i tuoi criteri sono stati mostrati.',
@@ -220,7 +228,7 @@ export default {
     sources: 'Da dove vengono i dati',
     sourcesTexte: 'Nascite in Francia: INSEE, archivio dei nomi, edizione 2025. Svizzera: Ufficio federale di statistica, STATPOP 2025. Canada: adattato da Statistics Canada, tabella 17-10-0147-01, 2026; ciò non costituisce un’approvazione di questo prodotto da parte di Statistics Canada. Québec: Retraite Québec, Banque de prénoms, licenza CC BY 4.0, dati raggruppati. Altri paesi, dati raggruppati per grafia: Stati Uniti, Social Security Administration (CC0); Regno Unito, ONS, National Records of Scotland e NISRA (Open Government Licence 3.0); Irlanda, CSO; Austria, Statistik Austria; Argentina, RENAPER, sesso dedotto; Cechia, ČSÚ, dati adattati; Norvegia, SSB; Svezia, SCB; Finlandia, DVV; Spagna, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages e Government of South Australia (CC BY 3.0 AU); Monaco di Baviera, Landeshauptstadt München (dl-de/by-2-0); Polonia, registro PESEL (CC0); Cile, Registro Civil, pacchetto guaguas (CC0). Brasile, IBGE, censimento 2022. La diffusione in Italia è una stima.',
     sourcesLien: 'Link e licenze (in francese)',
-    sourcesFin: 'Lo stile e il suono di ogni nome sono stime.',
+    sourcesFin: 'L’origine e il significato dei nomi sono riassunti e tradotti da Wiktionary (CC BY-SA 4.0). Lo stile e il suono di ogni nome sono stime.',
     retour: 'Indietro', favoris: 'I miei preferiti',
   },
 };

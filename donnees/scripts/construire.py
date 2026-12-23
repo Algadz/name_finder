@@ -2,6 +2,7 @@
 import json
 from commun import *
 from langues import ecrire_langues
+from origines import ecrire_origines, lire_origines, resume_origine
 
 VERSION = 7
 VERSION_LOT = {"prototype": 1, "ajout": 1, "elargissement": 2, "suisse_canada": 3, "monde": 5, "monde_2": 6, "latin": 7}  # version où les notes d'un prénom sont entrées
@@ -216,6 +217,7 @@ def main():
         tot_monde[z] /= part
         tot_monde10[z] /= part
     tot_zones = {z: sum(sum(par_sexe(v, (z,), DER - 2)) for v in pays.values()) for z in AILLEURS}
+    origines = lire_origines({p["prenom"] for p in lire_prenoms()})
     lots, usages_langue, ailleurs_part = {}, {}, {}
     fiches, L_pren, L_graph, L_stat, L_notes, L_zones, L_monde = [], [], [], [], [], [], []
     for p in sorted(lire_prenoms(), key=lambda p: cle(p["prenom"])):
@@ -274,7 +276,7 @@ def main():
             c = ATTR[a][4]
             est = ATTR[a][3] == "estimé"
             L_notes.append([nom, a, v, round(c - malus, 2) if est else 0 if absent and a == "hau" else 1, "estimation_ia_ajustee_insee" if a in ajustees else "estimation_ia" if est else ("calcul_insee" if a != "lon" else "calcul_forme"), "FR", VERSION_LOT[p["lot"]]])
-        L_pren.append([nom, cle(nom), sexe, *faits.values(), "", ""])
+        L_pren.append([nom, cle(nom), sexe, *faits.values(), *resume_origine(origines.get(nom))])
         recent_fr = faits["moyenne_2023_2025"] or 0
         (proche, part_proche), (loin, part_loin) = ou_ailleurs(zones, recent_fr, tot, tot_zones), ou_monde(monde, pop, recent_fr, S, tot, tot_monde, tot_pop)
         ailleurs = loin if part_loin > 3 * part_proche else proche
@@ -285,6 +287,7 @@ def main():
     ecrire("faits/frequences_langues.csv", ["prenom", "langue", "pays_reference", "naissances_equivalentes_france", "niveau", "source"],
            ecrire_langues(VERSION, fiches, lots, usages_langue, ailleurs_part, list(ATTR), SEUIL_MIXTE))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)
+    ecrire_origines(origines)
     ecrire("faits/graphies.csv", ["prenom", "graphie", "type", "cle", "formes_insee", "total_1900_2025", "total_2023_2025"], L_graph)
     ecrire("faits/statistiques_insee.csv", ["prenom", "cle_graphie", "sexe", "annee", "nombre"], sorted(L_stat, key=lambda r: (cle(r[0]), r[1], r[2], r[3])))
     ecrire("faits/zones.csv", ["code", "nom", "mesure", "debut", "fin", "seuil", "source", "licence", "adresse"], ZONES)

@@ -98,3 +98,18 @@ test('hors du français, ni questions ni raisons sur la mode ou les années 80',
   assert.ok(partie('fr').includes('mode') && partie('fr').includes('ecole'));
   for (const l of Object.keys(autres)) assert.ok(!['mode', 'palmares', 'serie', 'ecole', 'tube', 'collegues'].some(k => partie(l).includes(k)), l);
 });
+
+test('chaque origine a sa langue traduite, un prénom connu et une source', () => {
+  const noms = new Set(base.prenoms.map(p => p.n)), lus = Object.keys(LANGUES).map(l => [l, JSON.parse(lire(`donnees/origines/${l}.json`)).prenoms]);
+  const [, premier] = lus[0];
+  assert.ok(Object.keys(premier).length >= 480);
+  for (const [l, prenoms] of lus) {
+    assert.deepEqual(Object.keys(prenoms), Object.keys(premier), l);
+    for (const [n, [langue, sens, source, probable]] of Object.entries(prenoms)) {
+      assert.ok(noms.has(n) && textes[l].origines[langue], `${l} : ${n}, ${langue}`);
+      assert.match(source, /^https:\/\/(en|fr)\.wiktionary\.org\/wiki\/./);
+      assert.equal(!!sens, !!premier[n][1], `${l} : ${n}`);
+      assert.ok(!/undefined|~|\|/.test(textes[l].origine(textes[l].origines[langue], sens, !!probable)), `${l} : ${n}`);
+    }
+  }
+});

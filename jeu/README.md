@@ -26,6 +26,8 @@ Les fichiers de `langues/` ont tous les mêmes clés ; les tests signalent un ou
 
 Le jeu lit directement `donnees/base.json` et `donnees/notes/liens.csv` : une correction de la base arrive dans le jeu dès qu'elle est dans `main`.
 
+L'origine et le sens d'un prénom viennent de `donnees/origines/<langue>.json`. Le jeu marche sans ce fichier, et n'affiche rien pour un prénom qui n'y est pas.
+
 La partie en cours est gardée dans le navigateur (localStorage). Ses réponses et réactions sont aussi envoyées au service, sans rien de personnel, seulement depuis le site publié : les essais en local n'envoient rien.
 
     python3 -m http.server          # puis http://localhost:8000

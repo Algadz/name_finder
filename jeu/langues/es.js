@@ -24,6 +24,14 @@ export default {
   niveaux: ['Raro en España', 'Poco frecuente en España', 'Frecuente en España', 'Muy frecuente en España'],
   ailleurs: lieu => `más frecuente ${lieu}`,
   graphies: l => `también se escribe ${l.join(', ')}`,
+  origine: (langue, sens, probable) => `${probable ? 'Origen probable: ' : 'Origen: '}${langue}${sens && `, ${sens}`}`,
+  source: 'Wiktionary',
+  origines: {
+    he: 'hebreo', arc: 'arameo', akk: 'acadio', ar: 'árabe', fa: 'persa', tr: 'turco', grc: 'griego',
+    la: 'latín', gem: 'germánico', ang: 'inglés antiguo', non: 'nórdico antiguo', en: 'inglés', fr: 'francés', es: 'español',
+    it: 'italiano', oc: 'occitano', nl: 'neerlandés', sv: 'sueco', sla: 'eslavo', sq: 'albanés', cel: 'celta',
+    ga: 'irlandés', gd: 'gaélico escocés', br: 'bretón', cy: 'galés', kw: 'córnico', eu: 'vasco', tpn: 'tupí',
+  },
   ajuste: 'Los siguientes nombres tienen en cuenta tus reacciones.',
   premiers: 'Primero buscamos tu estilo: nombres cercanos a tus respuestas y otros muy distintos.',
   toutVu: 'Ya lo has visto todo', toutVuTexte: 'Se han mostrado todos los nombres que cumplen tus criterios.',
@@ -220,7 +228,7 @@ export default {
     sources: 'De dónde vienen las cifras',
     sourcesTexte: 'Nacimientos en Francia: INSEE, fichero de nombres, edición 2025. Suiza: Oficina Federal de Estadística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabla 17-10-0147-01, 2026; esto no constituye una aprobación de este producto por parte de Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licencia CC BY 4.0, datos agrupados. Otros países, datos agrupados por grafía: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland y NISRA (Open Government Licence 3.0); Irlanda, CSO; Austria, Statistik Austria; Argentina, RENAPER, sexo deducido; Chequia, ČSÚ, datos adaptados; Noruega, SSB; Suecia, SCB; Finlandia, DVV; España, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages y Government of South Australia (CC BY 3.0 AU); Múnich, Landeshauptstadt München (dl-de/by-2-0); Polonia, registro PESEL (CC0); Chile, Registro Civil, paquete guaguas (CC0). Brasil, IBGE, censo de 2022.',
     sourcesLien: 'Enlaces y licencias (en francés)',
-    sourcesFin: 'El estilo y el sonido de cada nombre son estimaciones.',
+    sourcesFin: 'El origen y el significado de los nombres se resumen y traducen a partir de Wiktionary (CC BY-SA 4.0). El estilo y el sonido de cada nombre son estimaciones.',
     retour: 'Volver', favoris: 'Mis favoritos',
   },
 };

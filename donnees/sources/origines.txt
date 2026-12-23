@@ -1,0 +1,321 @@
+# Prénoms rattachés à leur sens : « clé de sens_prenoms.txt : prénoms ». Les 500 prénoms les plus montrés dans le jeu le 23/12/2026, moins ceux sans source (liste en bas).
+# Un « ? » rend le lien probable au lieu de sûr. <page> : page du Wiktionary (fr: pour le Wiktionnaire) qui rattache le prénom, si ce n'est pas la sienne.
+heinrich: Enzo?, Henri
+william: Liam, William, Guillaume, Guillermo, Billie
+nicolas: Nino?, Nicolas, Nicole, Nico, Colette
+astrid: Astrid
+charles: Charlie, Charlotte, Carlotta, Carla, Carolina, Charles, Karl, Arlo?
+elisabeth: Élisabeth, Elsa, Isabella, Lisa, Isabelle, Isa, Élise, Elisabetta, Bella
+thomas: Thomas, Tom, Tommy
+lucas: Lucas, Luc
+marie: Mia, Marie, Manon, Maryam, Maria, Myriam
+milo: Milo
+louis: Lou, Louis, Louise, Luis, Luisa, Luise, Ludwig, Loïc
+victoria: Victoria
+victor: Victor
+alexandre: Alexandre, Sacha, Alessandro, Alexandra, Alexander, Alejandro, Sandra, Alessandra, Alex
+eric: Éric
+oscar: Oscar
+joseph: Joséphine, Joseph, José, Youssef, Joey, Pepe
+gaspard: Gaspard, Jasper, Kaspar
+hugo: Hugo
+anne: Anna, Anne, Ninon<fr:Ninon>, Anouk?, Annie, Annika
+ada: Ada
+adele: Adèle, Alina
+alice: Alice, Alicia
+clara: Clara, Claire, Chiara
+leon: Léon, Léonie, Léo
+lionel: Lionel
+christian: Christian, Christine, Cristiano
+basile: Basile
+liv: Liv
+noe: Noah, Noé
+eve: Eve, Eva, Ava?
+georges: Georges
+arthur: Arthur, Arturo
+kevin: Kevin
+david: David
+theodore: Théodore, Théodora<fr:Théodora>, Théo
+hector: Hector
+heloise: Héloïse, Eloísa
+kai: Kai
+luna: Luna
+jean: Jean, Giovanni, John, Ivan, Evan, Ian, Jan, Gianna, Yann
+eden: Eden
+thibault: Thibault
+adam: Adam
+fatima: Fatima, Fatma, Fatoumata?<fr:Fatoumata>
+aria: Aria
+edgar: Edgar
+pia: Pia, Pio
+rayan: Rayan
+vanessa: Vanessa
+stephane: Stéphanie, Étienne
+daniel: Daniel, Daniela, Danilo
+raphael: Raphaël, Raffaella
+kimberley: Kimberley, Kim?
+zoe: Zoé
+ingrid: Ingrid
+jules: Jules, Julie, Juliette, Giulia, Julia
+irene: Irène
+jacques: Tiago, James, Santiago, Jacob, Jacques, Iago
+diego: Diego
+lola: Lola
+jade: Jade
+naomi: Naomi, Noémie
+ivy: Ivy
+mara: Mara
+valentin: Valentina, Valentino
+valerie: Valeria, Valérie
+otto: Otto
+antoine: Antonio, Anton, Antoine, Titouan<fr:Titouan>, Anthony, Tony
+martin: Martin
+marc: Marc, Marco
+marcel: Marcel, Marcelo
+aidan: Ayden
+jayden: Jayden
+alienor: Aliénor, Eleonora
+marguerite: Rita, Marguerite, Margaux, Greta
+linda: Linda
+rose: Rosa, Rose
+stella: Stella
+neo: Néo
+joy: Joy
+gioia: Gioia
+mila: Mila
+ali: Ali
+helene: Elena, Hélène, Ellen, Léna
+nathalie: Nathalie
+auguste: Augustin, Auguste, Augustine, Augusto
+ulysse: Ulysse
+brooklyn: Brooklyn
+alma: Alma
+freya: Freya
+paul: Paola, Paul, Pablo, Paolo
+orphee: Orphée
+sarah: Sarah
+simon: Simon, Simone
+iris: Iris
+leonard: Lenny, Leonardo
+gabriel: Gabriel, Gabrielle, Gabriella
+lea: Léa
+alaia: Alaïa<Alaia>
+elio: Elio
+alban: Albane<fr:Albane>
+laura: Laura
+laurent: Lorenzo, Lourenço
+ares: Arès
+mohamed: Mohamed, Muhammed
+jonathan: Jonathan
+nathan: Nathan
+mael: Maëlys
+emmanuel: Emmanuel, Emanuele, Manuel
+jannah: Jannah
+andre: André
+lara: Lara
+dua: Dua
+ethan: Ethan
+vera: Vera
+benjamin: Benjamin, Ben
+dante: Dante
+timothee: Tim
+aya: Aya
+maxime: Max, Maximilian
+maxence: Maxence<fr:Maxence>
+teresa: Teresa
+melissa: Mélissa
+melina: Mélina<fr:Mélina>
+amelie: Amélie, Amalia
+bruno: Bruno
+linus: Lino
+samira: Samira
+lana: Lana
+aicha: Aïcha
+archibald: Archibald
+alba: Alba
+emma: Emma
+livia: Livia, Livio
+felix: Félix
+leandre: Leandro
+malo: Malo<fr:Malo>
+frederic: Friedrich
+albert: Alberto, Albert
+michel: Michael, Michel, Mika
+phoenix: Phoenix
+sophie: Sophie, Sofia
+lorena: Lorena
+balthazar: Balthazar
+esmeralda: Esmeralda
+mathieu: Mathis, Mathéo, Mathieu
+samuel: Sam, Samuel
+armani: Armani
+ashley: Ashley
+jennifer: Jennifer
+ginevra: Ginevra
+karim: Karim
+sienna: Sienna
+cillian: Killian
+cesar: César
+orion: Orion
+constantin: Constantin
+guadalupe: Guadalupe
+cassiopee: Cassiopée
+deborah: Déborah
+khadija: Khadija
+madeleine: Madeleine
+arsene: Arsène
+ismael: Ismaël<fr:Ismaël>
+vincent: Vincent
+christophe: Kit, Christopher
+kyle: Kyle
+mio: Mio
+cataleya: Cataleya
+selene: Séléné<fr:Séléné>
+selena: Selena
+wendy: Wendy
+medina: Medina
+camille: Camille, Camilla
+jordan: Jordan
+atlas: Atlas
+dominique: Dominique
+sixtine: Sixtine<fr:Sixtine>
+emilie: Émilie, Emilia, Emil, Emilio
+esther: Esther
+socrate: Socrate
+keira: Kiara
+elie: Elias, Élia?<Elia>
+tito: Tito
+lilith: Lilith
+flora: Flora
+gaia: Gaïa<fr:Gaïa>, Gea
+alvaro: Alvaro
+lucien: Lucien
+alexis: Alexis, Alessia, Alexia
+denis: Denis
+roma: Roma
+swann: Swann<fr:Swann>
+aime: Aimé<fr:Aimé>
+amy: Amy
+philippe: Felipe, Philippe
+bilal: Bilal
+irlandais: Brayan<Brian>, Ryan
+finn: Finn
+edouard: Eduardo, Édouard, Eduarda
+prince: Prince
+alan: Alan
+alana: Alana
+xavier: Xavier
+sol: Sol
+josue: Joshua, Jesús
+patrick: Patrick
+allegra: Allegra
+veronica: Veronica
+roger: Roger
+lisandro: Lisandro
+luana: Luana
+olivia: Olivia
+daphne: Daphné
+maverick: Maverick
+apollo: Apollo
+bernard: Bernardo
+marina: Marina
+fernand: Ferdinando, Ferdinand, Fernando
+kayla: Kayla
+olivier: Oliver, Olivier
+melanie: Mélanie
+gustave: Gustave
+robert: Robert, Robin
+salomon: Souleymane<fr:Souleymane>
+zayd: Zayd
+ezra: Ezra
+inaya: Inaya<fr:Inaya>
+ruby: Ruby
+yara: Yara
+oihan: Oihan<oihan>
+mustafa: Mustafa
+apolline: Apolline<fr:Apolline>
+barbara: Barbara
+anastasia: Anastasia
+iman: Iman
+ezekiel: Ezekiel
+sawyer: Sawyer
+orso: Orso<orso>
+judith: Judith
+lilia: Lilia
+liliane: Liliana
+pierre: Pierre
+raoul: Raoul
+romeo: Roméo
+agnes: Agnès
+chloe: Chloé
+mira: Mira
+nada: Nada
+violette: Violette
+alea: Alea<fr:Alea>
+soren: Soren
+wyatt: Wyatt
+rodrigue: Rodrigo
+ariane: Ariana
+celine: Céline
+adrien: Adriana
+tyler: Tyler
+omar: Omar
+adolphe: Adolfo
+luan: Luan
+zayn: Zayn
+octavie: Octavia
+paloma: Paloma
+nour: Nour
+dylan: Dylan
+ainhoa: Ainhoa
+aurora: Aurora
+benoit: Benedikt
+moise: Moisés
+hamza: Hamza
+mathilde: Mahaut, Mathilde
+athena: Athéna
+ayla: Ayla
+nola: Nola
+tara: Tara
+arabe: Hafsa<fr:Hafsa>
+sheherazade: Shéhérazade<fr:Shéhérazade>
+zaynab: Zaynab
+abdallah: Abdullah
+abraham: Ibrahim, Ibrahima<fr:Ibrahima>
+chelsea: Chelsea
+chanel: Chanel
+ina: Ina
+garance: Garance
+ahmed: Ahmed
+king: King
+mehdi: Mehdi
+mona: Mona
+israel: Israel
+leila: Leïla
+clementine: Clémentine
+gisele: Gisèle
+abel: Abel
+achille: Achille
+bianca: Bianca
+eli: Eli
+renee: Renata
+isaie: Isaiah
+yassine: Yassine<fr:Yassine>
+bradley: Bradley
+remi: Rémi<fr:Rémi>
+vito: Vito
+rebecca: Rebecca
+hortense: Hortense
+alyssa: Alyssa
+tina: Tina
+gina: Gina
+lina: Lina
+ella: Ella
+ellie: Ellie
+nina: Nina
+maya: Maya
+sabrina: Sabrina
+tristan: Tristan
+kira: Kira
+francois: Francisca
+# Sans origine trouvée dans le Wiktionary, donc laissés vides : Maé, Mina, Naël, Mayra, Lio, Mayla, Lya, Ayan, Manoé, Mencía, Maloé, Elaïa, Chjara, Rio, Lilou, Nélio, Romy, Marlon, Breno, Ysée.

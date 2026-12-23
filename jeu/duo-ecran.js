@@ -6,7 +6,7 @@ import { salon, creerSalon, terminer, echanger, echangerBientot } from './salon.
 const PAQUET_SIENS = 12, PAQUET_DEUX = 6;
 const RELIRE = 15_000;
 
-/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, faits, avecNom, echapper, avis, couture, tissu, COL, faire, afficher, annoncer, envoyer }). */
+/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, COL, faire, afficher, annoncer, envoyer }). */
 export function creerEcranDuo(jeu) {
   const { duo, nom, etiquette, echapper } = jeu, T = jeu.T.duo;
   let ouvert = null, lienVisible = false;
@@ -75,7 +75,7 @@ ${bouton('inviter', T.inviter, true)}<small>${T.vie}</small>` };
   function groupe(titre, texte, liste, detail) {
     if (!liste.length) return '';
     const s = jeu.s(), i = liste.includes(ouvert) ? ouvert : null;
-    return `<section><h3>${titre}</h3>${texte ? `<p>${texte}</p>` : ''}${i === null ? '' : `<div class="detail"><h3>${s.o.famille ? jeu.avecNom(i) : nom(i)}</h3><small>${jeu.faits(i)}</small><div class="rangee-boutons">${detail(i)}</div></div>`}
+    return `<section><h3>${titre}</h3>${texte ? `<p>${texte}</p>` : ''}${i === null ? '' : `<div class="detail"><h3>${s.o.famille ? jeu.avecNom(i) : nom(i)}</h3>${jeu.sens(i, true)}<small>${jeu.faits(i)}</small><div class="rangee-boutons">${detail(i)}</div></div>`}
 <div class="rangee">${liste.map(z => `<button class="etiquette" data-duo="voir" data-n="${z}" aria-pressed="${z === i}">${nom(z)}</button>`).join('')}</div></section>`;
   }
   const boutonVeto = i => {
@@ -125,7 +125,7 @@ ${sesVetos.length ? `<section><h3>${T.sesVetos}</h3><div class="rangee">${sesVet
     const pour = (qui, l) => (l.length ? `<p><b>${qui}</b>${jeu.T.resume.separateur}${l.join(', ')}</p>` : '');
     const texte = siens ? `<p>${phrase(jeu.raisons(i)) || jeu.T.decale}</p>` : pour(T.vous, jeu.raisons(i)) + pour(T.autre, duo.raisonsAutre(s, c, i));
     return { haut: `<div class="haut tissu" ${jeu.tissu(p.vus)}>${jeu.COL}<h2 tabindex="-1" class="entre">${etiquette(i, 'grand')}</h2><span class="surprise">${siens ? T.aimeParAutre : T.pourVousDeux}</span></div>`,
-      panneau: `<div class="fiche">${jeu.avecNom(i)}${texte}<small>${jeu.faits(i)}</small></div>${jeu.avis(['o', 'p', 'n'], 'avis')}${siens && duo.vetosRestants(s) ? `<button class="lien plus" data-duo="veto-paquet">${T.veto(duo.vetosRestants(s))}</button>` : ''}` };
+      panneau: `<div class="fiche">${jeu.avecNom(i)}${texte}${jeu.sens(i)}<small>${jeu.faits(i)}</small></div>${jeu.avis(['o', 'p', 'n'], 'avis')}${siens && duo.vetosRestants(s) ? `<button class="lien plus" data-duo="veto-paquet">${T.veto(duo.vetosRestants(s))}</button>` : ''}` };
   }
 
   function duels() {

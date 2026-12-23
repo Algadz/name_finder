@@ -13,6 +13,7 @@ const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
 let moteur, attributs, versionBase, s = null;
+let origines = {};     // origine et sens, par prénom ; un prénom sans source sûre n'y est pas
 let ecranDuo, invite = null; // invite : invitation à jouer à deux, lue dans l'adresse
 let ecran = 'accueil'; // accueil, question, prenom, miroir, conseil, finale, fini, et pour le mode à deux : invitation, duo, duo-prenom, duo-duels
 let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
@@ -152,6 +153,13 @@ function faits(i) {
   const p = moteur.prenoms[i];
   return [T.niveaux[moteur.niveau(i)], ...(p.ailleurs ? [T.ailleurs(T.lieux[p.ailleurs] ?? p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
 }
+/** « Origine : hébreu, « grâce » ». La source n'est liée que là où l'on prend le temps de lire. */
+function sens(i, source = false) {
+  const [langue, mot, adresse, probable] = origines[moteur.prenoms[i].n] ?? [];
+  if (!langue) return '';
+  const texte = echapper(T.origine(T.origines[langue], mot, !!probable));
+  return `<p class="sens">${texte}${source ? ` <a href="${echapper(adresse)}" target="_blank" rel="noopener">${T.source}</a>` : ''}</p>`;
+}
 const avecNom = i => (s.o.famille ? `<strong>${echapper(`${nom(i)} ${s.o.famille}`)}</strong>` : '');
 function pourquoi(i) {
   const t = moteur.raisons(s, i).join(', ');
@@ -163,7 +171,7 @@ function prenom() {
   couture(n, s.liste.length, T.avanceListe(n + 1, s.liste.length));
   $('scene').innerHTML = `<div class="haut tissu" ${tissu(s.montres.length + n)}>${COL}<h2 tabindex="-1" class="${coince ? '' : 'entre'}">${etiquette(a.i, 'grand')}</h2>${a.surprise ? `<span class="surprise">${T.surprise}</span>` : ''}</div>
 <div class="panneau">${coince ? raisonsPresque(moteur.nuances(a.i), 'r', 'p')
-    : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p><small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}${moteur.questionsRestantes(s) ? `<button class="lien plus" data-plus>${T.plusDeQuestions}</button>` : ''}`}</div>`;
+    : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p>${sens(a.i)}<small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}${moteur.questionsRestantes(s) ? `<button class="lien plus" data-plus>${T.plusDeQuestions}</button>` : ''}`}</div>`;
 }
 
 // Ce que ses coups de cœur disent du joueur, et que ses réponses ne disaient pas.
@@ -208,7 +216,7 @@ function carnet() {
   $('ouvrir-carnet').innerHTML = `${COEUR}${n}`;
   $('ouvrir-carnet').setAttribute('aria-label', T.carnetBouton(n));
   const rangee = l => `<div class="rangee">${l.map(i => `<button class="etiquette" data-voir="${i}" aria-pressed="${i === ouvert}">${nom(i)}</button>`).join('')}</div>`;
-  const detail = l => (l.includes(ouvert) ? `<div class="detail"><h3>${s.o.famille ? avecNom(ouvert) : nom(ouvert)}</h3><small>${faits(ouvert)}</small>${s.finale ? '' : `<button data-basculer="${ouvert}">${s.reactions[ouvert] === 'o' ? T.retirer : T.remettre}</button>`}</div>` : '');
+  const detail = l => (l.includes(ouvert) ? `<div class="detail"><h3>${s.o.famille ? avecNom(ouvert) : nom(ouvert)}</h3>${sens(ouvert, true)}<small>${faits(ouvert)}</small>${s.finale ? '' : `<button data-basculer="${ouvert}">${s.reactions[ouvert] === 'o' ? T.retirer : T.remettre}</button>`}</div>` : '');
   const finalistes = (s.finalistes ?? []).filter(i => s.favoris.includes(i)), autres = s.favoris.filter(i => !finalistes.includes(i));
   const html = `<div class="pages"><div class="tete"><h2>${n ? T.carnetBouton(n) : T.carnet}</h2><button class="lien fermer" data-fermer>${T.fermer}</button></div>
 ${n ? '' : `<p>${T.vide}</p>`}${moteur.finalePossible(s) && !s.finale ? `<button class="principal" data-departager>${T.departager}</button>` : ''}
@@ -475,20 +483,22 @@ document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML(
 if (history.state?.n) history.go(-history.state.n);
 try {
   const complements = fichierLangue(LANGUE);
-  const [baseFr, liens, appris, propres] = await Promise.all([
+  const [baseFr, liens, appris, propres, sources] = await Promise.all([
     charger('../donnees/base.json').then(r => r.json()),
     charger('../donnees/notes/liens.csv').then(r => r.text()),
     chargerAppris(LANGUE),
     complements && charger(`../${complements}`).then(r => r.json()),
+    charger(`../donnees/origines/${LANGUE}.json`).then(r => r.json()).catch(() => ({ prenoms: {} })), // le jeu marche sans
   ]);
   const base = adapterBase(baseFr, propres);
   moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)), T, appris);
   attributs = base.attributs;
+  origines = sources.prenoms;
   versionBase = base.version;
   s = relire();
   ecranDuo = creerEcranDuo({
     s: () => s, ecran: () => ecran, duo: creerDuo(moteur, attributs, T.mots), raisons: i => moteur.raisons(s, i),
-    T, COL, nom, etiquette, faits, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, envoyer, aimer, accepter,
+    T, COL, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, envoyer, aimer, accepter,
   });
   accueil();
   $('commencer').disabled = false;

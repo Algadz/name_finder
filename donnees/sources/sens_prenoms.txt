@@ -1,0 +1,321 @@
+# Sens des prénoms, d'après le Wiktionary anglais ou, avec « fr: », le Wiktionnaire français (CC BY-SA 4.0). Résumés et traductions par IA, sans relecture humaine.
+# clé | langue d'origine | sûr (s) ou probable (p) | page qui donne le sens (= : la page du prénom lui-même) | anglais | français | espagnol | allemand | portugais | italien
+# Un texte précédé de ~ est une explication et non une traduction : il s'affiche sans guillemets. Sens vide : seule l'origine est connue.
+heinrich|gem|s|Enrico|ruler of the home|maître du foyer|señor del hogar|Herrscher des Hauses|senhor do lar|signore della casa
+william|gem|s|William|will and helmet|volonté et casque|voluntad y yelmo|Wille und Helm|vontade e elmo|volontà ed elmo
+nicolas|grc|s|Nicholas|victory of the people|victoire du peuple|victoria del pueblo|Sieg des Volkes|vitória do povo|vittoria del popolo
+astrid|non|s|Astrid|divine beauty|beauté divine|belleza divina|göttliche Schönheit|beleza divina|bellezza divina
+charles|gem|s|Charles|free man|homme libre|hombre libre|freier Mann|homem livre|uomo libero
+elisabeth|he|s|Elizabeth|my God is an oath|mon Dieu est un serment|mi Dios es un juramento|mein Gott ist ein Schwur|meu Deus é um juramento|il mio Dio è un giuramento
+thomas|arc|s|Thomas|twin|jumeau|gemelo|Zwilling|gêmeo|gemello
+lucas|grc|p|Λουκᾶς|~from the Roman name Lucius or Lucanus|~du nom romain Lucius ou Lucanus|~del nombre romano Lucius o Lucanus|~vom römischen Namen Lucius oder Lucanus|~do nome romano Lucius ou Lucanus|~dal nome romano Lucius o Lucanus
+marie|he|s|Miriam|~biblical name whose meaning is debated|~prénom biblique au sens discuté|~nombre bíblico de significado discutido|~biblischer Name, Bedeutung umstritten|~nome bíblico de significado discutido|~nome biblico dal significato discusso
+milo|gem|p|Miles|~meaning debated|~sens discuté|~significado discutido|~Bedeutung umstritten|~significado discutido|~significato discusso
+louis|gem|s|Louis|famous in battle|illustre au combat|ilustre en el combate|berühmt im Kampf|ilustre no combate|illustre in battaglia
+victoria|la|s|Victoria|victory|victoire|victoria|Sieg|vitória|vittoria
+victor|la|s|Victor|conqueror|vainqueur|vencedor|Sieger|vencedor|vincitore
+alexandre|grc|s|Alexander|defender of men|défenseur des hommes|defensor de los hombres|Beschützer der Menschen|defensor dos homens|difensore degli uomini
+eric|non|p|Eric|eternal ruler|souverain éternel|soberano eterno|ewiger Herrscher|soberano eterno|sovrano eterno
+oscar|ga|p|Oscar|~name of a hero of Irish mythology|~nom d’un héros de la mythologie irlandaise|~nombre de un héroe de la mitología irlandesa|~Name eines Helden der irischen Mythologie|~nome de um herói da mitologia irlandesa|~nome di un eroe della mitologia irlandese
+joseph|he|s|Joseph|God shall add|Dieu ajoutera|Dios añadirá|Gott möge hinzufügen|Deus acrescentará|Dio aggiungerà
+gaspard|fa|s|Caspar|treasurer|trésorier|tesorero|Schatzmeister|tesoureiro|tesoriere
+hugo|gem|s|Hugo|mind, spirit|esprit, pensée|mente, espíritu|Geist, Verstand|mente, espírito|mente, spirito
+anne|he|s|Ann|grace|grâce|gracia|Gnade|graça|grazia
+ada|gem|s|Ada|noble|noble|noble|edel|nobre|nobile
+adele|gem|s|Adela|noble|noble|noble|edel|nobre|nobile
+alice|gem|s|Adelaide|noble nature|de nature noble|de naturaleza noble|von edlem Wesen|de natureza nobre|di indole nobile
+clara|la|s|Clara|bright, clear|claire, lumineuse|clara, luminosa|hell, klar|clara, luminosa|chiara, luminosa
+leon|la|s|Leon|lion|lion|león|Löwe|leão|leone
+lionel|la|s|Lionel|little lion|petit lion|pequeño león|kleiner Löwe|pequeno leão|piccolo leone
+christian|grc|s|Christian|~from “Christ”, the anointed one|~de « Christ », celui qui a reçu l’onction|~de «Cristo», el ungido|~von „Christus“, dem Gesalbten|~de “Cristo”, o ungido|~da «Cristo», l’unto
+basile|grc|s|Βασίλειος|royal|royal|real, del rey|königlich|real, do rei|regale
+liv|non|s|Liv|protection|protection|protección|Schutz|proteção|protezione
+noe|he|p|נח|rest|repos|descanso|Ruhe|descanso|riposo
+eve|he|s|חוה|to live|vivre|vivir|leben|viver|vivere
+georges|grc|s|George|farmer|agriculteur|agricultor|Bauer|agricultor|agricoltore
+arthur|cel|p|Arthur|bear|ours|oso|Bär|urso|orso
+kevin|ga|s|Kevin|of dear birth|de naissance chérie|de nacimiento querido|von lieber Geburt|de nascimento querido|di nascita cara
+david|he|s|David|beloved|bien-aimé|amado|Geliebter|amado|amato
+theodore|grc|s|Θεόδωρος|gift of God|don de Dieu|don de Dios|Geschenk Gottes|presente de Deus|dono di Dio
+hector|grc|s|Hector|holding fast|qui tient bon|el que resiste|der Standhafte|aquele que resiste|colui che resiste
+heloise|fr|s|Heloise|~meaning debated|~sens discuté|~significado discutido|~Bedeutung umstritten|~significado discutido|~significato discusso
+kai|gem|p|Kai|~several possible origins|~plusieurs origines possibles|~varios orígenes posibles|~mehrere mögliche Ursprünge|~várias origens possíveis|~diverse origini possibili
+luna|la|s|Luna|moon|lune|luna|Mond|lua|luna
+jean|he|s|John|God is gracious|Dieu fait grâce|Dios es misericordioso|Gott ist gnädig|Deus é misericordioso|Dio è misericordioso
+eden|he|s|Eden|~the garden of Eden in the Bible|~le jardin d’Éden de la Bible|~el jardín del Edén de la Biblia|~der Garten Eden der Bibel|~o jardim do Éden da Bíblia|~il giardino dell’Eden della Bibbia
+thibault|gem|s|fr:Thibault|bold people|peuple audacieux|pueblo audaz|kühnes Volk|povo audaz|popolo audace
+adam|he|s|Adam|earth, man|terre, homme|tierra, hombre|Erde, Mensch|terra, homem|terra, uomo
+fatima|ar|s|Fatima|to wean|sevrer|destetar|entwöhnen|desmamar|svezzare
+aria|it|p|Aria|~an aria, a song from an opera|~l’aria, un air d’opéra|~el aria, canto de ópera|~die Arie, ein Operngesang|~a ária, canto de ópera|~l’aria, il canto d’opera
+edgar|ang|s|Edgar|wealth and spear|richesse et lance|riqueza y lanza|Reichtum und Speer|riqueza e lança|ricchezza e lancia
+pia|la|s|Pius|pious|pieuse, pieux|piadosa, piadoso|fromm|piedosa, piedoso|devota, devoto
+rayan|ar|s|ريان|well-watered|abreuvé, verdoyant|bien regado|gut bewässert|bem regado|ben irrigato
+vanessa|en|s|Vanessa|~coined for a woman called Esther Vanhomrigh|~inventé pour une femme nommée Esther Vanhomrigh|~inventado para una mujer llamada Esther Vanhomrigh|~erfunden für eine Frau namens Esther Vanhomrigh|~inventado para uma mulher chamada Esther Vanhomrigh|~inventato per una donna di nome Esther Vanhomrigh
+stephane|grc|s|Stephen|crown|couronne|corona|Kranz, Krone|coroa|corona
+daniel|he|s|Daniel|God is my judge|Dieu est mon juge|Dios es mi juez|Gott ist mein Richter|Deus é meu juiz|Dio è il mio giudice
+raphael|he|s|Raphael|God has healed|Dieu a guéri|Dios ha sanado|Gott hat geheilt|Deus curou|Dio ha guarito
+kimberley|en|s|Kimberley|~English place name, “Kyneburga’s clearing”|~nom de lieu anglais, « clairière de Kyneburga »|~topónimo inglés, «claro del bosque de Kyneburga»|~englischer Ortsname, „Lichtung der Kyneburga“|~topônimo inglês, “clareira de Kyneburga”|~toponimo inglese, «radura di Kyneburga»
+zoe|grc|s|Zoë|life|vie|vida|Leben|vida|vita
+ingrid|non|s|Ingrid|~the god Ing and “beautiful”|~le dieu Ing et « belle »|~el dios Ing y «bella»|~der Gott Ing und „schön“|~o deus Ing e “bela”|~il dio Ing e «bella»
+jules|la|s|Julius|~Roman family name Julius, meaning uncertain|~nom de famille romain Julius, au sens incertain|~apellido romano Julius, de significado incierto|~römischer Familienname Julius, Bedeutung ungewiss|~nome de família romano Julius, de significado incerto|~nome di famiglia romano Julius, dal significato incerto
+irene|grc|s|Irene|peace|paix|paz|Frieden|paz|pace
+jacques|he|p|Jacob|holding the heel|qui tient le talon|el que sostiene el talón|der die Ferse hält|aquele que segura o calcanhar|colui che tiene il calcagno
+diego|es|s|Diego|~medieval Iberian name of unknown meaning|~nom ibérique médiéval au sens inconnu|~nombre ibérico medieval de significado desconocido|~mittelalterlicher iberischer Name, Bedeutung unbekannt|~nome ibérico medieval de significado desconhecido|~nome iberico medievale dal significato sconosciuto
+lola|es|s|Dolores|sorrows|douleurs|dolores|Schmerzen|dores|dolori
+jade|fr|s|Jade|jade, the gemstone|jade, la pierre précieuse|jade, la piedra preciosa|Jade, der Schmuckstein|jade, a pedra preciosa|giada, la pietra preziosa
+naomi|he|s|Naomi|my pleasantness|ma douceur|mi dulzura|meine Lieblichkeit|minha doçura|la mia dolcezza
+ivy|en|s|Ivy|ivy|lierre|hiedra|Efeu|hera|edera
+mara|he|s|Mara|bitterness|amertume|amargura|Bitterkeit|amargura|amarezza
+valentin|la|s|Valentine|strong, healthy|fort, en bonne santé|fuerte, sano|stark, gesund|forte, saudável|forte, sano
+valerie|la|s|Valeria|to be strong, healthy|être forte, en bonne santé|ser fuerte, estar sana|stark und gesund sein|ser forte, saudável|essere forte, sana
+otto|gem|s|Otto|riches|richesse|riqueza|Reichtum|riqueza|ricchezza
+antoine|la|s|Anthony|~Roman family name Antonius, meaning uncertain|~nom de famille romain Antonius, au sens incertain|~apellido romano Antonius, de significado incierto|~römischer Familienname Antonius, Bedeutung ungewiss|~nome de família romano Antonius, de significado incerto|~nome di famiglia romano Antonius, dal significato incerto
+martin|la|s|Martin|of Mars, the god of war|de Mars, le dieu de la guerre|de Marte, dios de la guerra|dem Kriegsgott Mars zugehörig|de Marte, o deus da guerra|di Marte, dio della guerra
+marc|la|s|Marco|of Mars, the god of war|de Mars, le dieu de la guerre|de Marte, dios de la guerra|dem Kriegsgott Mars zugehörig|de Marte, o deus da guerra|di Marte, dio della guerra
+marcel|la|s|Marcel|~diminutive of the Roman name Marcus|~diminutif du nom romain Marcus|~diminutivo del nombre romano Marcus|~Verkleinerungsform des römischen Namens Marcus|~diminutivo do nome romano Marcus|~diminutivo del nome romano Marcus
+aidan|ga|s|Aidan|fire|feu|fuego|Feuer|fogo|fuoco
+jayden|en|s|Jayden|~American creation of the late 20th century|~création américaine de la fin du XXe siècle|~creación estadounidense de finales del siglo XX|~amerikanische Schöpfung vom Ende des 20. Jahrhunderts|~criação americana do fim do século XX|~creazione americana della fine del Novecento
+alienor|oc|p|Eleanor|the other Aenor|l’autre Aénor|la otra Aenor|die andere Aenor|a outra Aenor|l’altra Aenor
+linda|gem|s|Linda|gentle, soft|douce, tendre|dulce, tierna|sanft, mild|doce, suave|dolce, tenera
+marguerite|grc|s|Margaret|pearl|perle|perla|Perle|pérola|perla
+rose|la|s|Rosa|rose|rose|rosa|Rose|rosa|rosa
+stella|la|s|Stella|star|étoile|estrella|Stern|estrela|stella
+neo|grc|s|Néo|new|nouveau|nuevo|neu|novo|nuovo
+joy|en|s|Joy|joy|joie|alegría|Freude|alegria|gioia
+gioia|it|s|gioia|joy|joie|alegría|Freude|alegria|gioia
+mila|sla|s|Mila|grace, beloved|grâce, aimée|gracia, amada|Anmut, Geliebte|graça, amada|grazia, amata
+ali|ar|s|Ali|high, exalted|haut, élevé|alto, elevado|hoch, erhaben|alto, elevado|alto, elevato
+helene|grc|p|Ἑλένη|to shine|briller|brillar|leuchten|brilhar|splendere
+nathalie|la|s|Natalie|birthday of Christ, Christmas|naissance du Christ, Noël|nacimiento de Cristo, Navidad|Geburtstag Christi, Weihnachten|nascimento de Cristo, Natal|nascita di Cristo, Natale
+auguste|la|s|Augustus|majestic, venerable|majestueux, vénérable|majestuoso, venerable|erhaben, ehrwürdig|majestoso, venerável|maestoso, venerabile
+ulysse|grc|s|Odysseus|~the hero of Homer’s Odyssey|~le héros de l’Odyssée d’Homère|~el héroe de la Odisea de Homero|~der Held aus Homers Odyssee|~o herói da Odisseia de Homero|~l’eroe dell’Odissea di Omero
+brooklyn|nl|s|Brooklyn|~the New York district, named after Breukelen|~le quartier de New York, d’après Breukelen|~el distrito de Nueva York, por Breukelen|~der New Yorker Stadtteil, nach Breukelen benannt|~o distrito de Nova York, do nome de Breukelen|~il quartiere di New York, da Breukelen
+alma|la|s|Alma|nourishing, kind|nourricière, bienveillante|nutricia, bondadosa|nährend, gütig|que nutre, bondosa|che nutre, benevola
+freya|non|s|Freya|lady, mistress|dame, maîtresse|dama, señora|Herrin, Dame|dama, senhora|dama, signora
+paul|la|s|Paul|small|petit|pequeño|klein|pequeno|piccolo
+orphee|grc|s|Orpheus|~the musician and poet of Greek mythology|~le musicien et poète de la mythologie grecque|~el músico y poeta de la mitología griega|~der Musiker und Dichter der griechischen Mythologie|~o músico e poeta da mitologia grega|~il musico e poeta della mitologia greca
+sarah|he|s|Sarah|lady, princess|dame, princesse|dama, princesa|Herrin, Fürstin|dama, princesa|signora, principessa
+simon|he|s|שמעון|to hear|entendre|oír|hören|ouvir|ascoltare
+iris|grc|s|Iris|rainbow|arc-en-ciel|arcoíris|Regenbogen|arco-íris|arcobaleno
+leonard|gem|s|Leonardo|strong as a lion|fort comme un lion|fuerte como un león|stark wie ein Löwe|forte como um leão|forte come un leone
+gabriel|he|s|Gabriel|man of God, strength of God|homme de Dieu, force de Dieu|hombre de Dios, fuerza de Dios|Mann Gottes, Kraft Gottes|homem de Deus, força de Deus|uomo di Dio, forza di Dio
+lea|he|p|לאה|cow|vache|vaca|Kuh|vaca|mucca
+alaia|eu|p|Alaia|joyful|joyeuse|alegre|fröhlich|alegre|gioiosa
+elio|grc|s|ἥλιος|sun|soleil|sol|Sonne|sol|sole
+alban|la|s|Alban|~from Alba, an ancient city near Rome|~d’Albe, une ville antique près de Rome|~de Alba, antigua ciudad cercana a Roma|~aus Alba, einer antiken Stadt bei Rom|~de Alba, antiga cidade perto de Roma|~di Alba, antica città vicino a Roma
+laura|la|s|Laura|laurel|laurier|laurel|Lorbeer|loureiro|alloro
+laurent|la|s|Laurence|~from Laurentum, an ancient city near Rome|~de Laurentum, une ville antique près de Rome|~de Laurentum, antigua ciudad cercana a Roma|~aus Laurentum, einer antiken Stadt bei Rom|~de Laurentum, antiga cidade perto de Roma|~di Laurento, antica città vicino a Roma
+ares|grc|s|Ares|~the Greek god of war|~le dieu grec de la guerre|~el dios griego de la guerra|~der griechische Kriegsgott|~o deus grego da guerra|~il dio greco della guerra
+mohamed|ar|s|Muhammad|praised|digne de louanges|alabado|der Gepriesene|louvado|lodato
+jonathan|he|s|Jonathan|God has given|Dieu a donné|Dios ha dado|Gott hat gegeben|Deus deu|Dio ha dato
+nathan|he|s|Nathan|he gave|il a donné|él dio|er hat gegeben|ele deu|egli ha dato
+mael|br|s|Maël|prince|prince|príncipe|Fürst|príncipe|principe
+emmanuel|he|s|Immanuel|God is with us|Dieu est avec nous|Dios está con nosotros|Gott ist mit uns|Deus está conosco|Dio è con noi
+jannah|ar|p|جنة|garden, paradise|jardin, paradis|jardín, paraíso|Garten, Paradies|jardim, paraíso|giardino, paradiso
+andre|grc|s|André|manly, brave|viril, courageux|varonil, valiente|männlich, tapfer|viril, corajoso|virile, coraggioso
+lara|sla|s|Lara|~Russian short form of Larissa|~diminutif russe de Larissa|~diminutivo ruso de Larissa|~russische Kurzform von Larissa|~diminutivo russo de Larissa|~diminutivo russo di Larissa
+dua|sq|s|Dua|love|amour|amor|Liebe|amor|amore
+ethan|he|s|Ethan|firmness, strength|fermeté, force|firmeza, fuerza|Festigkeit, Stärke|firmeza, força|fermezza, forza
+vera|sla|s|Vera|faith|foi|fe|Glaube|fé|fede
+benjamin|he|p|Benjamin|son of the right hand|fils de la main droite|hijo de la mano derecha|Sohn der rechten Hand|filho da mão direita|figlio della mano destra
+dante|it|s|Dante|~short form of the medieval name Durante|~forme courte du nom médiéval Durante|~forma corta del nombre medieval Durante|~Kurzform des mittelalterlichen Namens Durante|~forma curta do nome medieval Durante|~forma breve del nome medievale Durante
+timothee|grc|s|Timothy|honouring God|qui honore Dieu|que honra a Dios|der Gott ehrt|que honra a Deus|che onora Dio
+aya|ar|p|آية|sign, verse of the Quran|signe, verset du Coran|señal, versículo del Corán|Zeichen, Koranvers|sinal, versículo do Alcorão|segno, versetto del Corano
+maxime|la|s|Maximilian|the greatest|le plus grand|el más grande|der Größte|o maior|il più grande
+maxence|la|s|fr:Maxence|~from the Roman name Maxentius|~du nom romain Maxentius|~del nombre romano Maxentius|~vom römischen Namen Maxentius|~do nome romano Maxentius|~dal nome romano Maxentius
+teresa|grc|p|Teresa|~perhaps from the Greek island of Thera|~peut-être de l’île grecque de Théra|~quizá de la isla griega de Tera|~vielleicht von der griechischen Insel Thera|~talvez da ilha grega de Tera|~forse dall’isola greca di Tera
+melissa|grc|s|Melissa|honeybee|abeille|abeja|Honigbiene|abelha|ape
+melina|grc|s|fr:Mélina|honey|miel|miel|Honig|mel|miele
+amelie|gem|s|Amalia|vigour, bravery|vigueur, bravoure|vigor, valentía|Tatkraft, Tapferkeit|vigor, bravura|vigore, coraggio
+bruno|gem|s|Bruno|brown|brun|moreno, castaño|braun|castanho|bruno
+linus|grc|p|Λῖνος|flax|lin|lino|Flachs, Lein|linho|lino
+samira|ar|p|سمير|companion for evening talk|compagne des veillées|compañera de veladas|Gefährtin der Abendgespräche|companheira de serões|compagna delle veglie
+lana|sla|p|Lana|~short form of Svetlana|~forme courte de Svetlana|~forma corta de Svetlana|~Kurzform von Svetlana|~forma curta de Svetlana|~forma breve di Svetlana
+aicha|ar|s|عائشة|to live|vivre|vivir|leben|viver|vivere
+archibald|gem|s|Archibald|genuine and bold|authentique et audacieux|auténtico y audaz|echt und kühn|autêntico e audaz|autentico e audace
+alba|es|s|Alba|dawn|aube|alba|Morgendämmerung|aurora|alba
+emma|gem|s|Emma|entire, whole|entière|entera|ganz, vollständig|inteira|intera
+livia|la|s|Livia|~Roman family name Livius|~nom de famille romain Livius|~apellido romano Livius|~römischer Familienname Livius|~nome de família romano Livius|~nome di famiglia romano Livius
+felix|la|s|Félix|happy, lucky|heureux, chanceux|feliz, afortunado|glücklich|feliz, afortunado|felice, fortunato
+leandre|grc|s|Leandro|lion man|homme-lion|hombre león|Löwenmann|homem-leão|uomo leone
+malo|br|s|fr:Malo|shining pledge|gage brillant|prenda brillante|glänzendes Pfand|penhor brilhante|pegno splendente
+frederic|gem|s|Frederick|peaceful ruler|souverain de la paix|soberano de la paz|Friedensherrscher|soberano da paz|sovrano della pace
+albert|gem|s|Albert|noble and bright|noble et brillant|noble y brillante|edel und glänzend|nobre e brilhante|nobile e brillante
+michel|he|s|Michael|who is like God?|qui est comme Dieu ?|¿quién es como Dios?|Wer ist wie Gott?|quem é como Deus?|chi è come Dio?
+phoenix|grc|s|Phoenix|~the mythical bird reborn from its ashes|~l’oiseau mythique qui renaît de ses cendres|~el ave mítica que renace de sus cenizas|~der mythische Vogel, der aus der Asche aufersteht|~a ave mítica que renasce das cinzas|~l’uccello mitico che rinasce dalle ceneri
+sophie|grc|s|Sophia|wisdom|sagesse|sabiduría|Weisheit|sabedoria|sapienza
+lorena|es|s|Lorraine|~the region of Lorraine|~la région de Lorraine|~la región de Lorena|~die Region Lothringen|~a região da Lorena|~la regione della Lorena
+balthazar|akk|s|Balthazar|may Bel protect the king|que Bel protège le roi|que Bel proteja al rey|Bel schütze den König|que Bel proteja o rei|che Bel protegga il re
+esmeralda|es|s|Esmeralda|emerald|émeraude|esmeralda|Smaragd|esmeralda|smeraldo
+mathieu|he|s|Matthew|gift of the Lord|don du Seigneur|don del Señor|Geschenk des Herrn|presente do Senhor|dono del Signore
+samuel|he|p|Samuel|asked from God|demandé à Dieu|pedido a Dios|von Gott erbeten|pedido a Deus|chiesto a Dio
+armani|it|s|Armani|~the Italian fashion house|~la maison de mode italienne|~la casa de moda italiana|~das italienische Modehaus|~a grife de moda italiana|~la casa di moda italiana
+ashley|en|s|Ashley|ash-tree clearing|clairière aux frênes|claro de fresnos|Eschenlichtung|clareira dos freixos|radura dei frassini
+jennifer|kw|s|Jennifer|~Cornish form of Guinevere, King Arthur’s wife|~forme cornique de Guenièvre, l’épouse du roi Arthur|~forma córnica de Ginebra, la esposa del rey Arturo|~kornische Form von Guinevere, der Frau von König Artus|~forma córnica de Guinevere, esposa do rei Artur|~forma cornica di Ginevra, la moglie di re Artù
+ginevra|cy|s|Guinevere|~Guinevere, King Arthur’s wife|~Guenièvre, l’épouse du roi Arthur|~Ginebra, la esposa del rey Arturo|~Guinevere, die Frau von König Artus|~Guinevere, a esposa do rei Artur|~Ginevra, la moglie di re Artù
+karim|ar|s|Karim|noble, generous|noble, généreux|noble, generoso|edel, großzügig|nobre, generoso|nobile, generoso
+sienna|en|s|Sienna|~sienna, a warm brown colour|~la couleur terre de Sienne|~el color siena|~die Farbe Siena, ein warmes Braun|~a cor siena|~il colore terra di Siena
+cillian|ga|p|Cillian|strife, or church|lutte, ou église|lucha, o iglesia|Streit oder Kirche|luta, ou igreja|lotta, o chiesa
+cesar|la|s|Caesar|~the family name of Julius Caesar|~le nom de famille de Jules César|~el apellido de Julio César|~der Familienname von Julius Cäsar|~o nome de família de Júlio César|~il nome di famiglia di Giulio Cesare
+orion|grc|s|Orion|~the giant hunter of Greek mythology|~le chasseur géant de la mythologie grecque|~el cazador gigante de la mitología griega|~der riesenhafte Jäger der griechischen Mythologie|~o caçador gigante da mitologia grega|~il cacciatore gigante della mitologia greca
+constantin|la|s|Constantine|constant, steadfast|constant, inébranlable|constante, firme|beständig, standhaft|constante, firme|costante, saldo
+guadalupe|es|s|Guadalupe|~a river in Spain|~une rivière d’Espagne|~un río de España|~ein Fluss in Spanien|~um rio da Espanha|~un fiume della Spagna
+cassiopee|grc|s|Cassiopeia|~a queen of Greek mythology, and a constellation|~une reine de la mythologie grecque, et une constellation|~una reina de la mitología griega, y una constelación|~eine Königin der griechischen Mythologie und ein Sternbild|~uma rainha da mitologia grega, e uma constelação|~una regina della mitologia greca, e una costellazione
+deborah|he|s|Deborah|bee|abeille|abeja|Biene|abelha|ape
+khadija|ar|s|خديجة|~the first wife of the prophet Muhammad|~la première épouse du prophète Mahomet|~la primera esposa del profeta Mahoma|~die erste Frau des Propheten Mohammed|~a primeira esposa do profeta Maomé|~la prima moglie del profeta Maometto
+madeleine|he|s|Magdalene|woman from Magdala|femme de Magdala|mujer de Magdala|Frau aus Magdala|mulher de Magdala|donna di Magdala
+arsene|grc|s|Ἀρσένιος|male|mâle, viril|varón, viril|männlich|masculino, viril|maschio, virile
+ismael|he|s|Ishmael|God hears|Dieu entend|Dios escucha|Gott hört|Deus ouve|Dio ascolta
+vincent|la|s|Vincent|conquering|vainqueur|vencedor|siegend|vencedor|vincente
+christophe|grc|s|Christopher|bearer of Christ|celui qui porte le Christ|portador de Cristo|Christusträger|aquele que carrega Cristo|portatore di Cristo
+kyle|gd|s|Kyle|narrows, strait|détroit, passage étroit|estrecho|Meerenge|estreito|stretto
+mio|sv|s|Mio|~from Mio, My Son, a novel by Astrid Lindgren|~de Mio, mon Mio, un roman d’Astrid Lindgren|~de Mio, mi pequeño Mio, novela de Astrid Lindgren|~aus Mio, mein Mio, einem Roman von Astrid Lindgren|~de Mio, meu filho, romance de Astrid Lindgren|~da Mio piccolo Mio, romanzo di Astrid Lindgren
+cataleya|es|s|Cataleya|~the cattleya, a kind of orchid|~le cattleya, une orchidée|~la cattleya, una orquídea|~die Cattleya, eine Orchidee|~a catleia, uma orquídea|~la cattleya, un’orchidea
+selene|grc|s|fr:Séléné|moon|lune|luna|Mond|lua|luna
+selena|grc|p|Selena|~from Selene, goddess of the moon|~de Séléné, déesse de la lune|~de Selene, diosa de la luna|~von Selene, der Mondgöttin|~de Selene, deusa da lua|~da Selene, dea della luna
+wendy|en|s|Wendy|~made famous by Peter Pan|~rendu célèbre par Peter Pan|~popularizado por Peter Pan|~bekannt geworden durch Peter Pan|~popularizado por Peter Pan|~reso celebre da Peter Pan
+medina|ar|p|Medina|the city|la ville|la ciudad|die Stadt|a cidade|la città
+camille|la|s|Camilla|~Roman family name Camillus, meaning unknown|~nom de famille romain Camillus, au sens inconnu|~apellido romano Camillus, de significado desconocido|~römischer Familienname Camillus, Bedeutung unbekannt|~nome de família romano Camillus, de significado desconhecido|~nome di famiglia romano Camillus, dal significato sconosciuto
+jordan|he|s|Jordan|~the river Jordan|~le fleuve Jourdain|~el río Jordán|~der Fluss Jordan|~o rio Jordão|~il fiume Giordano
+atlas|grc|s|Atlas|bearer of the heavens|celui qui porte le ciel|el que sostiene el cielo|Träger des Himmels|aquele que sustenta o céu|colui che regge il cielo
+dominique|la|s|Dominique|of the Lord|du Seigneur|del Señor|dem Herrn zugehörig|do Senhor|del Signore
+sixtine|la|s|fr:Sixtine|~feminine form of Sixtus|~forme féminine de Sixte|~forma femenina de Sixto|~weibliche Form von Sixtus|~forma feminina de Sisto|~forma femminile di Sisto
+emilie|la|p|Emily|rival|rival, émule|rival|Rivale|rival|rivale, emulo
+esther|fa|p|Esther|star|étoile|estrella|Stern|estrela|stella
+socrate|grc|s|Socrates|~the Greek philosopher|~le philosophe grec|~el filósofo griego|~der griechische Philosoph|~o filósofo grego|~il filosofo greco
+keira|ga|s|Keira|dark, black|brune, noire|morena, negra|dunkel, schwarz|morena, negra|bruna, nera
+elie|he|s|Elijah|Yahweh is my God|Yahvé est mon Dieu|Yahvé es mi Dios|Jahwe ist mein Gott|Javé é meu Deus|Jahvè è il mio Dio
+tito|la|p|Titus|honourable, or strong|honorable, ou fort|honorable, o fuerte|ehrenhaft oder stark|honrado, ou forte|onorevole, o forte
+lilith|he|s|לילית|~a female demon of Jewish tradition|~une démone de la tradition juive|~un demonio femenino de la tradición judía|~eine Dämonin der jüdischen Überlieferung|~um demônio feminino da tradição judaica|~un demone femminile della tradizione ebraica
+flora|la|s|Flora|~the Roman goddess of flowers|~la déesse romaine des fleurs|~la diosa romana de las flores|~die römische Göttin der Blumen|~a deusa romana das flores|~la dea romana dei fiori
+gaia|grc|s|Gaia|~the Earth, worshipped as a goddess|~la Terre, vénérée comme déesse|~la Tierra, venerada como diosa|~die Erde, als Göttin verehrt|~a Terra, venerada como deusa|~la Terra, venerata come dea
+alvaro|gem|p|Álvaro|all, or noble|tout, ou noble|todo, o noble|ganz oder edel|todo, ou nobre|tutto, o nobile
+lucien|la|p|Lucian|light|lumière|luz|Licht|luz|luce
+alexis|grc|s|Alexis|helper, defender|défenseur, protecteur|defensor, protector|Helfer, Beschützer|defensor, protetor|difensore, protettore
+denis|grc|s|Dennis|follower of Dionysus|fidèle de Dionysos|seguidor de Dioniso|Anhänger des Dionysos|seguidor de Dionísio|seguace di Dioniso
+roma|la|s|Roma|Rome|Rome|Roma|Rom|Roma|Roma
+swann|en|s|fr:Swann|swan|cygne|cisne|Schwan|cisne|cigno
+aime|la|s|fr:Aimé|loved|aimé|amado|geliebt|amado|amato
+amy|la|s|Amy|beloved|aimée|amada|Geliebte|amada|amata
+philippe|grc|s|Philip|fond of horses|qui aime les chevaux|amante de los caballos|Pferdefreund|que ama os cavalos|amante dei cavalli
+bilal|ar|s|Bilal|~Bilal, a companion of the prophet Muhammad|~Bilal, un compagnon du prophète Mahomet|~Bilal, un compañero del profeta Mahoma|~Bilal, ein Gefährte des Propheten Mohammed|~Bilal, um companheiro do profeta Maomé|~Bilal, un compagno del profeta Maometto
+irlandais|ga|s|=||||||
+finn|non|p|Finn|~“Sami”, or originally “hunter-gatherer”|~« Sami », ou à l’origine « chasseur-cueilleur »|~«sami», o en su origen «cazador-recolector»|~„Same“, ursprünglich vielleicht „Jäger und Sammler“|~“sami”, ou na origem “caçador-coletor”|~«sami», o in origine «cacciatore-raccoglitore»
+edouard|ang|s|Edward|guardian of riches|gardien des richesses|guardián de las riquezas|Hüter des Reichtums|guardião das riquezas|custode delle ricchezze
+prince|en|s|prince|prince|prince|príncipe|Prinz|príncipe|principe
+alan|cel|p|Alan|~meaning debated|~sens discuté|~significado discutido|~Bedeutung umstritten|~significado discutido|~significato discusso
+alana|cel|s|Alana|~feminine form of Alan|~forme féminine d’Alan|~forma femenina de Alan|~weibliche Form von Alan|~forma feminina de Alan|~forma femminile di Alan
+xavier|eu|s|Etxeberria|new house|maison neuve|casa nueva|neues Haus|casa nova|casa nuova
+sol|la|p|Sol|sun|soleil|sol|Sonne|sol|sole
+josue|he|s|Joshua|God is salvation|Dieu est salut|Dios es salvación|Gott ist Rettung|Deus é salvação|Dio è salvezza
+patrick|la|s|Patrick|patrician|patricien, noble|patricio, noble|Patrizier, Adliger|patrício, nobre|patrizio, nobile
+allegra|it|s|Allegra|cheerful|gaie, joyeuse|alegre|fröhlich|alegre|allegra
+veronica|grc|s|Berenice|bringer of victory|qui apporte la victoire|la que trae la victoria|Siegbringerin|aquela que traz a vitória|colei che porta la vittoria
+roger|gem|s|Roger|famous spear|lance glorieuse|lanza gloriosa|ruhmreicher Speer|lança gloriosa|lancia gloriosa
+lisandro|grc|s|λύω|to set free|libérer|liberar|befreien|libertar|liberare
+luana|en|s|Luana|~blend of Lou and Anna|~composé de Lou et Anna|~combinación de Lou y Anna|~aus Lou und Anna gebildet|~junção de Lou e Anna|~unione di Lou e Anna
+olivia|la|s|Olivia|olive|olive, olivier|oliva|Olive|oliva|oliva
+daphne|grc|s|Daphne|laurel|laurier|laurel|Lorbeer|loureiro|alloro
+maverick|en|s|Maverick|~the surname of a Texan rancher|~le nom de famille d’un éleveur texan|~el apellido de un ranchero texano|~der Familienname eines texanischen Viehzüchters|~o sobrenome de um fazendeiro texano|~il cognome di un allevatore texano
+apollo|grc|s|Apollo|~the Greek god Apollo|~le dieu grec Apollon|~el dios griego Apolo|~der griechische Gott Apollon|~o deus grego Apolo|~il dio greco Apollo
+bernard|gem|s|Reconstruction:Proto-Germanic/Bernuharduz|brave as a bear|brave comme un ours|valiente como un oso|mutig wie ein Bär|valente como um urso|coraggioso come un orso
+marina|la|s|Marina|of the sea|de la mer|del mar|vom Meer|do mar|del mare
+fernand|gem|s|Ferdinand|journey and daring|voyage et audace|viaje y audacia|Fahrt und Kühnheit|viagem e ousadia|viaggio e audacia
+kayla|en|s|Kayla|~modern creation|~création moderne|~creación moderna|~moderne Schöpfung|~criação moderna|~creazione moderna
+olivier|gem|p|Oliver|~meaning debated, often linked to the olive tree|~sens discuté, souvent rapproché de l’olivier|~significado discutido, a menudo asociado al olivo|~Bedeutung umstritten, oft mit dem Olivenbaum verbunden|~significado discutido, muitas vezes ligado à oliveira|~significato discusso, spesso accostato all’olivo
+melanie|grc|s|Melanie|black, dark|noire, sombre|negra, oscura|schwarz, dunkel|negra, escura|nera, scura
+gustave|non|s|Gustav|staff of the Goths|bâton des Goths|bastón de los godos|Stab der Goten|bastão dos godos|bastone dei Goti
+robert|gem|s|Robert|shining glory|gloire éclatante|gloria resplandeciente|glänzender Ruhm|glória resplandecente|gloria splendente
+salomon|he|s|Solomon|peace|paix|paz|Frieden|paz|pace
+zayd|ar|s|زيد|to increase, to grow|croître, augmenter|crecer, aumentar|wachsen, zunehmen|crescer, aumentar|crescere, aumentare
+ezra|he|s|עזרא|help|aide|ayuda|Hilfe|ajuda|aiuto
+inaya|ar|s|fr:Inaya|care, concern|sollicitude|atención, cuidado|Fürsorge|cuidado, zelo|cura, sollecitudine
+ruby|en|s|Ruby|ruby|rubis|rubí|Rubin|rubi|rubino
+yara|tpn|p|Iara|mistress of the water|maîtresse des eaux|señora del agua|Herrin des Wassers|senhora das águas|signora delle acque
+oihan|eu|p|oihan|forest|forêt|bosque|Wald|floresta|foresta
+mustafa|ar|s|Mustafa|the chosen one|l’élu|el elegido|der Auserwählte|o escolhido|il prescelto
+apolline|grc|s|Ἀπολλωνία|~from the god Apollo|~du dieu Apollon|~del dios Apolo|~vom Gott Apollon|~do deus Apolo|~dal dio Apollo
+barbara|grc|s|Barbara|foreign|étrangère|extranjera|fremd|estrangeira|straniera
+anastasia|grc|s|Anastasia|resurrection|résurrection|resurrección|Auferstehung|ressurreição|risurrezione
+iman|ar|s|إيمان|faith|foi|fe|Glaube|fé|fede
+ezekiel|he|s|Ezekiel|God strengthens|Dieu fortifie|Dios fortalece|Gott stärkt|Deus fortalece|Dio rafforza
+sawyer|en|s|Sawyer|one who saws wood|scieur de bois|aserrador|Holzsäger|serrador|segatore
+orso|it|p|orso|bear|ours|oso|Bär|urso|orso
+judith|he|s|Judith|woman from Judea|femme de Judée|mujer de Judea|Frau aus Judäa|mulher da Judeia|donna della Giudea
+lilia|la|s|Lilia|lily|lys|lirio|Lilie|lírio|giglio
+liliane|la|p|Lilian|lily|lys|lirio|Lilie|lírio|giglio
+pierre|grc|s|Pierre|stone, rock|pierre, rocher|piedra, roca|Stein, Fels|pedra, rocha|pietra, roccia
+raoul|gem|s|Reconstruction:Proto-Germanic/Rēdawulfaz|counsel and wolf|conseil et loup|consejo y lobo|Rat und Wolf|conselho e lobo|consiglio e lupo
+romeo|la|s|Romeo|Roman|romain|romano|Römer|romano|romano
+agnes|grc|s|Agnes|pure, chaste|pure, chaste|pura, casta|rein, keusch|pura, casta|pura, casta
+chloe|grc|s|Chloé|young green shoot|jeune pousse verte|brote verde y tierno|junger grüner Trieb|broto verde|giovane germoglio verde
+mira|sla|p|Mira|peace|paix|paz|Frieden|paz|pace
+nada|sla|s|Nada|hope|espoir|esperanza|Hoffnung|esperança|speranza
+violette|fr|s|Violette|violet|violette|violeta|Veilchen|violeta|violetta
+alea|br|s|fr:Alea|~from the Breton name Aela|~du prénom breton Aela|~del nombre bretón Aela|~vom bretonischen Namen Aela|~do nome bretão Aela|~dal nome bretone Aela
+soren|la|s|Severinus|serious, grave|sérieux, grave|serio, grave|ernst, würdevoll|sério, grave|serio, grave
+wyatt|ang|s|Wyatt|brave in war|brave à la guerre|valiente en la guerra|tapfer im Krieg|valente na guerra|coraggioso in guerra
+rodrigue|gem|s|Reconstruction:Proto-Germanic/Hrōþirīks|glory and king|gloire et roi|gloria y rey|Ruhm und König|glória e rei|gloria e re
+ariane|grc|s|Ariana|most holy|très sainte|muy santa|die Heiligste|muito santa|santissima
+celine|la|s|Céline|heaven|ciel|cielo|Himmel|céu|cielo
+adrien|la|s|Adrian|~from Hadria, an ancient Italian city|~d’Hadria, une ville antique d’Italie|~de Hadria, antigua ciudad de Italia|~aus Hadria, einer antiken Stadt Italiens|~de Ádria, antiga cidade da Itália|~di Adria, antica città d’Italia
+tyler|en|s|Tyler|tiler|couvreur, poseur de tuiles|tejador|Dachdecker|telhador|posatore di tegole
+omar|ar|s|عمر|life|vie|vida|Leben|vida|vita
+adolphe|gem|s|Adolfo|noble wolf|noble loup|lobo noble|edler Wolf|lobo nobre|nobile lupo
+luan|sq|p|luan|lion|lion|león|Löwe|leão|leone
+zayn|ar|s|Zayn|beauty|beauté|belleza|Schönheit|beleza|bellezza
+octavie|la|s|Octavia|eighth|huitième|octava|die Achte|oitava|ottava
+paloma|es|s|Paloma|dove|colombe|paloma|Taube|pomba|colomba
+nour|ar|s|Nour|light|lumière|luz|Licht|luz|luce
+dylan|cy|p|Dylan|son of the sea|fils de la mer|hijo del mar|Sohn des Meeres|filho do mar|figlio del mare
+ainhoa|eu|s|Ainhoa|~a Basque village with a shrine to the Virgin Mary|~un village basque lié au culte de la Vierge|~un pueblo vasco vinculado a la Virgen|~ein baskisches Dorf, verbunden mit der Jungfrau Maria|~uma aldeia basca ligada à Virgem Maria|~un villaggio basco legato alla Vergine Maria
+aurora|la|s|Aurora|dawn|aurore|aurora|Morgenröte|aurora|aurora
+benoit|la|s|Benedict|blessed|béni|bendito|gesegnet|abençoado|benedetto
+moise|he|s|Moses|~biblical name whose meaning is debated|~prénom biblique au sens discuté|~nombre bíblico de significado discutido|~biblischer Name, Bedeutung umstritten|~nome bíblico de significado discutido|~nome biblico dal significato discusso
+hamza|ar|s|Hamza|lion|lion|león|Löwe|leão|leone
+mathilde|gem|s|Reconstruction:Proto-Germanic/Mahtihildiz|might and battle|puissance et combat|fuerza y combate|Macht und Kampf|força e combate|forza e battaglia
+athena|grc|s|Athena|~the Greek goddess of wisdom|~la déesse grecque de la sagesse|~la diosa griega de la sabiduría|~die griechische Göttin der Weisheit|~a deusa grega da sabedoria|~la dea greca della saggezza
+ayla|tr|s|Ayla||||||
+nola|ga|s|Fionnghuala|fair shoulder|épaule blanche|hombro blanco|weiße Schulter|ombro branco|spalla bianca
+tara|ga|s|Tara|high place|lieu élevé|lugar elevado|hoher Ort|lugar elevado|luogo elevato
+arabe|ar|s|=||||||
+sheherazade|fa|s|fr:Shéhérazade|child of the city|enfant de la ville|hija de la ciudad|Kind der Stadt|filha da cidade|figlia della città
+zaynab|ar|s|Zaynab|fragrant flower|fleur parfumée|flor fragante|duftende Blume|flor perfumada|fiore profumato
+abdallah|ar|s|Abdullah|servant of God|serviteur de Dieu|siervo de Dios|Diener Gottes|servo de Deus|servo di Dio
+abraham|he|p|Abraham|exalted father|père élevé|padre excelso|erhabener Vater|pai elevado|padre eccelso
+chelsea|en|s|Chelsea|~London district, “chalk landing place”|~quartier de Londres, « débarcadère de craie »|~barrio de Londres, «embarcadero de tiza»|~Londoner Stadtteil, „Kreide-Landeplatz“|~bairro de Londres, “cais de giz”|~quartiere di Londra, «approdo del gesso»
+chanel|fr|s|Chanel|~the surname of designer Coco Chanel|~le nom de la couturière Coco Chanel|~el apellido de la diseñadora Coco Chanel|~der Nachname der Modeschöpferin Coco Chanel|~o sobrenome da estilista Coco Chanel|~il cognome della stilista Coco Chanel
+ina|la|s|Ina|~short form of names ending in -ina|~forme courte des prénoms en -ina|~forma corta de los nombres en -ina|~Kurzform von Namen auf -ina|~forma curta dos nomes em -ina|~forma breve dei nomi in -ina
+garance|fr|s|Garance|madder, a red dye plant|garance, plante au rouge vif|rubia, planta de tinte rojo|Krapp, eine rote Färberpflanze|garança, planta de tinta vermelha|robbia, pianta dal colore rosso
+ahmed|ar|s|Ahmad|praiseworthy|digne de louanges|digno de alabanza|lobenswert|digno de louvor|degno di lode
+king|en|s|king|king|roi|rey|König|rei|re
+mehdi|ar|s|Mehdi|rightly guided|le bien guidé|el bien guiado|der Rechtgeleitete|o bem guiado|il ben guidato
+mona|ga|p|Mona|noble|noble|noble|edel|nobre|nobile
+israel|he|s|Israel|~the name given to Jacob in the Bible|~le nom donné à Jacob dans la Bible|~el nombre dado a Jacob en la Biblia|~der Name Jakobs in der Bibel|~o nome dado a Jacó na Bíblia|~il nome dato a Giacobbe nella Bibbia
+leila|ar|s|ليلى|night|nuit|noche|Nacht|noite|notte
+clementine|la|s|Clementine|merciful|clémente|clemente|barmherzig, mild|clemente|clemente
+gisele|gem|s|Giselle|pledge|gage, promesse|prenda, promesa|Pfand, Unterpfand|penhor, promessa|pegno, promessa
+abel|he|p|Abel|breath|souffle|aliento|Hauch, Atem|sopro|soffio
+achille|grc|s|Achilles|~the Greek hero of the Trojan War|~le héros grec de la guerre de Troie|~el héroe griego de la guerra de Troya|~der griechische Held des Trojanischen Krieges|~o herói grego da guerra de Troia|~l’eroe greco della guerra di Troia
+bianca|it|s|Bianca|white|blanche|blanca|weiß|branca|bianca
+eli|he|s|Eli|ascent|élévation|ascenso|Aufstieg|ascensão|ascesa
+renee|la|s|Renata|reborn|renée|renacida|die Wiedergeborene|renascida|rinata
+isaie|he|s|Isaiah|~a prophet of the Bible|~un prophète de la Bible|~un profeta de la Biblia|~ein Prophet der Bibel|~um profeta da Bíblia|~un profeta della Bibbia
+yassine|ar|s|ياسين|~from the title of a chapter of the Quran|~du titre d’une sourate du Coran|~del título de una sura del Corán|~vom Titel einer Koransure|~do título de uma sura do Alcorão|~dal titolo di una sura del Corano
+bradley|en|s|Bradley|broad woodland|vaste bois|bosque amplio|weiter Wald|bosque amplo|bosco ampio
+remi|la|p|fr:Rémi|oarsman|rameur|remero|Ruderer|remador|rematore
+vito|la|p|Vitus|life|vie|vida|Leben|vida|vita
+rebecca|he|s|Rebecca|captivating|captivante|cautivadora|fesselnd, bezaubernd|cativante|affascinante
+hortense|la|p|Hortense|~from the Latin for “garden”|~du latin « jardin »|~del latín «jardín»|~vom lateinischen Wort für „Garten“|~do latim “jardim”|~dal latino «giardino»
+alyssa|en|s|Alyssa|~20th-century creation|~création du XXe siècle|~creación del siglo XX|~Schöpfung des 20. Jahrhunderts|~criação do século XX|~creazione del Novecento
+tina|la|p|Tina|~short form of names such as Christina or Martina|~forme courte de prénoms comme Christina ou Martina|~forma corta de nombres como Cristina o Martina|~Kurzform von Namen wie Christina oder Martina|~forma curta de nomes como Cristina ou Martina|~forma breve di nomi come Cristina o Martina
+gina|it|p|Gina|~short form of names such as Luigina or Regina|~forme courte de prénoms comme Luigina ou Regina|~forma corta de nombres como Luigina o Regina|~Kurzform von Namen wie Luigina oder Regina|~forma curta de nomes como Luigina ou Regina|~forma breve di nomi come Luigina o Regina
+lina|la|p|Lina|~short form of names such as Angelina or Carolina|~forme courte de prénoms comme Angelina ou Carolina|~forma corta de nombres como Angelina o Carolina|~Kurzform von Namen wie Angelina oder Carolina|~forma curta de nomes como Angelina ou Carolina|~forma breve di nomi come Angelina o Carolina
+ella|en|p|Ella|~short form of Eleanor or Ellen|~forme courte d’Eleanor ou d’Ellen|~forma corta de Eleanor o Ellen|~Kurzform von Eleanor oder Ellen|~forma curta de Eleanor ou Ellen|~forma breve di Eleanor o Ellen
+ellie|en|p|Ellie|~pet form of names such as Eleanor or Ellen|~petit nom d’Eleanor ou d’Ellen, entre autres|~apelativo de nombres como Eleanor o Ellen|~Koseform von Namen wie Eleanor oder Ellen|~apelido de nomes como Eleanor ou Ellen|~vezzeggiativo di nomi come Eleanor o Ellen
+nina|it|p|Nina|~short form of names such as Annina or Giovannina|~forme courte de prénoms comme Annina ou Giovannina|~forma corta de nombres como Annina o Giovannina|~Kurzform von Namen wie Annina oder Giovannina|~forma curta de nomes como Annina ou Giovannina|~forma breve di nomi come Annina o Giovannina
+maya|he|p|Maya|~may come from Maria, among other origins|~viendrait de Maria, entre autres origines|~podría venir de María, entre otros orígenes|~vielleicht von Maria, neben anderen Ursprüngen|~pode vir de Maria, entre outras origens|~forse da Maria, tra altre origini
+sabrina|cel|s|Sabrina|~a legendary princess who gave her name to the River Severn|~une princesse légendaire qui a donné son nom au fleuve Severn|~una princesa legendaria que dio nombre al río Severn|~eine sagenhafte Prinzessin, nach der der Fluss Severn heißt|~uma princesa lendária que deu nome ao rio Severn|~una principessa leggendaria che diede il nome al fiume Severn
+tristan|cel|s|Tristan|riot, tumult|tumulte|tumulto|Aufruhr, Tumult|tumulto|tumulto
+kira|fa|p|Kira|~from Cyrus, or a form of Ciara|~de Cyrus, ou une forme de Ciara|~de Ciro, o una forma de Ciara|~von Cyrus, oder eine Form von Ciara|~de Ciro, ou uma forma de Ciara|~da Ciro, o una forma di Ciara
+francois|la|s|Francis|Frankish|franque|franca|fränkisch|franca|franca

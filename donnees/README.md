@@ -18,6 +18,7 @@
 | `faits/frequences_langues.csv` | niveau de fréquence de chaque prénom dans le pays de référence de chaque langue | calculé, sauf l'Italie, estimée |
 | `base.json` | version compacte pour le jeu ; `cache` = pas proposé en français | vue générée |
 | `langues/*.json` | ce qui change dans les cinq autres langues | vue générée |
+| `origines/*.json` | origine et sens de 480 prénoms, dans les six langues, avec leur source | résumé et traduit du Wiktionary |
 
 Pour corriger une note, modifier `sources/`, puis lancer :
 
@@ -43,6 +44,7 @@ Pour corriger une note, modifier `sources/`, puis lancer :
 - **Italie, Portugal, Brésil** : `latin.txt` est une liste choisie à la main, sans seuil, car l'Italie et le Portugal ne publient pas de fichier complet réutilisable.
 - **Niveau par langue** : naissances des trois dernières années publiées dans un pays de référence, ramenées à la population française, puis rare (moins de 50), peu courant, courant (300) ou très courant (1 500). États-Unis pour l'anglais, Espagne (estimée d'après le nombre d'habitants et leur âge moyen), Munich pour l'allemand, Brésil pour le portugais. Pour l'italien, les niveaux « courant » et « très courant » sont estimés par IA (`frequences_estimees.txt`), les autres viennent de la Suisse italienne.
 - **Orthographe par langue** : `affichage.txt`, tirée des fichiers de naissances puis relue par IA.
+- **Origine et sens** : `sens_prenoms.txt` donne une ligne par sens (langue d'origine, page du Wiktionary, texte en six langues), `origines.txt` y rattache les prénoms. L'origine est la langue la plus ancienne connue du prénom, pas celle où il est donné : Lisa vient de l'hébreu. Pour ajouter un prénom, lire sa page du Wiktionary, puis l'écrire dans `origines.txt`, avec « ? » si le lien n'est que probable. Un prénom sans source reste vide. `faits/prenoms.csv` reprend le tout en français, avec le code de la langue (`he` hébreu, `grc` grec ancien, `gem` germanique...).
 - **Version** : dans `notes.csv`, 1 pour les 369 premiers prénoms, 2 pour l'élargissement du 22/12/2026, 3 pour les 305 prénoms venus de Suisse et du Canada, 5 pour les 974 prénoms des autres pays, 6 pour les 674 suivants, 7 pour les 215 prénoms italiens et portugais.
 - **Autres pays** : fréquence, tendance, « marqué 1970-1999 » et mixité restent calculés sur la France. Seule exception : sous 100 naissances en France depuis 1900, le sexe et la mixité se lisent en Suisse et au Canada, ou à défaut dans les autres pays. La Finlande et l'Espagne comptent des habitants, sans année de naissance. L'Argentine compte aussi les deuxièmes prénoms et ne publie pas le sexe, déduit des autres listes. La Nouvelle-Galles du Sud, la Tchéquie et, depuis 2018, l'Australie-Méridionale ne publient que les 100 premiers prénoms : la part d'un prénom y est rapportée à une couverture estimée (`COUVERTURE` dans `construire.py`). Les zones ne s'additionnent pas : la Suisse compte des habitants, le Canada des naissances.
 - **Inconnu** : un prénom ou une année absents d'un fichier sont sous le seuil de publication, donc laissés vides et non mis à zéro. Au Québec, `<5` veut dire de 1 à 4.
@@ -51,7 +53,7 @@ Pour corriger une note, modifier `sources/`, puis lancer :
 ## Limites
 
 - Les notes estimées n'ont pas encore été comparées à des notes humaines.
-- `origine` est vide : aucune étymologie n'est inscrite sans source.
+- `origine` n'est remplie que pour 480 prénoms, les plus montrés dans le jeu : aucune étymologie n'est inscrite sans source. Résumés et traductions faits par IA, sans relecture humaine.
 - Effectifs INSEE arrondis au multiple de 5 ; les prénoms très rares sont incomplets.
 - Les fichiers canadiens n'ont pas d'accents. Le total canadien contient des valeurs tirées au hasard de 1 à 4 pour les petits effectifs du Québec. L'année 2025 y est provisoire.
 - États-Unis jusqu'en 2017, Chili jusqu'en 2021, Suède jusqu'en 2022, Espagne au 1er janvier 2022 : éditions les plus récentes accessibles. L'Allemagne se limite à la ville de Munich, qui ne représente pas le pays.
