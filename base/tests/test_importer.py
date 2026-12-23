@@ -113,13 +113,12 @@ class TestImport(unittest.TestCase):
         self.assertEqual(self.un("SELECT note FROM notes WHERE prenom = 'Gaspard' AND attribut = 'ret'"), 1)
 
     def test_retirer_un_prenom_garde_les_parties(self):
-        self.db.execute("INSERT INTO parties (id, langue, pays, sexe_cherche, version_moteur, version_base) VALUES ('p', 'fr', 'FR', 'm', '1', '1')")
-        self.db.execute("INSERT INTO affichages (partie, liste, position, prenom, reaction) VALUES ('p', 1, 1, 'Gaspard', 'aime')")
+        self.db.execute("INSERT INTO parties (id, envoi, langue, pays, genre, version_moteur, version_base, contenu) VALUES ('p', 1, 'fr', 'FR', 'm', '1', '1', '{\"reactions\":{\"Gaspard\":\"o\"}}')")
         self.remplacer_prenom("Gaspard", None)
         self.importer()
         for t in ("prenoms", "graphies", "naissances", "habitants", "usages", "notes"):
             self.assertEqual(self.un(f"SELECT count(*) FROM {t} WHERE prenom = 'Gaspard'"), 0, t)
-        self.assertEqual(self.un("SELECT count(*) FROM affichages"), 1)
+        self.assertEqual(self.un("SELECT count(*) FROM parties, json_each(contenu, '$.reactions') WHERE key = 'Gaspard'"), 1)
 
     def test_changer_un_accent(self):
         self.remplacer_prenom("Gaspard", "Gáspard")

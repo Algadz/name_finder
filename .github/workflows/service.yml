@@ -1,0 +1,44 @@
+name: Service
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: [service/**, jeu/moteur.js, base/migrations/**, wrangler.jsonc, package-lock.json, .github/workflows/service.yml, .github/actions/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: service-${{ github.ref }}
+
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node --test service/tests/*.test.js
+
+  publier:
+    needs: tester
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.TOKENNAMEFINDER }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/cloudflare
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Mettre à jour les tables
+        run: npx wrangler d1 migrations apply name-finder --remote
+      - name: Publier le service
+        run: npx wrangler deploy

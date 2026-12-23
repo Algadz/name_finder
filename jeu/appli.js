@@ -1,5 +1,6 @@
 import { creerMoteur, adapter, plusieursReponses, QUESTIONS, LIBELLES } from './moteur.js';
 import { emballer, deballer, retenir } from './sauvegarde.js';
+import { envoyerPartie } from './envoi.js';
 import { T } from './textes.js';
 
 const $ = id => document.getElementById(id);
@@ -7,7 +8,7 @@ const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
 const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
-let moteur, attributs, s = null;
+let moteur, attributs, versionBase, s = null;
 let ecran = 'accueil'; // accueil, question, prenom, conseil, finale, fini
 let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
 let ouvert = null;     // prénom déplié dans le carnet
@@ -258,8 +259,16 @@ function suivre() {
     ecran = s.liste.length ? 'prenom' : 'fini';
   }
   garder();
+  envoyerPartie(s, moteur.prenoms, versionBase);
   afficher();
 }
+
+// Quitter la page, ou juste changer d'appli sur un téléphone : le dernier moment sûr pour enregistrer.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden' || !moteur || !s) return;
+  envoyerPartie(s, moteur.prenoms, versionBase, true);
+  garder();
+});
 
 $('retour').onclick = () => history.back();
 addEventListener('popstate', e => {
@@ -268,7 +277,9 @@ addEventListener('popstate', e => {
   if (n === pile.length) return;
   $('carnet').close();
   ouvert = null;
+  const { id, envoi } = s;
   while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
+  if (s?.id === id) s.envoi = envoi; // le numéro d'envoi ne recule jamais
   // Revenir à l'accueil ne perd pas la partie.
   if (ecran === 'accueil') s = relire() ?? s;
   else garder();
@@ -331,6 +342,7 @@ $('formulaire').onsubmit = e => {
       fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
       recents: memoire(),
     });
+    s.id = crypto.randomUUID(); // tiré à chaque partie : rien ne relie deux parties
   });
 };
 
@@ -349,6 +361,7 @@ try {
   ]);
   moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)));
   attributs = base.attributs;
+  versionBase = base.version;
   s = relire();
   accueil();
   $('commencer').disabled = false;
