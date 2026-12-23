@@ -5,9 +5,6 @@ import francais from './langues/fr.js';
 // À augmenter quand une même réponse ne produit plus les mêmes effets : enregistré avec chaque partie.
 export const MOTEUR = 1;
 
-// À augmenter quand une même réponse ne produit plus les mêmes effets : enregistré avec chaque partie.
-export const MOTEUR = 1;
-
 const ORIGINES = ['F', 'A', 'N', 'M', 'C', 'S', 'R', 'H'];
 const SON = ['lon', 'dou', 'voy'];
 const STYLE = ['ret', 'mar', 'cla', 'mod', 'boh', 'chi', 'dec', 'rom'];
