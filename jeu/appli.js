@@ -1,6 +1,6 @@
 import { creerMoteur, adapter, plusieursReponses } from './moteur.js';
 import { emballer, deballer, retenir } from './sauvegarde.js';
-import { envoyerPartie } from './envoi.js';
+import { envoyerPartie, chargerAppris } from './envoi.js';
 import { LANGUE, T, traduirePage } from './langue.js';
 
 const $ = id => document.getElementById(id);
@@ -362,11 +362,12 @@ document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML(
 // Après un rechargement, la pile est vide : on remonte à l'entrée de l'accueil.
 if (history.state?.n) history.go(-history.state.n);
 try {
-  const [base, liens] = await Promise.all([
+  const [base, liens, appris] = await Promise.all([
     charger('../donnees/base.json').then(r => r.json()),
     charger('../donnees/notes/liens.csv').then(r => r.text()),
+    chargerAppris(LANGUE),
   ]);
-  moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)), T);
+  moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)), T, appris);
   attributs = base.attributs;
   versionBase = base.version;
   s = relire();

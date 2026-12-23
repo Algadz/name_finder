@@ -11,6 +11,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `sauvegarde.js` | partie gardée dans le navigateur et questions déjà posées, retrouvée même quand la base s'agrandit |
 | `moteur.js` | réserve de questions par thème, duels et trios, choix des questions, apprentissage des goûts, classement, étape finale |
 | `envoi.js` | enregistrement anonyme de la partie, vers [`../service/`](../service/README.md) |
+| `apprentissage.js` | ce que les parties enregistrées apprennent au moteur |
 | `tests/` | tests du moteur |
 
 ## Ajouter ou corriger un texte
