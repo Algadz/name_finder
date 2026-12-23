@@ -1,6 +1,6 @@
-import { creerMoteur, adapter, plusieursReponses, QUESTIONS, LIBELLES } from './moteur.js';
+import { creerMoteur, adapter, plusieursReponses } from './moteur.js';
 import { emballer, deballer, retenir } from './sauvegarde.js';
-import { T } from './textes.js';
+import { LANGUE, T, traduirePage } from './langue.js';
 
 const $ = id => document.getElementById(id);
 const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
@@ -93,9 +93,9 @@ function question() {
     bas = q.t === 'R' ? `<h3 style="text-align:center">${T.reaction}</h3>${avis([0, 1, 2], 'i')}`
       : raisonsPresque(moteur.nuances(q.a).map(([, mot], i) => [i, mot]), 'i', moteur.nuances(q.a).length);
   } else {
-    const [, titre, choix] = QUESTIONS.find(z => z[0] === q.k), plusieurs = plusieursReponses(q.k), dernier = choix.length - 1;
+    const [titre, choix] = T.questions[q.k], plusieurs = plusieursReponses(q.k), dernier = choix.length - 1;
     haut = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? `<p>${T.plusieurs}</p>` : `<small>${places()}</small>`}`;
-    const textes = choix.map(a => adapter(a[0], s.o.genre));
+    const textes = choix.map(t => adapter(t, s.o.genre, T.journal.ou));
     bas = `<div class="choix ${plusieurs ? 'deux' : textes.some(t => t.length > 24) ? 'long' : ''}">${textes.map((t, i) => (plusieurs && i < dernier
       ? `<button data-multi="${i}" aria-pressed="false">${t}</button>` : bouton(t, i))).join('')}</div>${plusieurs ? `<button class="principal" id="valider" disabled>${T.valider}</button>` : ''}`;
   }
@@ -117,7 +117,7 @@ const courant = () => s.liste.find(a => !s.reactions[a.i]);
 
 function faits(i) {
   const p = moteur.prenoms[i];
-  return [T.parAn(p.moyenne_2023_2025), ...(p.ailleurs ? [T.ailleurs(p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
+  return [T.parAn(p.moyenne_2023_2025), ...(p.ailleurs ? [T.ailleurs(T.lieux[p.ailleurs] ?? p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
 }
 const avecNom = i => (s.o.famille ? `<strong>${echapper(`${nom(i)} ${s.o.famille}`)}</strong>` : '');
 function pourquoi(i) {
@@ -177,17 +177,19 @@ ${presque.length ? `<h3>${T.presqueTitre}</h3><p>${T.presqueTexte}</p>${detail(p
   $('carnet').innerHTML = html;
 }
 
-const texteBilan = () => `Le jeu des prénoms, bilan
-Recherche : ${{ f: 'fille', m: 'garçon', a: 'peu importe' }[s.o.genre]}${s.o.anglais ? ', anglais' : ''}${s.o.allemand ? ', allemand' : ''}
-Déjà en tête : ${s.o.enTete || 'aucun'}
-Coups de cœur : ${s.favoris.map(nom).join(', ') || 'aucun'}
-Listes vues : ${s.tour}${s.finalistes ? `\nFinalistes : ${s.finalistes.map(nom).join(', ')}` : ''}
-
-Réactions
-${Object.entries(s.reactions).map(([i, r]) => `${nom(i)} : ${LIBELLES[r]}`).join('\n') || 'aucune'}
-
-Réponses
-${s.journal.join('\n')}`;
+function texteBilan() {
+  const b = T.resume, ligne = (nom, valeur) => `${nom}${b.separateur}${valeur}`, liste = l => l.map(nom).join(', ') || b.aucun;
+  return [
+    b.titre,
+    ligne(b.recherche, [b[s.o.genre], ...(s.o.anglais ? [b.anglais] : []), ...(s.o.allemand ? [b.allemand] : [])].join(', ')),
+    ligne(b.enTete, s.o.enTete || b.aucun),
+    ligne(b.favoris, liste(s.favoris)),
+    ligne(b.listes, s.tour),
+    ...(s.finalistes ? [ligne(b.finalistes, liste(s.finalistes))] : []),
+    '', b.reactions, ...Object.entries(s.reactions).map(([i, r]) => ligne(nom(i), T.reactions[r])),
+    '', b.reponses, ...s.journal,
+  ].join('\n');
+}
 
 async function copier(texte, fait, b) {
   try {
@@ -325,6 +327,7 @@ $('formulaire').onsubmit = e => {
   faire(() => {
     coince = false;
     s = moteur.nouvellePartie({
+      langue: LANGUE,
       genre: document.querySelector('[name=genre]:checked').value,
       anglais: $('anglais').checked, allemand: $('allemand').checked,
       famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
@@ -339,6 +342,10 @@ async function charger(chemin) {
   if (!r.ok) throw new Error(`${chemin} : ${r.status}`);
   return r;
 }
+traduirePage($('langue'));
+// Jouer en anglais ou en allemand : le prénom doit d'abord bien se dire dans cette langue. Le joueur peut décocher.
+$('anglais').checked = LANGUE === 'en';
+$('allemand').checked = LANGUE === 'de';
 document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML('afterbegin', COL));
 // Après un rechargement, la pile est vide : on remonte à l'entrée de l'accueil.
 if (history.state?.n) history.go(-history.state.n);
@@ -347,7 +354,7 @@ try {
     charger('../donnees/base.json').then(r => r.json()),
     charger('../donnees/notes/liens.csv').then(r => r.text()),
   ]);
-  moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)));
+  moteur = creerMoteur(base, liens.trim().split('\n').slice(1).map(l => l.split(',', 2)), T);
   attributs = base.attributs;
   s = relire();
   accueil();

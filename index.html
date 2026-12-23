@@ -10,8 +10,10 @@
 <link rel="icon" href="jeu/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
-<link rel="stylesheet" href="jeu/style.css?v=2">
-<script type="module" src="jeu/appli.js?v=2"></script>
+<link rel="stylesheet" href="jeu/style.css?v=3">
+<script type="module" src="jeu/appli.js?v=3"></script>
+<!-- La page reste cachée le temps de choisir la langue, 3 secondes au plus. -->
+<script>document.documentElement.classList.add('attente');setTimeout(()=>document.documentElement.classList.remove('attente'),3000)</script>
 </head>
 <body>
 <main id="accueil">
@@ -24,60 +26,61 @@
     <div class="tissu" data-tissu="5"><span class="etiquette">Céleste</span></div>
   </div>
   <div class="entree">
-    <h1>Le prénom que vous n’aviez pas en tête</h1>
-    <p>15 questions sur vos goûts, puis des prénoms à découvrir un par un.</p>
+    <label class="langue"><span data-t="langue">Langue</span><select id="langue"></select></label>
+    <h1 data-t="titre">Le prénom que vous n’aviez pas en tête</h1>
+    <p data-t="intro">15 questions sur vos goûts, puis des prénoms à découvrir un par un.</p>
     <div id="encours" hidden>
-      <button class="principal" id="reprendre">Reprendre ma partie</button>
+      <button class="principal" id="reprendre" data-t="reprendre">Reprendre ma partie</button>
       <p id="encours-texte"></p>
-      <button class="lien" id="recommencer" aria-expanded="false" aria-controls="formulaire">Commencer une nouvelle partie</button>
+      <button class="lien" id="recommencer" data-t="recommencer" aria-expanded="false" aria-controls="formulaire">Commencer une nouvelle partie</button>
     </div>
     <form id="formulaire">
-      <fieldset><legend>Vous cherchez un prénom</legend><div class="genres">
-        <label class="puce"><input type="radio" name="genre" value="f"><span>de fille</span></label>
-        <label class="puce"><input type="radio" name="genre" value="m"><span>de garçon</span></label>
-        <label class="puce"><input type="radio" name="genre" value="a" checked><span>les deux</span></label>
+      <fieldset><legend data-t="cherche">Vous cherchez un prénom</legend><div class="genres">
+        <label class="puce"><input type="radio" name="genre" value="f"><span data-t="fille">de fille</span></label>
+        <label class="puce"><input type="radio" name="genre" value="m"><span data-t="garcon">de garçon</span></label>
+        <label class="puce"><input type="radio" name="genre" value="a" checked><span data-t="lesDeux">les deux</span></label>
       </div></fieldset>
       <details id="precisions">
-        <summary>Préciser votre recherche <small>nom de famille, frères et sœurs, langues</small></summary>
+        <summary><span data-t="preciser">Préciser votre recherche</span> <small data-t="preciserDetail">nom de famille, frères et sœurs, langues</small></summary>
         <div class="precisions">
-          <div><label class="intitule" for="famille">Nom de famille</label>
+          <div><label class="intitule" for="famille" data-t="famille">Nom de famille</label>
             <input class="champ" id="famille" autocomplete="off">
-            <small>Pour éviter les enchaînements malheureux. Il reste dans votre navigateur.</small></div>
-          <div><label class="intitule" for="fratrie">Prénoms des frères et sœurs</label>
+            <small data-t="familleAide">Pour éviter les enchaînements malheureux. Il reste dans votre navigateur.</small></div>
+          <div><label class="intitule" for="fratrie" data-t="fratrie">Prénoms des frères et sœurs</label>
             <input class="champ" id="fratrie" autocomplete="off">
-            <small>Pour rester dans le même esprit. Ils restent dans votre navigateur.</small></div>
-          <div><label class="intitule" for="en-tete">Prénoms déjà en tête</label>
+            <small data-t="fratrieAide">Pour rester dans le même esprit. Ils restent dans votre navigateur.</small></div>
+          <div><label class="intitule" for="en-tete" data-t="enTete">Prénoms déjà en tête</label>
             <input class="champ" id="en-tete" autocomplete="off" placeholder="Jules, Alice">
-            <small>Ils orientent le jeu et ne vous seront pas reproposés.</small></div>
-          <div><label class="intitule" for="eviter">Prénoms à éviter</label>
+            <small data-t="enTeteAide">Ils orientent le jeu et ne vous seront pas reproposés.</small></div>
+          <div><label class="intitule" for="eviter" data-t="eviter">Prénoms à éviter</label>
             <input class="champ" id="eviter" autocomplete="off"></div>
-          <fieldset><legend>Il doit bien se prononcer aussi</legend><div class="genres">
-            <label class="puce"><input type="checkbox" id="anglais"><span>en anglais</span></label>
-            <label class="puce"><input type="checkbox" id="allemand"><span>en allemand</span></label>
+          <fieldset><legend data-t="prononcer">Il doit bien se prononcer aussi</legend><div class="genres">
+            <label class="puce"><input type="checkbox" id="anglais"><span data-t="anglais">en anglais</span></label>
+            <label class="puce"><input type="checkbox" id="allemand"><span data-t="allemand">en allemand</span></label>
           </div></fieldset>
         </div>
       </details>
-      <div class="depart"><button class="principal" id="commencer" disabled>Chargement…</button></div>
-      <p id="erreur" role="alert" hidden>Les prénoms n’ont pas pu être chargés. Vérifiez votre connexion, puis rechargez la page.</p>
+      <div class="depart"><button class="principal" id="commencer" data-t="chargement" disabled>Chargement…</button></div>
+      <p id="erreur" data-t="erreur" role="alert" hidden>Les prénoms n’ont pas pu être chargés. Vérifiez votre connexion, puis rechargez la page.</p>
     </form>
-    <details class="sources"><summary>D’où viennent les chiffres</summary>
-      <p>Naissances en France : INSEE, Fichier des prénoms, édition 2025. Suisse : Office fédéral de la statistique, STATPOP 2025. Canada : adapté de Statistique Canada, tableau 17-10-0147-01, 2026 ; cela ne constitue pas une approbation de ce produit par Statistique Canada. Québec : Retraite Québec, Banque de prénoms, licence CC BY 4.0, données regroupées. Autres pays, données regroupées par orthographe : États-Unis, Social Security Administration (CC0) ; Royaume-Uni, ONS, National Records of Scotland et NISRA (Open Government Licence 3.0) ; Irlande, CSO ; Autriche, Statistik Austria ; Argentine, RENAPER, sexe déduit ; Tchéquie, ČSÚ, données adaptées ; Norvège, SSB ; Suède, SCB ; Finlande, DVV ; Espagne, INE (CC BY 4.0) ; Australie, NSW Registry of Births, Deaths and Marriages et Government of South Australia (CC BY 3.0 AU) ; Munich, Landeshauptstadt München (dl-de/by-2-0) ; Pologne, registre PESEL (CC0) ; Chili, Registro Civil, paquet guaguas (CC0). <a href="https://github.com/Algadz/name_finder/blob/main/donnees/sources/README.md">Liens et licences</a>. Le style et le son de chaque prénom sont des estimations.</p></details>
+    <details class="sources"><summary data-t="sources">D’où viennent les chiffres</summary>
+      <p><span data-t="sourcesTexte">Naissances en France : INSEE, Fichier des prénoms, édition 2025. Suisse : Office fédéral de la statistique, STATPOP 2025. Canada : adapté de Statistique Canada, tableau 17-10-0147-01, 2026 ; cela ne constitue pas une approbation de ce produit par Statistique Canada. Québec : Retraite Québec, Banque de prénoms, licence CC BY 4.0, données regroupées. Autres pays, données regroupées par orthographe : États-Unis, Social Security Administration (CC0) ; Royaume-Uni, ONS, National Records of Scotland et NISRA (Open Government Licence 3.0) ; Irlande, CSO ; Autriche, Statistik Austria ; Argentine, RENAPER, sexe déduit ; Tchéquie, ČSÚ, données adaptées ; Norvège, SSB ; Suède, SCB ; Finlande, DVV ; Espagne, INE (CC BY 4.0) ; Australie, NSW Registry of Births, Deaths and Marriages et Government of South Australia (CC BY 3.0 AU) ; Munich, Landeshauptstadt München (dl-de/by-2-0) ; Pologne, registre PESEL (CC0) ; Chili, Registro Civil, paquet guaguas (CC0).</span> <a href="https://github.com/Algadz/name_finder/blob/main/donnees/sources/README.md" data-t="sourcesLien">Liens et licences</a>. <span data-t="sourcesFin">Le style et le son de chaque prénom sont des estimations.</span></p></details>
   </div>
 </main>
 
 <div id="jeu" hidden>
   <main id="plateau">
     <header class="barre">
-      <button class="lien" id="retour">Retour</button>
+      <button class="lien" id="retour" data-t="retour">Retour</button>
       <div id="couture" role="img"></div>
       <button id="ouvrir-carnet"></button>
     </header>
     <div id="scene"></div>
   </main>
-  <aside id="cote" aria-label="Mes coups de cœur"></aside>
+  <aside id="cote" data-t-label="favoris" aria-label="Mes coups de cœur"></aside>
 </div>
 
-<dialog id="carnet" aria-label="Mes coups de cœur"></dialog>
+<dialog id="carnet" data-t-label="favoris" aria-label="Mes coups de cœur"></dialog>
 <p id="annonce" role="status"></p>
 </body>
 </html>
