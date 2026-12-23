@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import service from '../index.js';
 
 const ORIGINE = 'https://algadz.github.io', code = 'c'.repeat(16), [A, B, C] = ['a', 'b', 'c'].map(x => x.repeat(22));
-const contenu = (plus = {}) => ({ gouts: { ret: .4, F: -.2 }, plafond: null, rare: false, langues: ['en'], aimes: ['Alma'], presque: [], non: ['Emma'], vetos: [], finale: null, ...plus });
+const contenu = (plus = {}) => ({ gouts: { ret: .4, F: -.2 }, plafond: null, rare: false, langues: ['en'], aimes: ['Alma'], non: ['Emma'], vetos: [], finale: null, ...plus });
 
 function salon() {
   const db = new DatabaseSync(':memory:'), dossier = new URL('../../base/migrations/', import.meta.url);

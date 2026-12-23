@@ -4,7 +4,7 @@
 //   code, cle  tirés au hasard par le jeu. Le code est dans le lien d'invitation, la clé ne quitte pas le téléphone.
 //   place      'a' = a créé le salon, 'b' = invité
 //   envoi      numéro de l'envoi, absent pour une simple lecture. Un ancien envoi ne remplace pas un plus récent.
-//   contenu    { gouts, plafond, rare, langues, aimes, presque, non, vetos, finale }, null tant que le parent joue encore
+//   contenu    { gouts, plafond, rare, langues, aimes, non, vetos, finale }, null tant que le parent joue encore
 //
 // Le nom de famille, la fratrie et les prénoms à éviter restent dans le lien : ils ne passent jamais par ici.
 import { exiger, texte, nom, rang, liste } from './formes.js';
@@ -24,7 +24,7 @@ function lireContenu(c) {
     plafond: c.plafond === null ? null : rang(c.plafond, 1e6),
     rare: c.rare === true,
     langues: liste(c.langues, 5, l => texte(l, LANGUE)),
-    aimes: liste(c.aimes, 2000, nom), presque: liste(c.presque, 4000, nom), non: liste(c.non, 4000, nom),
+    aimes: liste(c.aimes, 2000, nom), non: liste(c.non, 4000, nom),
     vetos: liste(c.vetos, VETOS, nom),
     // Duels à deux : numéro de la manche, prénoms en jeu, classement de ce parent (vide tant qu'il joue), et combien il en garde.
     finale: f === null ? null : { n: rang(f.n, 1000), enJeu: liste(f.enJeu, 2000, nom), ordre: liste(f.ordre, 2000, nom), gardes: rang(f.gardes, 5) },
