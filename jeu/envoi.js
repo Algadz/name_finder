@@ -22,6 +22,15 @@ export function resumer(s, prenoms, versionBase) {
   };
 }
 
+/** Ce que le jeu a appris des autres parties. Jamais bloquant : sans réponse rapide, on joue avec les notes de départ. */
+export async function chargerAppris(langue = 'fr') {
+  if (!actif()) return {};
+  try {
+    const r = await fetch(`${SERVICE}/appris?langue=${langue}`, { signal: AbortSignal.timeout(2000), credentials: 'omit' });
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
+
 let dernier = '', actions = 0;
 /** À appeler après chaque action. fermeture : la page est peut-être en train de disparaître. */
 export function envoyerPartie(s, prenoms, versionBase, fermeture = false) {
