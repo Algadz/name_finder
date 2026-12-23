@@ -12,6 +12,9 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `moteur.js` | réserve de questions par thème, duels et trios, choix des questions, apprentissage des goûts, classement, étape finale |
 | `envoi.js` | enregistrement anonyme de la partie, vers [`../service/`](../service/README.md) |
 | `apprentissage.js` | ce que les parties enregistrées apprennent au moteur |
+| `duo.js` | mode à deux : accords, prénoms pour les deux, analyse, vétos, duels communs, lien d'invitation |
+| `duo-ecran.js` | mode à deux : écrans |
+| `salon.js` | mode à deux : échanges avec l'autre téléphone, par [`../service/duo.js`](../service/duo.js) |
 | `tests/` | tests du moteur |
 
 ## Ajouter ou corriger un texte

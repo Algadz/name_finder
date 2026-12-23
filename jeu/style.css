@@ -96,10 +96,24 @@ dialog::backdrop{background:#1a050acc}
 #annonce{left:calc(50% - 170px)}
 #accueil{grid-template:1fr/1fr 1fr}.penderie{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}.penderie .etiquette{font-size:clamp(26px,2.8vw,42px)}
 #jeu{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100dvh}
-#cote{display:block;background:var(--panneau);border-left:2px dashed var(--fil);overflow:auto}#ouvrir-carnet,#cote .fermer{display:none}
+#jeu:has(.duo){height:auto}#cote{position:sticky;top:0;height:100dvh;display:block;background:var(--panneau);border-left:2px dashed var(--fil);overflow:auto}#ouvrir-carnet,#cote .fermer{display:none}
 .grand{font-size:min(92px,calc(54vw / (var(--l) * .62 + 1.6)))}
 .noms{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px;width:min(860px,60vw)}.noms .etiquette{width:100%;padding-block:1.1em;font-size:clamp(24px,3vw,44px)}.noms.t .etiquette{font-size:clamp(20px,2.3vw,34px)}
 .choix:not(.deux){grid-auto-flow:column;grid-auto-columns:1fr}.choix.long{grid-auto-flow:row}
 .panneau{padding-block:26px}.panneau>*{max-width:680px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* À deux */
+#plateau:has(.duo){height:auto;min-height:100dvh}
+.duo{flex:1;align-content:start;gap:20px;padding-top:26px}.duo section{display:grid;gap:12px}.duo section>.rangee{padding-block:4px}
+.etapes,.reglages,.mots{margin:0;padding:0;display:grid;gap:12px}.etapes{padding-left:1.3em}.etapes ::marker{font-weight:700;color:var(--accent)}
+.reglages,.mots{list-style:none}.reglages{gap:6px}
+.mots{display:flex;flex-wrap:wrap;gap:8px}.mots li{background:var(--doux);border-radius:99px;padding:6px 14px;font-weight:600}
+.duo table{width:100%;border-collapse:collapse;table-layout:fixed}.duo caption{text-align:start;padding-bottom:8px}
+.duo th{text-align:start;font-size:14px}.duo th,.duo td{padding:9px 10px 9px 0;border-bottom:2px dashed var(--fil);vertical-align:top}
+.duo .palmares{border-radius:12px;padding-bottom:22px;flex:none}.palmares h3{background:#fffdf8;color:#35101a;padding:5px 12px;border-radius:10px}
+.etat{display:flex;align-items:center;gap:10px;font-weight:600}.etat i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);flex:none}.etat i.joue{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}.etat i.pret{background:var(--accent)}
+.rangee-boutons{display:flex;flex-wrap:wrap;gap:8px}
+#ouvrir-duo{min-height:44px;padding:4px 14px;border-radius:99px;white-space:nowrap}#ouvrir-duo.neuf{background:var(--bouton);color:var(--sur-bouton);border-color:var(--bouton)}
+body:has(.duo) #annonce{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}

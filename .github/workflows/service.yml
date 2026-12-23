@@ -55,5 +55,13 @@ jobs:
           n=$(sql "SELECT count(*) AS n FROM parties WHERE id = '$id' AND json_extract(contenu, '$.reactions.Alma') = 'o'")
           npx wrangler d1 execute name-finder --remote --command "DELETE FROM parties WHERE id = '$id'" > /dev/null
           test "$n" = 1
+          # Un salon d'essai : chacun ne voit l'autre qu'une fois les deux moitiés envoyées.
+          code=essai-publicatio
+          contenu() { echo '{"gouts":{"ret":0.5},"plafond":null,"rare":false,"langues":[],"aimes":["'$1'"],"non":[],"vetos":[],"finale":null}'; }
+          duo() { curl -sSf --retry 5 --retry-all-errors -H 'Origin: https://algadz.github.io' -d "{\"code\":\"$code\",\"place\":\"$1\",\"cle\":\"$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1$1\",\"creer\":true,\"envoi\":1,\"contenu\":$(contenu $2)}" "$service/duo"; }
+          a=$(duo a Alma); b=$(duo b Romy)
+          npx wrangler d1 execute name-finder --remote --command "DELETE FROM duos WHERE code = '$code'" > /dev/null
+          test "$a" = '{"autre":"absent","contenu":null}'
+          test "$(jq -r .contenu.aimes[0] <<< "$b")" = Alma
           curl -sSf -H 'Origin: https://algadz.github.io' -D - "$service/appris?langue=fr" | head -c 1500
           echo "Parties enregistrées : $(sql 'SELECT count(*) AS n FROM parties')"

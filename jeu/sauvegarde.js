@@ -12,11 +12,11 @@ function deplacer(s, f) {
   t.reactions = Object.fromEntries(Object.entries(t.reactions).map(([i, r]) => [f(+i), r]).filter(a => a[0] >= 0));
   t.liste = t.liste && t.liste.map(a => ({ ...a, i: f(a.i) })).filter(a => a.i >= 0);
   if (t.finalistes) t.finalistes = garder(t.finalistes);
-  if (t.finale) {
-    const e = t.finale, paires = l => l.map(garder).filter(p => p.length === 2);
-    t.finale = { ...e, depart: garder(e.depart), restants: garder(e.restants), aJouer: paires(e.aJouer), joues: paires(e.joues),
-      victoires: Object.fromEntries(Object.entries(e.victoires).map(([i, v]) => [f(+i), v]).filter(a => a[0] >= 0)) };
-  }
+  const paires = l => l.map(garder).filter(p => p.length === 2);
+  const duels = e => e && ({ ...e, depart: garder(e.depart), restants: garder(e.restants), aJouer: paires(e.aJouer), joues: paires(e.joues),
+    victoires: Object.fromEntries(Object.entries(e.victoires).map(([i, v]) => [f(+i), v]).filter(a => a[0] >= 0)) });
+  t.finale = duels(t.finale);
+  if (t.duo?.finale) t.duo.finale.etat = duels(t.duo.finale.etat); // le reste du mode à deux est déjà gardé par noms
   t.question = null; // tirée de nouveau
   return t;
 }

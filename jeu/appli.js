@@ -3,6 +3,9 @@ import { adapterBase, fichierLangue } from './base-langue.js';
 import { emballer, deballer, retenir } from './sauvegarde.js';
 import { envoyerPartie, chargerAppris } from './envoi.js';
 import { LANGUE, T, traduirePage } from './langue.js';
+import { creerDuo, nouveauDuo, lireInvitation } from './duo.js';
+import { salon, rejoindreSalon, remettreSalon, quitterSalon, echanger } from './salon.js';
+import { creerEcranDuo } from './duo-ecran.js';
 
 const $ = id => document.getElementById(id);
 const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
@@ -10,7 +13,8 @@ const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
 let moteur, attributs, versionBase, s = null;
-let ecran = 'accueil'; // accueil, question, prenom, conseil, finale, fini
+let ecranDuo, invite = null; // invite : invitation à jouer à deux, lue dans l'adresse
+let ecran = 'accueil'; // accueil, question, prenom, conseil, finale, fini, et pour le mode à deux : invitation, duo, duo-prenom, duo-duels
 let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
 let ouvert = null;     // prénom déplié dans le carnet
 let affiche = 0;
@@ -64,17 +68,43 @@ function afficher() {
   else if (ecran === 'prenom') prenom();
   else if (ecran === 'conseil') conseil();
   else if (ecran === 'finale') finale();
-  else fini();
+  else if (ecran === 'fini') fini();
+  else aDeux();
   carnet();
+  barre();
   scrollTo(0, 0);
   $('scene').querySelector('h2')?.focus({ preventScroll: true });
+}
+
+const surDuo = () => ecran === 'invitation' || ecran.startsWith('duo');
+function aDeux() {
+  const { page, haut, panneau } = ecranDuo.rendre(ecran, invite);
+  $('scene').innerHTML = page ? `<div class="panneau duo">${page}</div>` : `${haut}<div class="panneau">${panneau}</div>`;
+}
+/** Le bouton « À deux » reste à portée pendant toute la partie, une fois l'invitation envoyée. */
+function barre() {
+  $('retour').hidden = ecran === 'invitation';
+  $('ouvrir-carnet').hidden = !s;
+  $('ouvrir-duo').hidden = !salon || !s?.duo || surDuo();
+  $('ouvrir-duo').classList.toggle('neuf', ecranDuo.nouveau());
+}
+/** Des nouvelles de l'autre téléphone, ou un détail à déplier : même écran, sans remonter en haut ni perdre le focus. */
+function rafraichir() {
+  if (ecran === 'accueil') return accueil();
+  barre();
+  if (ecran !== 'duo') return;
+  const actif = document.activeElement?.closest('#scene [data-duo]')?.dataset;
+  aDeux();
+  if (actif) $('scene').querySelector(`[data-duo="${actif.duo}"]${actif.n ? `[data-n="${actif.n}"]` : ''}`)?.focus({ preventScroll: true });
 }
 
 function accueil() {
   $('encours').hidden = !s;
   $('formulaire').hidden = !!s;
   $('recommencer').setAttribute('aria-expanded', !s);
-  if (s) $('encours-texte').textContent = T.enCours(s.favoris.length);
+  $('reprendre-duo').hidden = !salon || !s?.duo;
+  $('reprendre-duo').textContent = T.duo.titre;
+  if (s) $('encours-texte').textContent = `${T.enCours(s.favoris.length)}${salon && s.duo ? ` ${T.duo.quitte}` : ''}`;
 }
 
 function question() {
@@ -153,7 +183,7 @@ function finale() {
   }
   couture(1, 1, T.finalistes);
   $('scene').innerHTML = `<div class="haut tissu palmares" ${tissu(4)}>${COL}<h2 tabindex="-1">${T.finalistes}</h2>${moteur.finalistes(s).map(i => etiquette(i, 'entre')).join('')}</div>
-<div class="panneau"><div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+<div class="panneau"><div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
 }
 
 function fini() {
@@ -164,6 +194,7 @@ function fini() {
 // ---------- Carnet : un panneau à droite sur ordinateur, une feuille sur téléphone
 
 function carnet() {
+  if (!s) { $('cote').innerHTML = $('carnet').innerHTML = ''; return; }
   const n = s.favoris.length, presque = Object.keys(s.reactions).map(Number).filter(i => !['o', 'n'].includes(s.reactions[i]));
   $('ouvrir-carnet').innerHTML = `${COEUR}${n}`;
   $('ouvrir-carnet').setAttribute('aria-label', T.carnetBouton(n));
@@ -174,7 +205,7 @@ function carnet() {
 ${n ? '' : `<p>${T.vide}</p>`}${moteur.finalePossible(s) && !s.finale ? `<button class="principal" data-departager>${T.departager}</button>` : ''}
 ${finalistes.length ? `<h3>${T.finalistes}</h3>${detail(finalistes)}${rangee(finalistes)}${autres.length ? `<h3>${T.autres}</h3>` : ''}` : ''}${detail(autres)}${rangee(autres)}
 ${presque.length ? `<h3>${T.presqueTitre}</h3><p>${T.presqueTexte}</p>${detail(presque)}${rangee(presque)}` : ''}
-<div class="actions">${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+<div class="actions">${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}${surDuo() ? '' : `<button data-duo="ouvrir">${T.duo.jouer}</button>`}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
   $('cote').innerHTML = html;
   $('carnet').innerHTML = html;
 }
@@ -199,6 +230,7 @@ async function copier(texte, fait, b) {
     b.textContent = fait;
   } catch {
     const zone = b.closest('.pages, .panneau').querySelector('textarea');
+    if (!zone) return annoncer(texte);
     zone.hidden = false;
     zone.value = texte;
     zone.select();
@@ -215,16 +247,19 @@ function surCarnet(e) {
   if (e.target === $('carnet') || b?.matches('[data-fermer]')) return $('carnet').close();
   if (!b) return;
   const d = b.dataset;
-  if (d.voir) {
+  if (d.duo) {
+    $('carnet').close();
+    ouvrirDuo();
+  } else if (d.voir) {
     ouvert = ouvert === +d.voir ? null : +d.voir;
     carnet();
   } else if (d.basculer) {
     const i = +d.basculer, retirer = s.reactions[i] === 'o';
     faire(() => {
-      moteur.reagir(s, i, retirer ? 'p' : 'o');
-      s.refuses = s.refuses.filter(q => q !== i);
-      if (retirer) s.refuses.push(i);
-    });
+      if (!retirer) return aimer(i);
+      moteur.reagir(s, i, 'p');
+      if (!s.refuses.includes(i)) s.refuses.push(i);
+    }, ecran === 'duo' ? 'duo' : undefined);
   } else if ('departager' in d) {
     $('carnet').close();
     faire(() => moteur.demarrerFinale(s));
@@ -236,17 +271,27 @@ $('ouvrir-carnet').onclick = () => { ouvert = null; carnet(); $('carnet').showMo
 
 // ---------- Déroulement
 
-/** Toute action du jeu passe ici : elle peut être annulée par « Retour », à l'écran ou sur le téléphone. */
-function faire(action) {
+/** Repêche un prénom : il devient un coup de cœur. */
+function aimer(i) {
+  moteur.reagir(s, i, 'o');
+  s.refuses = s.refuses.filter(q => q !== i);
+}
+
+/**
+ * Toute action du jeu passe ici : elle peut être annulée par « Retour », à l'écran ou sur le téléphone.
+ * vue : écran suivant, pour le mode à deux ; l'action peut aussi le rendre. Sinon, il dépend de l'état de la partie.
+ */
+function faire(action, vue) {
   pile.push(JSON.stringify({ ecran, coince, s }));
   history.pushState({ n: pile.length }, '');
-  action();
-  suivre();
+  const rendue = action();
+  suivre(typeof rendue === 'string' ? rendue : vue);
 }
 
 /** Choisit l'écran suivant selon l'état de la partie. */
-function suivre() {
-  if (moteur.avancementQuestions(s)) {
+function suivre(vue) {
+  if (vue) ecran = vue;
+  else if (moteur.avancementQuestions(s)) {
     s.question ??= moteur.prochaineQuestion(s);
     ecran = 'question';
   } else if (s.finale) ecran = 'finale';
@@ -284,6 +329,7 @@ addEventListener('popstate', e => {
   while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
   if (s?.id === id) s.envoi = envoi; // le numéro d'envoi ne recule jamais
   // Revenir à l'accueil ne perd pas la partie.
+  if (ecran === 'invitation') ecran = 'accueil';
   if (ecran === 'accueil') s = relire() ?? s;
   else garder();
   afficher();
@@ -294,7 +340,9 @@ $('scene').onclick = e => {
   const b = e.target.closest('button');
   if (!b || performance.now() - affiche < PAUSE) return;
   const d = b.dataset;
-  if (d.multi) {
+  if (d.duo === 'ouvrir') ouvrirDuo();
+  else if (d.duo || d.avis) ecranDuo.agir(b);
+  else if (d.multi) {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
     $('valider').disabled = !choisis().length;
   } else if (b.id === 'valider' || d.i) {
@@ -328,6 +376,7 @@ addEventListener('keydown', e => {
 });
 
 $('reprendre').onclick = () => faire(() => {});
+$('ouvrir-duo').onclick = $('reprendre-duo').onclick = ouvrirDuo;
 $('recommencer').onclick = () => {
   $('formulaire').hidden = !$('formulaire').hidden;
   $('recommencer').setAttribute('aria-expanded', !$('formulaire').hidden);
@@ -337,18 +386,64 @@ $('formulaire').onsubmit = e => {
   e.preventDefault();
   if (!moteur) return;
   faire(() => {
-    coince = false;
-    s = moteur.nouvellePartie({
-      langue: LANGUE,
+    commencer({
       genre: document.querySelector('[name=genre]:checked').value,
       anglais: $('anglais').checked, allemand: $('allemand').checked,
       famille: $('famille').value.trim(), enTete: $('en-tete').value.trim(),
       fratrie: $('fratrie').value.trim(), eviter: $('eviter').value.trim(),
-      recents: memoire(),
     });
-    s.id = crypto.randomUUID(); // tiré à chaque partie : rien ne relie deux parties
+    quitterSalon();
   });
 };
+function commencer(reglages) {
+  coince = false;
+  s = moteur.nouvellePartie({ langue: LANGUE, ...reglages, recents: memoire() });
+  s.id = crypto.randomUUID(); // tiré à chaque partie : rien ne relie deux parties
+}
+
+// ---------- À deux
+
+function ouvrirDuo() {
+  $('annonce').classList.remove('vu');
+  faire(() => { coince = false; }, 'duo');
+  ecranDuo.actualiser();
+}
+
+/** Accepte l'invitation, avec une nouvelle partie ou celle en cours. On vérifie d'abord que le salon existe encore. */
+async function accepter(garderPartie) {
+  const { code, reglages: r } = invite, ancien = salon;
+  rejoindreSalon(code);
+  await echanger();
+  if (['perdu', 'plein'].includes(salon.probleme)) {
+    invite.probleme = salon.probleme;
+    remettreSalon(ancien);
+    return afficher();
+  }
+  history.replaceState(history.state, '', location.pathname + location.search); // les réglages ne restent pas dans l'adresse
+  faire(() => {
+    if (garderPartie) {
+      Object.assign(s.o, { famille: r.famille, fratrie: r.fratrie, eviter: r.eviter });
+      for (const t of `${r.fratrie},${r.eviter}`.split(/[,;\n]+| et /)) { const i = moteur.trouver(t); if (i >= 0) s.o.exclus.push(i); }
+    } else commencer(r);
+    s.duo = nouveauDuo();
+    invite = null;
+  }, garderPartie ? 'duo' : undefined);
+}
+
+/** À l'arrivée par un lien d'invitation. */
+function lireLien() {
+  invite = lireInvitation(location.hash);
+  if (!invite) return;
+  if (salon?.code === invite.code && s?.duo) { // déjà acceptée, ou envoyée depuis ce téléphone
+    history.replaceState(history.state, '', location.pathname + location.search);
+    invite = null;
+    return ouvrirDuo();
+  }
+  ecran = 'invitation';
+  afficher();
+}
+// Un lien collé dans l'onglet du jeu ne recharge pas la page tout seul.
+addEventListener('hashchange', () => { if (lireInvitation(location.hash)) location.reload(); });
 
 async function charger(chemin) {
   const r = await fetch(new URL(chemin, import.meta.url), { cache: 'no-cache' });
@@ -375,9 +470,15 @@ try {
   attributs = base.attributs;
   versionBase = base.version;
   s = relire();
+  ecranDuo = creerEcranDuo({
+    s: () => s, ecran: () => ecran, duo: creerDuo(moteur, attributs, T.mots), raisons: i => moteur.raisons(s, i),
+    T, COL, nom, etiquette, faits, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, envoyer, aimer, accepter,
+  });
   accueil();
   $('commencer').disabled = false;
   $('commencer').textContent = T.commencer;
+  lireLien();
+  if (!invite) ecranDuo.actualiser();
 } catch (e) {
   console.error(e);
   $('commencer').textContent = T.chargementImpossible;

@@ -10,8 +10,8 @@
 <link rel="icon" href="jeu/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
-<link rel="stylesheet" href="jeu/style.css?v=3">
-<script type="module" src="jeu/appli.js?v=5"></script>
+<link rel="stylesheet" href="jeu/style.css?v=4">
+<script type="module" src="jeu/appli.js?v=6"></script>
 <!-- La page reste cachée le temps de choisir la langue, 3 secondes au plus. -->
 <script>document.documentElement.classList.add('attente');setTimeout(()=>document.documentElement.classList.remove('attente'),3000)</script>
 </head>
@@ -28,9 +28,10 @@
   <div class="entree">
     <label class="langue"><span data-t="langue">Langue</span><select id="langue"></select></label>
     <h1 data-t="titre">Le prénom que vous n’aviez pas en tête</h1>
-    <p data-t="intro">15 questions sur vos goûts, puis des prénoms à découvrir un par un.</p>
+    <p><span data-t="intro">15 questions sur vos goûts, puis des prénoms à découvrir un par un.</span> <span data-t="seulOuDeux">Seul, ou à deux, chacun sur son téléphone.</span></p>
     <div id="encours" hidden>
       <button class="principal" id="reprendre" data-t="reprendre">Reprendre ma partie</button>
+      <button id="reprendre-duo" hidden></button>
       <p id="encours-texte"></p>
       <button class="lien" id="recommencer" data-t="recommencer" aria-expanded="false" aria-controls="formulaire">Commencer une nouvelle partie</button>
     </div>
@@ -74,6 +75,7 @@
     <header class="barre">
       <button class="lien" id="retour" data-t="retour">Retour</button>
       <div id="couture" role="img"></div>
+      <button id="ouvrir-duo" data-t="aDeux" hidden>À deux</button>
       <button id="ouvrir-carnet"></button>
     </header>
     <div id="scene"></div>

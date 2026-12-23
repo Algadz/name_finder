@@ -5,6 +5,7 @@ Cloudflare Worker, https://name-finder.name-finder-jeu.workers.dev, publié par 
 | Adresse | Rôle |
 | --- | --- |
 | `POST /partie` | enregistre une partie, ou remplace sa version précédente. Seulement depuis le site du jeu. |
+| `POST /duo` | mode à deux : écrit la moitié d'un parent, rend celle de l'autre quand les deux ont fini. Voir [`duo.js`](duo.js). |
 | `GET /appris?langue=fr` | ce que le jeu a appris des parties |
 
 Format d'une partie : [`partie.js`](partie.js). Seuls les champs prévus sont gardés. L'adresse IP sert à limiter les abus (40 envois par minute) et n'est pas enregistrée.
