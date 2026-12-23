@@ -43,6 +43,7 @@ export default {
   finale: 'Which one are you keeping?',
   avanceFinale: (n, total) => `Head-to-head ${n} of about ${total}`,
   finalistes: 'Your finalists', autres: 'Other favourites', refaire: 'Redo the head-to-heads',
+  utile: { question: 'Did you find a name you’d seriously consider?', oui: 'Yes', peutEtre: 'Maybe', non: 'No', merci: 'Thanks, noted.' },
 
   // Carnet
   carnet: 'My favourites',

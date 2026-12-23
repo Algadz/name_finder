@@ -18,7 +18,7 @@ export function resumer(s, prenoms, versionBase) {
     langues: [...(s.o.anglais ? ['en'] : []), ...(s.o.allemand ? ['de'] : [])],
     reponses: s.trace.reponses, listes: [...s.trace.listes, ...(encours.length ? [encours] : [])],
     reactions: Object.fromEntries(Object.entries(s.reactions).map(([i, r]) => [prenoms[i].n, r])),
-    finale: s.trace.finale, finalistes: (s.finalistes ?? []).map(i => prenoms[i].n),
+    finale: s.trace.finale, finalistes: (s.finalistes ?? []).map(i => prenoms[i].n), utile: s.utile ?? null,
   };
 }
 

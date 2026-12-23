@@ -43,6 +43,7 @@ export default {
   finale: 'Com qual você fica?',
   avanceFinale: (n, total) => `Duelo ${n} de cerca de ${total}`,
   finalistes: 'Seus finalistas', autres: 'Outros favoritos', refaire: 'Refazer os duelos',
+  utile: { question: 'Você encontrou um nome que escolheria de verdade?', oui: 'Sim', peutEtre: 'Talvez', non: 'Não', merci: 'Obrigado, anotado.' },
 
   // Carnet
   carnet: 'Meus favoritos',

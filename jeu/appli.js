@@ -192,12 +192,28 @@ function finale() {
   }
   couture(1, 1, T.finalistes);
   $('scene').innerHTML = `<div class="haut tissu palmares" ${tissu(4)}>${COL}<h2 tabindex="-1">${T.finalistes}</h2>${moteur.finalistes(s).map(i => etiquette(i, 'entre')).join('')}</div>
-<div class="panneau"><div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
+<div class="panneau">${sondage()}<div class="choix deux"><button class="principal" data-envoyer>${T.envoyer}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
 }
 
 function fini() {
   couture(1, 1, T.toutVu);
-  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau"><button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
+  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau">${sondage()}<button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
+}
+
+// ---------- « Avez-vous trouvé ? » : la seule mesure directe de l'utilité du jeu
+
+const UTILE = ['oui', 'peutEtre', 'non'];
+// Tout le monde ne va pas jusqu'aux finalistes : à partir de quelques coups de cœur, le carnet pose aussi la question.
+const UTILE_MIN = 3;
+const surFin = () => ecran === 'fini' || (ecran === 'finale' && !moteur.duelFinale(s));
+const sondage = () => `<div class="utile" role="group" aria-label="${T.utile.question}"><strong>${T.utile.question}</strong><div>${UTILE.map(u => `<button data-utile="${u}" aria-pressed="${s.utile === u}">${T.utile[u]}</button>`).join('')}</div><small role="status">${s.utile ? T.utile.merci : ''}</small></div>`;
+/** Ne change pas d'écran et n'entre pas dans « Retour ». On peut changer d'avis. */
+function repondreUtile(u) {
+  s.utile = u;
+  garder();
+  envoyerPartie(s, moteur.prenoms, versionBase, true); // tout de suite : c'est souvent le dernier geste
+  document.querySelectorAll('[data-utile]').forEach(b => b.setAttribute('aria-pressed', b.dataset.utile === u));
+  document.querySelectorAll('.utile small').forEach(e => { e.textContent = T.utile.merci; });
 }
 
 // ---------- Carnet : un panneau à droite sur ordinateur, une feuille sur téléphone
@@ -214,6 +230,7 @@ function carnet() {
 ${n ? '' : `<p>${T.vide}</p>`}${moteur.finalePossible(s) && !s.finale ? `<button class="principal" data-departager>${T.departager}</button>` : ''}
 ${finalistes.length ? `<h3>${T.finalistes}</h3>${detail(finalistes)}${rangee(finalistes)}${autres.length ? `<h3>${T.autres}</h3>` : ''}` : ''}${detail(autres)}${rangee(autres)}
 ${presque.length ? `<h3>${T.presqueTitre}</h3><p>${T.presqueTexte}</p>${detail(presque)}${rangee(presque)}` : ''}
+${n >= UTILE_MIN && !surFin() ? sondage() : ''}
 <div class="actions">${n ? `<button data-envoyer>${T.envoyer}</button>` : ''}${surDuo() ? '' : `<button data-duo="ouvrir">${T.duo.jouer}</button>`}<button data-bilan>${T.bilan}</button></div><textarea class="champ" rows="8" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
   $('cote').innerHTML = html;
   $('carnet').innerHTML = html;
@@ -259,7 +276,8 @@ function surCarnet(e) {
   if (d.duo) {
     $('carnet').close();
     ouvrirDuo();
-  } else if (d.voir) {
+  } else if (d.utile) repondreUtile(d.utile);
+  else if (d.voir) {
     ouvert = ouvert === +d.voir ? null : +d.voir;
     carnet();
   } else if (d.basculer) {
@@ -340,9 +358,9 @@ addEventListener('popstate', e => {
   if (n === pile.length) return;
   $('carnet').close();
   ouvert = null;
-  const { id, envoi } = s;
+  const { id, envoi, utile } = s;
   while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
-  if (s?.id === id) s.envoi = envoi; // le numéro d'envoi ne recule jamais
+  if (s?.id === id) Object.assign(s, { envoi, utile }); // le numéro d'envoi ne recule jamais, et l'avis reste
   // Revenir à l'accueil ne perd pas la partie.
   if (ecran === 'invitation') ecran = 'accueil';
   if (ecran === 'accueil') s = relire() ?? s;
@@ -356,6 +374,7 @@ $('scene').onclick = e => {
   if (!b || performance.now() - affiche < PAUSE) return;
   const d = b.dataset;
   if (d.duo === 'ouvrir') ouvrirDuo();
+  else if (d.utile) repondreUtile(d.utile);
   else if (d.duo || d.avis) ecranDuo.agir(b);
   else if (d.multi) {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');

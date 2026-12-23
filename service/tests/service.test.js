@@ -51,6 +51,15 @@ test('un champ inconnu n’est jamais gardé', () => {
   assert.ok(!JSON.stringify(lirePartie(p)).includes('Secretnom'));
 });
 
+test('l’avis final est gardé, et reste facultatif', () => {
+  const s = partie(), avis = plus => JSON.parse(lirePartie({ ...resumer(s, m.prenoms, base.version), envoi: 1, ...plus }).contenu).utile;
+  assert.equal(avis(), null);
+  s.utile = 'peutEtre';
+  assert.equal(avis(), 'peutEtre');
+  assert.equal(avis({ utile: undefined }), null); // page ouverte avant cette question
+  assert.throws(() => avis({ utile: 'autre' }), TypeError);
+});
+
 test('le dernier envoi l’emporte, même si un ancien arrive après', async () => {
   const p = resumer(partie(), m.prenoms, base.version), { db, env } = faux();
   await poster(env, { ...p, finalistes: ['Alma'], envoi: 2 });
