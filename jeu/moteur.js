@@ -28,6 +28,18 @@ const PLAFOND_CLASSE = 2500;
 const TRES_RARE = 50, MALUS_RARE = .25;
 // Naissances par an à partir desquelles un prénom est peu courant, courant, puis très courant. Mêmes seuils que NIVEAUX dans donnees/scripts/langues.py.
 const NIVEAUX = [TRES_RARE, 300, 1500];
+// Première liste : quatre prénoms proches des réponses et quatre contrastes, chacun dans le style le moins présent.
+// Beaucoup de parents découvrent leur goût en réagissant. Avec huit contrastes, les parents simulés aiment nettement moins de prénoms.
+const STYLES = [
+  { cla: 1, F: .3 }, { lon: -1, mod: .7 }, { ret: 1, des: -.5 }, { F: -1, cla: -.2 },
+  { chi: 1, lon: .6 }, { dec: 1, mix: .4, esp: .5 }, { rom: 1, boh: .8 }, { dou: -1, voy: -.7 },
+];
+const POIDS_STYLE = .8;
+const normer = v => { const n = Math.hypot(...v); return v.map(a => a / n); };
+// Miroir : ce que les coups de cœur ont en commun et que le joueur n'avait pas dit. Seulement des traits de style :
+// ni origine ni religion (sujets délicats), ni fréquence, ni ce qui n'est connu que pour la France.
+const TRAITS = ['lon', 'dou', 'ret', 'cla', 'mod', 'boh', 'chi', 'dec', 'rom', 'nat', 'ant', 'esp', 'mix'];
+const MIROIR = { reactions: 15, favoris: 5, part: .6, surTous: .3, surRefuses: .2, dementi: .25 };
 // Questions posées à chaque « Affiner avec d'autres questions ».
 const LOT_QUESTIONS = 4;
 // Étape finale : duels entre coups de cœur, jusqu'à en garder FINALISTES au plus.
@@ -455,6 +467,17 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
       sortie.push(candidats.splice(mieux, 1)[0][0]);
       return true;
     };
+    if (!s.montres.length) {
+      while (sortie.length < 4 && extraire(aMontrer(s), (u, pres) => u - .35 * pres));
+      const styles = STYLES.map(style => normer(K.map(k => style[k] ?? 0)));
+      const dejaLa = v => Math.max(...sortie.map(i => produit(prenoms[i].x, v)));
+      while (sortie.length < 8 && styles.length) {
+        const v = styles.sort((x, y) => dejaLa(x) - dejaLa(y)).shift(); // le style le moins présent jusqu'ici
+        extraire(aMontrer(s).map(([i, u]) => [i, u + POIDS_STYLE * produit(prenoms[i].x, v)]), (u, pres) => u - .6 * pres);
+      }
+      // En alternance : un prénom proche des réponses, un contraste.
+      return [0, 4, 1, 5, 2, 6, 3, 7].filter(z => z < sortie.length).map(z => ({ i: sortie[z], surprise: false }));
+    }
     while (sortie.length < 6 && extraire(r, (u, pres) => u - .35 * pres));
     const base = sortie.length, reste = r.slice(0, Math.max(6, Math.ceil(r.length * .1)));
     extraire(reste, (u, pres) => .25 * u - pres);
@@ -517,6 +540,39 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     s.liste = composerListe(s);
   }
 
+  /**
+   * Le miroir, une fois par partie : { aime, dit, noms }, ou null s'il n'y a rien de net à montrer.
+   * aime : traits [code, 0 ou 1] fréquents parmi les coups de cœur, bien plus que dans la base et que parmi les refus.
+   * dit : traits demandés dans les questions, mais rares parmi les coups de cœur. noms : les coups de cœur en exemple.
+   */
+  function miroir(s) {
+    const juges = Object.keys(s.reactions).map(Number), oui = s.favoris.filter(i => s.reactions[i] === 'o');
+    if (s.miroir || juges.length < MIROIR.reactions || oui.length < MIROIR.favoris) return null;
+    const refuses = juges.filter(i => !oui.includes(i)), tous = possibles(s), demande = {};
+    for (const [t, k, rangs] of s.trace?.reponses ?? []) {
+      if (t === 'S') for (const z of rangs) for (const [a, e] of Object.entries(parCode[k]?.[1][z][0] ?? {})) demande[a] = (demande[a] ?? 0) + e;
+    }
+    const a = (i, k, haut) => (haut ? prenoms[i].v[rang[k]] >= 6 : prenoms[i].v[rang[k]] <= 3);
+    const part = (l, k, haut) => (l.length ? l.filter(i => a(i, k, haut)).length / l.length : 0);
+    const traits = TRAITS.flatMap(k => [1, 0].map(haut => ({ k, haut }))).filter(({ k, haut }) => textes.mots[k][haut])
+      .map(({ k, haut }) => ({ k, haut, oui: part(oui, k, haut), tous: part(tous, k, haut), non: part(refuses, k, haut), demande: (demande[k] ?? 0) * (haut ? 1 : -1) }));
+    const aime = traits.filter(t => t.oui >= MIROIR.part && t.oui - t.tous >= MIROIR.surTous && t.oui - t.non >= MIROIR.surRefuses && t.demande < .5)
+      .sort((x, y) => (y.oui - y.tous) - (x.oui - x.tous)).slice(0, 2);
+    if (!aime.length) return null;
+    const dit = traits.filter(t => t.demande >= .5 && t.oui <= MIROIR.dementi).slice(0, 2), code = t => [t.k, t.haut];
+    return { aime: aime.map(code), dit: dit.map(code), noms: oui.filter(i => a(i, aime[0].k, aime[0].haut)) };
+  }
+  /** explorer : on penche vers ce que le joueur aime, et ce qu'il avait dit sans l'aimer ne compte plus. Sinon, rien ne change. */
+  function repondreMiroir(s, explorer) {
+    const { aime, dit } = miroir(s), mot = ([k, haut]) => textes.mots[k][haut];
+    if (explorer) {
+      for (const [k] of dit) juger(s, seul(k), 0, PRECIS);
+      for (const [k, haut] of aime) juger(s, seul(k), haut ? .36 : -.36, PRECIS);
+    }
+    s.miroir = { aime, dit, explorer };
+    s.journal.push(`${textes.miroir.titre} (${aime.map(mot).join(', ')}) → ${explorer ? mots.oui : mots.non}`);
+  }
+
   // Étape finale. Tout l'état est dans s.finale, sérialisable.
   // À chaque tour, chaque prénom joue une fois contre celui qui lui ressemble le plus, et le perdant sort :
   // on tranche d'abord entre quasi-doublons, ce qui garde des styles variés parmi les finalistes.
@@ -570,5 +626,5 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
     .slice(0, FINALISTES);
 
-  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances, niveau };
+  return { miroir, repondreMiroir, questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances, niveau };
 }

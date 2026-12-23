@@ -14,7 +14,7 @@ const TISSUS = 6;
 const PAUSE = 250;
 let moteur, attributs, versionBase, s = null;
 let ecranDuo, invite = null; // invite : invitation à jouer à deux, lue dans l'adresse
-let ecran = 'accueil'; // accueil, question, prenom, conseil, finale, fini, et pour le mode à deux : invitation, duo, duo-prenom, duo-duels
+let ecran = 'accueil'; // accueil, question, prenom, miroir, conseil, finale, fini, et pour le mode à deux : invitation, duo, duo-prenom, duo-duels
 let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
 let ouvert = null;     // prénom déplié dans le carnet
 let affiche = 0;
@@ -53,7 +53,7 @@ function annoncer(texte) {
   $('annonce').textContent = texte;
   $('annonce').classList.add('vu');
   clearTimeout(minuteur);
-  minuteur = setTimeout(() => $('annonce').classList.remove('vu'), 2200);
+  minuteur = setTimeout(() => $('annonce').classList.remove('vu'), Math.max(2200, texte.length * 55));
 }
 
 // ---------- Écrans
@@ -68,6 +68,7 @@ function afficher() {
   else if (ecran === 'prenom') prenom();
   else if (ecran === 'conseil') conseil();
   else if (ecran === 'finale') finale();
+  else if (ecran === 'miroir') miroir();
   else if (ecran === 'fini') fini();
   else aDeux();
   carnet();
@@ -163,6 +164,14 @@ function prenom() {
   $('scene').innerHTML = `<div class="haut tissu" ${tissu(s.montres.length + n)}>${COL}<h2 tabindex="-1" class="${coince ? '' : 'entre'}">${etiquette(a.i, 'grand')}</h2>${a.surprise ? `<span class="surprise">${T.surprise}</span>` : ''}</div>
 <div class="panneau">${coince ? raisonsPresque(moteur.nuances(a.i), 'r', 'p')
     : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p><small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}${moteur.questionsRestantes(s) ? `<button class="lien plus" data-plus>${T.plusDeQuestions}</button>` : ''}`}</div>`;
+}
+
+// Ce que ses coups de cœur disent du joueur, et que ses réponses ne disaient pas.
+function miroir() {
+  const { aime, dit, noms } = moteur.miroir(s), mots = l => `<strong>${l.map(([k, haut]) => T.mots[k][haut]).join(', ')}</strong>`;
+  couture(1, 1, T.miroir.titre);
+  $('scene').innerHTML = `<div class="haut miroir"><h2 tabindex="-1">${T.miroir.titre}</h2>${dit.length ? `<p>${T.miroir.dit} ${mots(dit)}</p>` : ''}<p>${dit.length ? T.miroir.mais : T.miroir.aime} ${mots(aime)}</p><div class="rangee centre">${noms.slice(-6).map(i => etiquette(i)).join('')}</div></div>
+<div class="panneau"><div class="choix"><button class="principal" data-miroir="1">${T.miroir.explorer}</button><button data-miroir="0">${T.miroir.garder}</button></div></div>`;
 }
 
 // On propose la finale au moment où elle devient utile, sans jamais l'imposer.
@@ -300,12 +309,18 @@ function suivre(vue) {
     if (!s.liste) {
       s.liste = moteur.composerListe(s);
       annoncer(s.montres.length ? T.ajuste : T.premiers);
+    } else if (s.liste.length && !courant() && s.finaleReportee !== s.favoris.length && moteur.miroir(s)) {
+      ecran = 'miroir'; // jamais juste après la proposition de finale
+      return montrer();
     } else if (s.liste.length && !courant()) {
       moteur.affiner(s);
       annoncer(T.ajuste);
     }
     ecran = s.liste.length ? 'prenom' : 'fini';
   }
+  montrer();
+}
+function montrer() {
   garder();
   envoyerPartie(s, moteur.prenoms, versionBase);
   afficher();
@@ -348,7 +363,8 @@ $('scene').onclick = e => {
   } else if (b.id === 'valider' || d.i) {
     const reponse = d.i ? +d.i : choisis();
     faire(() => { memoriser(s.question); moteur.repondre(s, reponse); });
-  } else if ('plus' in d) faire(() => moteur.demanderQuestions(s));
+  } else if (d.miroir) faire(() => moteur.repondreMiroir(s, d.miroir === '1'));
+  else if ('plus' in d) faire(() => moteur.demanderQuestions(s));
   else if (d.r === '?') faire(() => { coince = true; });
   else if (d.r) faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
   else if (d.f) faire(() => {

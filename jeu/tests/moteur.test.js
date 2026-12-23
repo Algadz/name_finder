@@ -306,3 +306,59 @@ test('une partie enregistrée avant la réserve de questions continue', () => {
   s.posees = ['classe', 'aieul', 'compliment', 'ori'];
   assert.equal(m.prochaineQuestion(s, graine(3)).t, 'S');
 });
+
+test('la première liste mêle les réponses et des contrastes, les suivantes non', () => {
+  const x = i => m.prenoms[i].x, ecart = l => l.reduce((t, i) => t + l.reduce((u, j) => u + Math.hypot(...x(i).map((a, z) => a - x(j)[z])), 0), 0);
+  let premiere = 0, suivante = 0;
+  for (let n = 1; n <= 20; n++) {
+    const s = jouer({ genre: n % 2 ? 'f' : 'm' }, n);
+    premiere += ecart(s.liste.map(a => a.i));
+    const t = { ...s, montres: [m.classement(s).at(-1)[0]] }; // comme si une liste était déjà passée
+    suivante += ecart(m.composerListe(t).map(a => a.i));
+  }
+  assert.ok(premiere > suivante * 1.1, `${premiere} / ${suivante}`);
+});
+
+// Une partie où le joueur se dit classique, puis n'aime que des prénoms courts et mixtes.
+function partieContredite() {
+  const s = m.nouvellePartie({ genre: 'f' }), v = (i, k) => m.prenoms[i].v[base.attributs.indexOf(k)];
+  const tous = m.possibles(s), oui = tous.filter(i => v(i, 'mix') >= 7 && v(i, 'lon') <= 3 && v(i, 'cla') <= 5).slice(0, 7);
+  const non = tous.filter(i => v(i, 'mix') <= 2 && v(i, 'lon') >= 5).slice(0, 9);
+  const code = QUESTIONS.find(q => q[1].some(c => c[0].cla >= .5)), z = code[1].findIndex(c => c[0].cla >= .5);
+  s.trace.reponses.push(['S', code[0], [z]]);
+  for (const i of oui) m.reagir(s, i, 'o');
+  return { s, oui, non };
+}
+
+test('le miroir attend assez de réactions, puis montre ce que les coups de cœur ont en commun', () => {
+  const { s, oui, non } = partieContredite();
+  assert.equal(m.miroir(s), null);
+  for (const i of non) m.reagir(s, i, 'n');
+  const vu = m.miroir(s);
+  assert.ok(vu.aime.some(([k, haut]) => k === 'mix' && haut === 1), JSON.stringify(vu));
+  assert.deepEqual(vu.dit, [['cla', 1]]);
+  assert.ok(vu.noms.length && vu.noms.every(i => oui.includes(i)));
+});
+
+test('le miroir ne sort qu’une fois, et « continuer comme avant » ne change pas les goûts', () => {
+  for (const explorer of [true, false]) {
+    const { s, non } = partieContredite();
+    for (const i of non) m.reagir(s, i, 'n');
+    const avant = [...s.w], j = base.attributs.indexOf('mix');
+    m.repondreMiroir(s, explorer);
+    assert.equal(m.miroir(s), null);
+    if (explorer) assert.ok(s.w[j] > avant[j]);
+    else assert.deepEqual([...s.w], avant);
+    JSON.parse(JSON.stringify(s.miroir));
+  }
+});
+
+test('le miroir se tait quand les coups de cœur n’ont rien en commun', () => {
+  let sortis = 0;
+  for (let n = 1; n <= 30; n++) {
+    const h = graine(n * 31), s = m.nouvellePartie({ genre: 'f' }), tous = m.possibles(s);
+    for (let k = 0; k < 24; k++) m.reagir(s, tous[Math.floor(h() * tous.length)], h() < .4 ? 'o' : 'n');
+    if (m.miroir(s)) sortis++;
+  }
+  assert.ok(sortis <= 6, `${sortis} sur 30`);
+});

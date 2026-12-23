@@ -27,9 +27,16 @@ export default {
   ailleurs: lieu => `plus donné ${lieu}`,
   graphies: l => `s’écrit aussi ${l.join(', ')}`,
   ajuste: 'La suite tient compte de vos réactions.',
-  premiers: 'Voici vos premiers prénoms.',
+  premiers: 'On cherche d’abord votre style : des prénoms proches de vos réponses, d’autres très différents.',
   toutVu: 'Vous avez tout vu', toutVuTexte: 'Tous les prénoms correspondant à vos critères ont été montrés.',
   voirFavoris: 'Voir mes coups de cœur',
+
+  // Miroir : suivi d'adjectifs de « mots »
+  miroir: {
+    titre: 'Vos coups de cœur en disent long', dit: 'Vous aviez dit :', mais: 'Mais les prénoms que vous aimez ont surtout ce style :',
+    aime: 'Vous ne l’aviez pas dit, mais les prénoms que vous aimez ont surtout ce style :',
+    explorer: 'Explorer ce style', garder: 'Continuer comme avant',
+  },
 
   // Étape finale
   conseil: (n, panne) => (panne ? 'Les derniers prénoms ne vous ont pas plu. On départage vos coups de cœur ?' : `Déjà ${pl(n, 'coup de cœur', 'coups de cœur')}. On les départage ?`),

@@ -10,7 +10,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `base-langue.js` | prénoms, fréquences et orthographes propres à chaque langue |
 | `langues/` | tous les textes, un fichier par langue : français, anglais, espagnol, allemand, portugais, italien |
 | `sauvegarde.js` | partie gardée dans le navigateur et questions déjà posées, retrouvée même quand la base s'agrandit |
-| `moteur.js` | réserve de questions par thème, duels et trios, choix des questions, apprentissage des goûts, classement, étape finale |
+| `moteur.js` | réserve de questions par thème, duels et trios, choix des questions, apprentissage des goûts, classement, première liste contrastée, miroir des goûts, étape finale |
 | `envoi.js` | enregistrement anonyme de la partie, vers [`../service/`](../service/README.md) |
 | `apprentissage.js` | ce que les parties enregistrées apprennent au moteur |
 | `duo.js` | mode à deux : accords, prénoms pour les deux, analyse, vétos, duels communs, lien d'invitation |

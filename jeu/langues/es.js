@@ -25,9 +25,16 @@ export default {
   ailleurs: lieu => `más frecuente ${lieu}`,
   graphies: l => `también se escribe ${l.join(', ')}`,
   ajuste: 'Los siguientes nombres tienen en cuenta tus reacciones.',
-  premiers: 'Aquí tienes tus primeros nombres.',
+  premiers: 'Primero buscamos tu estilo: nombres cercanos a tus respuestas y otros muy distintos.',
   toutVu: 'Ya lo has visto todo', toutVuTexte: 'Se han mostrado todos los nombres que cumplen tus criterios.',
   voirFavoris: 'Ver mis favoritos',
+
+  // Miroir : suivi d'adjectifs de « mots »
+  miroir: {
+    titre: 'Tus favoritos dicen mucho de ti', dit: 'Habías dicho:', mais: 'Pero los nombres que te gustan tienen sobre todo este estilo:',
+    aime: 'No lo habías dicho, pero los nombres que te gustan tienen sobre todo este estilo:',
+    explorer: 'Explorar este estilo', garder: 'Seguir como antes',
+  },
 
   // Étape finale
   conseil: (n, panne) => (panne ? 'Los últimos nombres no te han convencido. ¿Elegimos entre tus favoritos?' : `Ya tienes ${pl(n, 'favorito', 'favoritos')}. ¿Elegimos entre ellos?`),
