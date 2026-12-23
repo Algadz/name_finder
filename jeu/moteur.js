@@ -2,6 +2,9 @@
 // Aucun accès à la page ici, pour pouvoir le tester avec Node. Les textes sont dans langues/, un fichier par langue.
 import francais from './langues/fr.js';
 
+// À augmenter quand une même réponse ne produit plus les mêmes effets : enregistré avec chaque partie.
+export const MOTEUR = 1;
+
 const ORIGINES = ['F', 'A', 'N', 'M', 'C', 'S', 'R', 'H'];
 const SON = ['lon', 'dou', 'voy'];
 const STYLE = ['ret', 'mar', 'cla', 'mod', 'boh', 'chi', 'dec', 'rom'];
@@ -240,6 +243,8 @@ export function creerMoteur(base, liens = [], textes = francais) {
       ...depart0(), sansQuestions: depart0(),
       plafond: null, rare: false, sansCoup: 0, finale: null, finaleReportee: 0, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,
+      // Pour l'enregistrement : des codes, des rangs de réponse et des noms, jamais de texte affiché ni de rang de prénom.
+      trace: { reponses: [], listes: [], finale: [] },
       // Posés dans les parties précédentes, du plus ancien au plus récent : codes de questions et noms de prénoms.
       recents: { questions: recents.questions ?? [], noms: recents.noms ?? [] },
     };
@@ -338,6 +343,8 @@ export function creerMoteur(base, liens = [], textes = francais) {
     return { t: 'D', a, b };
   }
 
+  const noter = (s, quoi, ligne) => s.trace?.[quoi].push(ligne);
+
   /** i : rang de la réponse, ou liste de rangs pour les airs, où plusieurs choix sont possibles. */
   function repondre(s, i) {
     const q = s.question;
@@ -351,6 +358,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
         const voulues = pris.map(a => Object.keys(a[0])[0]);
         for (const k of ORIGINES) if (!voulues.includes(k)) juger(s, seul(k), -.1, INDIRECT);
       }
+      noter(s, 'reponses', ['S', q.k, [i].flat()]);
       s.posees.push(q.k);
       const [titre, reponses] = textes.questions[q.k];
       s.journal.push(`${titre} → ${rangs.map(z => adapter(reponses[z], s.o.genre, mots.ou)).join(', ')}`);
@@ -358,6 +366,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
       const A = prenoms[q.a], B = prenoms[q.b];
       if (i < 2) observer(s, moins(A.x, B.x), i ? -1 : 1, .5);
       else for (const p of [A, B]) observer(s, p.x, ...(i === 2 ? [.8, .6] : REACTION.n));
+      noter(s, 'reponses', ['D', A.n, B.n, i]);
       s.vus.push(q.a, q.b);
       if (i === 3) s.refuses.push(q.a, q.b);
       s.journal.push(`${A.n} ${mots.ou} ${B.n} → ${[A.n, B.n, mots.lesDeux, mots.aucun][i]}`);
@@ -365,6 +374,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
       const noms = q.l.map(z => prenoms[z].n);
       if (i < 3) for (const z of q.l) { if (z !== q.l[i]) observer(s, moins(prenoms[q.l[i]].x, prenoms[z].x), 1, .8); }
       else for (const z of q.l) observer(s, prenoms[z].x, ...REACTION.n);
+      noter(s, 'reponses', ['T', ...noms, i]);
       s.vus.push(...q.l);
       if (i === 3) s.refuses.push(...q.l);
       s.journal.push(`${noms.join(', ')} → ${noms[i] ?? mots.aucun}`);
@@ -372,6 +382,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
       s.vus.push(q.a);
       if (i === 1) { s.question = { t: 'P', a: q.a }; return; } // même étape : on demande ce qui coince
       observer(s, prenoms[q.a].x, ...REACTION[i ? 'n' : 'o']);
+      noter(s, 'reponses', ['R', prenoms[q.a].n, i ? 'n' : 'o']);
       if (i) s.refuses.push(q.a);
       else reagir(s, q.a, 'o'); // déjà aimé : coup de cœur, inutile de le remontrer
       s.journal.push(`${prenoms[q.a].n} → ${i ? mots.non : mots.oui}`);
@@ -379,6 +390,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
       const r = nuances(q.a)[i]?.[0] ?? 'p';
       nuancer(s, q.a, r);
       s.refuses.push(q.a);
+      noter(s, 'reponses', ['R', prenoms[q.a].n, r]);
       s.reactions[q.a] = r;
       s.journal.push(`${prenoms[q.a].n} → ${textes.reactions[r]}`);
     }
@@ -459,6 +471,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
       if (r !== 'o') s.refuses.push(i);
     }
     s.sansCoup = s.liste.some(a => s.reactions[a.i] === 'o') ? 0 : s.sansCoup + 1;
+    noter(s, 'listes', s.liste.map(a => [prenoms[a.i].n, a.surprise ? 1 : 0]));
     s.montres.push(...s.liste.map(a => a.i));
     s.tour++;
     s.liste = composerListe(s);
@@ -498,6 +511,7 @@ export function creerMoteur(base, liens = [], textes = francais) {
   function choisirFinale(s, choix) {
     const f = s.finale, duel = f.aJouer.shift();
     f.joues.push(duel);
+    noter(s, 'finale', [...duel.map(i => prenoms[i].n), choix]);
     if (choix < 2) {
       f.victoires[duel[choix]] = (f.victoires[duel[choix]] ?? 0) + 1;
       f.restants = f.restants.filter(i => i !== duel[1 - choix]);

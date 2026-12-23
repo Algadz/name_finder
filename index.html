@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
 <link rel="stylesheet" href="jeu/style.css?v=3">
-<script type="module" src="jeu/appli.js?v=3"></script>
+<script type="module" src="jeu/appli.js?v=4"></script>
 <!-- La page reste cachée le temps de choisir la langue, 3 secondes au plus. -->
 <script>document.documentElement.classList.add('attente');setTimeout(()=>document.documentElement.classList.remove('attente'),3000)</script>
 </head>
@@ -61,6 +61,7 @@
         </div>
       </details>
       <div class="depart"><button class="principal" id="commencer" data-t="chargement" disabled>Chargement…</button></div>
+      <p><small data-t="enregistrement">Vos réponses et vos réactions sont enregistrées de façon anonyme, pour améliorer les suggestions.</small></p>
       <p id="erreur" data-t="erreur" role="alert" hidden>Les prénoms n’ont pas pu être chargés. Vérifiez votre connexion, puis rechargez la page.</p>
     </form>
     <details class="sources"><summary data-t="sources">D’où viennent les chiffres</summary>
