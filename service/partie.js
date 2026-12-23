@@ -9,16 +9,11 @@
 //   finale     duels entre coups de cœur : [a, b, rang], 2 = garder les deux
 //   finalistes prénoms gardés à la fin
 
-const NOM = /^\p{L}[\p{L}\p{M}' ’-]{0,39}$/u, CODE = /^[a-z0-9]{1,20}$/, LANGUE = /^[a-z]{2}$/;
+import { exiger, texte, nom, rang, parmi, liste } from './formes.js';
+
+const CODE = /^[a-z0-9]{1,20}$/, LANGUE = /^[a-z]{2}$/;
 const REACTIONS = ['o', 'n', 'p', 'son', 'sty', 'fre', 'lon', 'epe', 'con'];
 const TYPES = { D: 2, T: 3 };
-
-const exiger = ok => { if (!ok) throw new TypeError('partie invalide'); };
-const texte = (v, forme) => { exiger(typeof v === 'string' && forme.test(v)); return v; };
-const nom = v => texte(v, NOM);
-const rang = (v, max) => { exiger(Number.isInteger(v) && v >= 0 && v <= max); return v; };
-const parmi = (v, l) => { exiger(l.includes(v)); return v; };
-const liste = (v, max, f) => { exiger(Array.isArray(v) && v.length <= max); return v.map(f); };
 
 function reponse(r) {
   exiger(Array.isArray(r));
