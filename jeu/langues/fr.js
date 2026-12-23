@@ -49,6 +49,38 @@ export default {
   listeCopiee: 'Liste copiée.',
   bilan: 'Copier mon bilan', bilanCopie: 'Bilan copié, sans votre nom de famille.',
 
+  // Mode à deux
+  duo: {
+    jouer: 'Jouer à deux', titre: 'Notre jeu à deux', quitte: 'Vous quitteriez aussi le jeu à deux.',
+    etapes: ['Envoyez le lien à votre partenaire, qui joue de son côté, sur son téléphone et dans sa langue.', 'Les réponses de chacun restent cachées jusqu’à ce que vous ayez fini tous les deux.', 'Découvrez vos prénoms communs, et d’autres choisis pour vous deux.'],
+    vie: 'Le lien contient vos réglages, nom de famille compris : ne l’envoyez qu’à votre partenaire. Vos goûts sont gardés 30 jours sous un code au hasard, sans votre nom.',
+    inviter: 'Envoyer l’invitation', renvoyer: 'Renvoyer le lien', lien: 'Lien d’invitation', lienCopie: 'Lien copié. Collez-le dans un message.',
+    message: 'On cherche un prénom à deux ? Joue de ton côté, on compare après :',
+    etats: { absent: 'Votre partenaire n’a pas encore commencé.', joue: 'Votre partenaire a commencé à jouer.', pret: 'Votre partenaire a fini et vous attend.' },
+    encore: n => `Trouvez encore ${pl(n, 'coup de cœur', 'coups de cœur')} pour pouvoir comparer.`,
+    finiTexte: 'Prêt à comparer ? Votre partenaire verra vos coups de cœur quand vous aurez fini tous les deux. Vous pourrez toujours en ajouter.',
+    fini: 'J’ai fini, on compare', attente: 'C’est envoyé. Le résultat s’affichera ici dès que votre partenaire aura fini.',
+    reessayer: 'Réessayer',
+    problemes: { reseau: 'Pas de connexion avec le jeu à deux pour le moment.', perdu: 'Ce jeu à deux n’existe plus. Il est effacé 30 jours après l’invitation.', plein: 'Deux personnes jouent déjà avec ce lien.' },
+    invite: 'On vous invite à choisir un prénom à deux', inviteTexte: 'Jouez de votre côté. Vos réponses restent cachées jusqu’à ce que vous ayez fini tous les deux, puis vous comparez.',
+    famille: 'Nom de famille', fratrie: 'Frères et sœurs', eviter: 'À éviter',
+    garderPartie: n => `Utiliser ma partie en cours (${pl(n, 'coup de cœur', 'coups de cœur')})`, remplace: 'Une nouvelle partie remplacera celle en cours sur cet appareil.',
+    vieInvite: 'Vos goûts sont gardés 30 jours sous un code au hasard, sans votre nom.',
+    pretAnnonce: 'Votre partenaire a fini : touchez « À deux ».',
+    accords: n => (n ? `Vous aimez tous les deux (${n})` : 'Vous aimez tous les deux'),
+    aucunAccord: 'Pas encore de prénom en commun, et c’est normal. Commencez par ses coups de cœur.',
+    siens: n => `Voir ses coups de cœur (${n})`, deux: 'Des prénoms pour nous deux',
+    gardes: 'Gardés par vous deux', proches: 'Juste derrière',
+    duels: 'Départager à deux', reprendreDuels: 'Reprendre les duels', aVous: 'Votre partenaire a commencé à départager vos prénoms communs. À vous !',
+    duelsFaits: 'Vos duels sont faits. Le résultat s’affichera quand votre partenaire aura fini les siens.',
+    dejaCourt: 'Cinq prénoms ou moins : c’est déjà votre liste finale, sauf si vous en cherchez d’autres.', plusTard: 'Plus tard',
+    analyse: 'Vos goûts comparés', ensemble: 'Vous aimez tous les deux un prénom :', ecarts: 'Là où vous différez :', vous: 'Vous', autre: 'Votre partenaire',
+    moins: mot => `pas forcément ${mot}`,
+    sesAutres: 'Ses autres coups de cœur', sesAutresTexte: 'Vous ne les avez pas retenus. Touchez un prénom pour changer d’avis.',
+    veto: n => `Poser un véto (reste ${n})`, mesVetos: (n, max) => `Mes vétos (${n} sur ${max})`, leverVeto: 'Retirer mon véto', sesVetos: 'Vétos de votre partenaire',
+    avancePaquet: (n, total) => `Prénom ${n} sur ${total}`, aimeParAutre: 'Son coup de cœur', pourVousDeux: 'Pour vous deux',
+  },
+
   // Bilan à copier
   resume: {
     titre: 'Le jeu des prénoms, bilan', recherche: 'Recherche', f: 'fille', m: 'garçon', a: 'peu importe', anglais: 'anglais', allemand: 'allemand',

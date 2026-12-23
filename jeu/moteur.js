@@ -255,7 +255,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
       .flatMap(t => prenoms.flatMap((p, i) => (p.cles.includes(simplifier(t)) ? [i] : []))))];
     const connus = lire(enTete), freres = lire(fratrie);
     const s = {
-      o: { langue, genre, anglais, allemand, famille, enTete, connus, exclus: [...connus, ...freres, ...lire(eviter)] },
+      o: { langue, genre, anglais, allemand, famille, fratrie, eviter, enTete, connus, exclus: [...connus, ...freres, ...lire(eviter)] },
       ...depart0(), sansQuestions: depart0(),
       plafond: null, rare: false, sansCoup: 0, finale: null, finaleReportee: 0, vus: [], posees: [], refuses: [], favoris: [], journal: [], qn: 0, question: null,
       liste: null, reactions: {}, montres: [], tour: 1,

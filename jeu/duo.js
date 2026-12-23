@@ -17,7 +17,7 @@ const LIGNES = 4;
 export const nouveauDuo = () => ({ vetos: [], finale: null });
 
 export function creerDuo(moteur, attributs, mots) {
-  const parNom = new Map(moteur.prenoms.map((p, i) => [p.n, i]));
+  const parNom = moteur.rangs;
   const rangs = noms => noms.map(n => parNom.get(n)).filter(i => i !== undefined);
   const nom = i => moteur.prenoms[i].n;
   const langues = o => [...(o.anglais ? ['en'] : []), ...(o.allemand ? ['de'] : [])];
@@ -103,6 +103,16 @@ export function creerDuo(moteur, attributs, mots) {
     };
   }
 
+  /** Avis donné dans le mode à deux. Il compte aussi dans les goûts appris, sauf si le jeu en solo doit encore en tenir compte. */
+  function reagir(s, i, r) {
+    moteur.reagir(s, i, r);
+    const { liste } = s;
+    if (liste?.some(a => a.i === i)) return;
+    s.liste = [{ i }];
+    moteur.tenirCompte(s);
+    s.liste = liste;
+  }
+
   const vetosRestants = s => VETOS - s.duo.vetos.length;
   /** Pose ou retire un véto. */
   function basculerVeto(s, i) {
@@ -148,12 +158,12 @@ export function creerDuo(moteur, attributs, mots) {
     if (!f?.ordre.length || !g?.ordre.length || f.n !== g.n) return null;
     const v = vetos(s, c);
     const l = f.ordre.map((n, z) => ({ n, a: z, b: g.ordre.indexOf(n) })).filter(q => q.b >= 0 && parNom.has(q.n) && !v.has(parNom.get(q.n)))
-      .sort((p, q) => Math.max(p.a, p.b) - Math.max(q.a, q.b) || p.a + p.b - q.a - q.b);
+      .sort((p, q) => Math.max(p.a, p.b) - Math.max(q.a, q.b) || p.a + p.b - q.a - q.b || (p.n < q.n ? -1 : 1)); // même ordre sur les deux téléphones
     const deux = l.filter(q => q.a < f.gardes && q.b < g.gardes), autres = l.filter(q => !deux.includes(q));
     return { deux: rangs(deux.slice(0, RETENUS_MAX).map(q => q.n)), proches: rangs(autres.slice(0, Math.max(0, RETENUS_MIN - deux.length)).map(q => q.n)) };
   }
 
-  return { partager, accords, aRegarder, sesAutres, pourDeux, raisonsAutre, analyser, vetosRestants, basculerVeto, mancheEnAttente, demarrerFinale, finaleEnCours, duel, avancement, choisir, resultat, rangs };
+  return { partager, accords, aRegarder, sesAutres, pourDeux, raisonsAutre, analyser, reagir, vetosRestants, basculerVeto, mancheEnAttente, demarrerFinale, finaleEnCours, duel, avancement, choisir, resultat, rangs };
 }
 
 // ---------- Lien d'invitation. Les réglages communs sont après le « # » : le navigateur ne les envoie à aucun serveur.
