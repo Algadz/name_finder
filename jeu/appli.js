@@ -149,7 +149,7 @@ const courant = () => s.liste.find(a => !s.reactions[a.i]);
 
 function faits(i) {
   const p = moteur.prenoms[i];
-  return [T.parAn(p.moyenne_2023_2025), ...(p.ailleurs ? [T.ailleurs(T.lieux[p.ailleurs] ?? p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
+  return [T.niveaux[moteur.niveau(i)], ...(p.ailleurs ? [T.ailleurs(T.lieux[p.ailleurs] ?? p.ailleurs)] : []), ...(p.graphies.length ? [T.graphies(p.graphies.slice(0, 3))] : [])].join(', ');
 }
 const avecNom = i => (s.o.famille ? `<strong>${echapper(`${nom(i)} ${s.o.famille}`)}</strong>` : '');
 function pourquoi(i) {

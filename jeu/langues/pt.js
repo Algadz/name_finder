@@ -21,7 +21,7 @@ export default {
   avanceListe: (n, total) => `Nome ${n} de ${total} antes do próximo ajuste`,
   surprise: 'A surpresa',
   decale: 'Um passo ao lado das suas respostas',
-  parAn: n => (n ? `${pl(n, 'nascimento', 'nascimentos')} por ano na França` : 'Quase nunca escolhido hoje na França'),
+  niveaux: ['Raro no Brasil', 'Pouco comum no Brasil', 'Comum no Brasil', 'Muito comum no Brasil'],
   ailleurs: lieu => `mais comum ${lieu}`,
   graphies: l => `também se escreve ${l.join(', ')}`,
   ajuste: 'Os próximos nomes levam em conta suas reações.',
@@ -95,6 +95,7 @@ export default {
     'aux États-Unis': 'nos Estados Unidos', 'en Angleterre': 'na Inglaterra', 'en Écosse': 'na Escócia', 'en Irlande': 'na Irlanda',
     'en Autriche': 'na Áustria', 'à Munich': 'em Munique', 'en Pologne': 'na Polônia', 'en Norvège': 'na Noruega', 'en Suède': 'na Suécia',
     'au Chili': 'no Chile', 'en Australie': 'na Austrália', 'en Tchéquie': 'na Tchéquia', 'en Argentine': 'na Argentina', 'en Finlande': 'na Finlândia', 'en Espagne': 'na Espanha',
+    'en France': 'na França', 'en Suisse italienne': 'na Suíça italiana', 'au Brésil': 'no Brasil',
   },
 
   // « voy » et « epe » sont notés à la française : rien à en dire dans une autre langue.
@@ -102,7 +103,7 @@ export default {
     lon: ['curto', 'longo e sonoro'], dou: ['de som firme', 'de som suave'], voy: [null, null],
     epe: [null, null], ang: [null, 'fácil em inglês'], all: [null, 'fácil em alemão'],
     ret: ['sem ar de antigamente', 'com charme de antigamente'], mar: ['sem a marca dos anos 80 e 90', 'típico da França dos anos 80 e 90'],
-    hau: ['fora das modas na França', 'em alta na França'], fre: ['pouco comum hoje na França', 'muito comum hoje na França'],
+    hau: ['fora das modas na França', 'em alta na França'], fre: ['pouco comum hoje', 'muito comum hoje'],
     cla: ['fora dos clássicos', 'clássico'], mod: [null, 'moderno'], boh: ['comportado', 'um toque boêmio'], chi: ['sem frescura', 'chique'],
     dec: ['elegante', 'descontraído'], rom: [null, 'de romance'], nat: [null, 'inspirado na natureza'], ant: [null, 'vindo da Antiguidade'],
     rel: ['sem ligação religiosa marcada', 'ligado a uma tradição religiosa'], esp: ['sereno', 'travesso'], mix: [null, 'unissex'],
@@ -179,12 +180,12 @@ export default {
     mix: ['Um nome usado tanto por meninas quanto por meninos?', ['Eu gosto', 'Por que não', 'Não']],
     liste: ['Em uma lista, não dá para saber se é menina ou menino.', ['Gosto da ideia', 'Sem problema', 'Prefiro que fique claro']],
     // son
-    son: ['Ao ouvido, você prefere…', ['Suave e redondo, como {Emilia|Gabriel}', 'Firme e marcante, como {Astrid|Victor}', 'Tanto faz']],
+    son: ['Ao ouvido, você prefere…', ['Suave e redondo, como {Emília|Gabriel}', 'Firme e marcante, como {Astrid|Victor}', 'Tanto faz']],
     instrument: ['E se o nome fosse um instrumento?', ['Uma flauta, com doçura', 'Um tambor, bem marcado', 'A banda inteira']],
     berceuse: ['Dito baixinho, à noite, o nome…', ['Deve derreter, como {Luna|Milo}', 'Pode estalar, como {Ingrid|Hector}', 'Tanto faz']],
     // finale
     fin: ['Em voz alta, ele termina mais…', ['Em vogal, como {Alma|Hugo}', 'Em consoante, como {Beatriz|Oscar}', 'Tanto faz']],
-    echo: ['Você grita o nome na montanha. O eco…', ['Prolonga a vogal, como {Emma|Romeo}', 'Para de repente, como {Esther|Victor}', 'Tanto faz']],
+    echo: ['Você grita o nome na montanha. O eco…', ['Prolonga a vogal, como {Emma|Romeo}', 'Para de repente, como {Ester|Victor}', 'Tanto faz']],
     // longueur
     parc: ['No parque, você chama de longe.', ['Um nome curto, como {Mia|Max}', 'Tanto faz', 'Um nome longo, como {Valentina|Francisco}']],
     gateau: ['É preciso escrever o nome no bolo.', ['Quatro letras, rapidinho', 'Tanto faz', 'A gente compra um bolo grande']],
@@ -210,7 +211,7 @@ export default {
     enregistrement: 'Suas respostas e reações são salvas de forma anônima, para melhorar as sugestões.',
     erreur: 'Não foi possível carregar os nomes. Verifique sua conexão e recarregue a página.',
     sources: 'De onde vêm os números',
-    sourcesTexte: 'Nascimentos na França: INSEE, arquivo de nomes, edição 2025. Suíça: Escritório Federal de Estatística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabela 17-10-0147-01, 2026; isso não constitui um endosso deste produto pela Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licença CC BY 4.0, dados agrupados. Outros países, dados agrupados por grafia: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland e NISRA (Open Government Licence 3.0); Irlanda, CSO; Áustria, Statistik Austria; Argentina, RENAPER, sexo deduzido; Tchéquia, ČSÚ, dados adaptados; Noruega, SSB; Suécia, SCB; Finlândia, DVV; Espanha, INE (CC BY 4.0); Austrália, NSW Registry of Births, Deaths and Marriages e Government of South Australia (CC BY 3.0 AU); Munique, Landeshauptstadt München (dl-de/by-2-0); Polônia, registro PESEL (CC0); Chile, Registro Civil, pacote guaguas (CC0).',
+    sourcesTexte: 'Nascimentos na França: INSEE, arquivo de nomes, edição 2025. Suíça: Escritório Federal de Estatística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabela 17-10-0147-01, 2026; isso não constitui um endosso deste produto pela Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licença CC BY 4.0, dados agrupados. Outros países, dados agrupados por grafia: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland e NISRA (Open Government Licence 3.0); Irlanda, CSO; Áustria, Statistik Austria; Argentina, RENAPER, sexo deduzido; Tchéquia, ČSÚ, dados adaptados; Noruega, SSB; Suécia, SCB; Finlândia, DVV; Espanha, INE (CC BY 4.0); Austrália, NSW Registry of Births, Deaths and Marriages e Government of South Australia (CC BY 3.0 AU); Munique, Landeshauptstadt München (dl-de/by-2-0); Polônia, registro PESEL (CC0); Chile, Registro Civil, pacote guaguas (CC0). Brasil, IBGE, Censo 2022.',
     sourcesLien: 'Links e licenças (em francês)',
     sourcesFin: 'O estilo e o som de cada nome são estimativas.',
     retour: 'Voltar', favoris: 'Meus favoritos',

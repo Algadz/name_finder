@@ -21,7 +21,7 @@ export default {
   avanceListe: (n, total) => `Name ${n} von ${total} bis zur nächsten Anpassung`,
   surprise: 'Die Überraschung',
   decale: 'Ein kleiner Seitenschritt zu euren Antworten',
-  parAn: n => (n ? `${pl(n, 'Geburt', 'Geburten')} pro Jahr in Frankreich` : 'Wird in Frankreich heute fast nie vergeben'),
+  niveaux: ['Selten in Deutschland', 'Nicht sehr häufig in Deutschland', 'Häufig in Deutschland', 'Sehr häufig in Deutschland'],
   ailleurs: lieu => `häufiger ${lieu}`,
   graphies: l => `auch ${l.join(', ')} geschrieben`,
   ajuste: 'Die nächsten Namen berücksichtigen eure Reaktionen.',
@@ -96,6 +96,7 @@ export default {
     'aux États-Unis': 'in den USA', 'en Angleterre': 'in England', 'en Écosse': 'in Schottland', 'en Irlande': 'in Irland',
     'en Autriche': 'in Österreich', 'à Munich': 'in München', 'en Pologne': 'in Polen', 'en Norvège': 'in Norwegen', 'en Suède': 'in Schweden',
     'au Chili': 'in Chile', 'en Australie': 'in Australien', 'en Tchéquie': 'in Tschechien', 'en Argentine': 'in Argentinien', 'en Finlande': 'in Finnland', 'en Espagne': 'in Spanien',
+    'en France': 'in Frankreich', 'en Suisse italienne': 'in der italienischen Schweiz', 'au Brésil': 'in Brasilien',
   },
 
   // « voy » et « epe » sont notés à la française : rien à en dire dans une autre langue.
@@ -103,7 +104,7 @@ export default {
     lon: ['kurz', 'lang und klangvoll'], dou: ['klar im Klang', 'weich im Klang'], voy: [null, null],
     epe: [null, null], ang: [null, 'gut auf Englisch'], all: [null, 'gut auf Deutsch'],
     ret: ['ohne altmodischen Anklang', 'mit Charme von früher'], mar: ['nicht von den 80ern und 90ern geprägt', 'typisch für das Frankreich der 80er und 90er'],
-    hau: ['abseits der Mode in Frankreich', 'in Frankreich im Trend'], fre: ['heute selten in Frankreich', 'heute sehr häufig in Frankreich'],
+    hau: ['abseits der Mode in Frankreich', 'in Frankreich im Trend'], fre: ['heute selten', 'heute sehr häufig'],
     cla: ['abseits der Klassiker', 'klassisch'], mod: [null, 'modern'], boh: ['brav', 'ein Hauch Boheme'], chi: ['unkompliziert', 'schick'],
     dec: ['elegant', 'lässig'], rom: [null, 'wie aus einem Roman'], nat: [null, 'von der Natur inspiriert'], ant: [null, 'aus der Antike'],
     rel: ['ohne deutlichen religiösen Bezug', 'mit religiöser Tradition verbunden'], esp: ['ruhig', 'verschmitzt'], mix: [null, 'für Mädchen und Jungen'],
@@ -180,7 +181,7 @@ export default {
     mix: ['Ein Name für Mädchen und Jungen?', ['Gefällt uns', 'Warum nicht', 'Nein']],
     liste: ['Auf einer Liste erkennt man nicht, ob es ein Mädchen oder ein Junge ist.', ['Schöne Idee', 'Nicht schlimm', 'Es soll lieber klar sein']],
     // son
-    son: ['Was hört ihr lieber?', ['Weich und rund, wie {Emilia|Milo}', 'Klar und markant, wie {Astrid|Victor}', 'Egal']],
+    son: ['Was hört ihr lieber?', ['Weich und rund, wie {Emilia|Milo}', 'Klar und markant, wie {Astrid|Viktor}', 'Egal']],
     instrument: ['Wenn der Name ein Instrument wäre?', ['Eine Flöte, ganz sanft', 'Eine Trommel, klar im Takt', 'Die ganze Blaskapelle']],
     berceuse: ['Abends leise gesagt, soll der Name…', ['Dahinschmelzen, wie {Luna|Noah}', 'Ruhig knackig sein, wie {Ingrid|Hector}', 'Egal']],
     // finale
@@ -211,7 +212,7 @@ export default {
     enregistrement: 'Eure Antworten und Reaktionen werden anonym gespeichert, um die Vorschläge zu verbessern.',
     erreur: 'Die Namen konnten nicht geladen werden. Prüft eure Verbindung und ladet die Seite neu.',
     sources: 'Woher die Zahlen stammen',
-    sourcesTexte: 'Geburten in Frankreich: INSEE, Vornamensdatei, Ausgabe 2025. Schweiz: Bundesamt für Statistik, STATPOP 2025. Kanada: nach Statistics Canada, Tabelle 17-10-0147-01, 2026, angepasst; dies stellt keine Billigung dieses Produkts durch Statistics Canada dar. Québec: Retraite Québec, Banque de prénoms, Lizenz CC BY 4.0, zusammengefasste Daten. Weitere Länder, Daten nach Schreibweise zusammengefasst: USA, Social Security Administration (CC0); Vereinigtes Königreich, ONS, National Records of Scotland und NISRA (Open Government Licence 3.0); Irland, CSO; Österreich, Statistik Austria; Argentinien, RENAPER, Geschlecht abgeleitet; Tschechien, ČSÚ, angepasste Daten; Norwegen, SSB; Schweden, SCB; Finnland, DVV; Spanien, INE (CC BY 4.0); Australien, NSW Registry of Births, Deaths and Marriages und Government of South Australia (CC BY 3.0 AU); München, Landeshauptstadt München (dl-de/by-2-0); Polen, PESEL-Register (CC0); Chile, Registro Civil, Paket guaguas (CC0).',
+    sourcesTexte: 'Geburten in Frankreich: INSEE, Vornamensdatei, Ausgabe 2025. Schweiz: Bundesamt für Statistik, STATPOP 2025. Kanada: nach Statistics Canada, Tabelle 17-10-0147-01, 2026, angepasst; dies stellt keine Billigung dieses Produkts durch Statistics Canada dar. Québec: Retraite Québec, Banque de prénoms, Lizenz CC BY 4.0, zusammengefasste Daten. Weitere Länder, Daten nach Schreibweise zusammengefasst: USA, Social Security Administration (CC0); Vereinigtes Königreich, ONS, National Records of Scotland und NISRA (Open Government Licence 3.0); Irland, CSO; Österreich, Statistik Austria; Argentinien, RENAPER, Geschlecht abgeleitet; Tschechien, ČSÚ, angepasste Daten; Norwegen, SSB; Schweden, SCB; Finnland, DVV; Spanien, INE (CC BY 4.0); Australien, NSW Registry of Births, Deaths and Marriages und Government of South Australia (CC BY 3.0 AU); München, Landeshauptstadt München (dl-de/by-2-0); Polen, PESEL-Register (CC0); Chile, Registro Civil, Paket guaguas (CC0). Brasilien, IBGE, Volkszählung 2022. Häufigkeit in Deutschland: nach den Geburten in München.',
     sourcesLien: 'Links und Lizenzen (auf Französisch)',
     sourcesFin: 'Stil und Klang jedes Namens sind Schätzungen.',
     retour: 'Zurück', favoris: 'Unsere Favoriten',

@@ -22,7 +22,8 @@ export default {
   avanceListe: (n, total) => `Prénom ${n} sur ${total} avant le prochain ajustement`,
   surprise: 'La surprise',
   decale: 'Un pas de côté par rapport à vos réponses',
-  parAn: n => (n ? `${pl(n, 'naissance', 'naissances')} par an en France` : 'Presque jamais donné en France aujourd’hui'),
+  // Fréquence dans le pays de référence de la langue, de rare à très courant.
+  niveaux: ['Rare en France', 'Peu courant en France', 'Courant en France', 'Très courant en France'],
   ailleurs: lieu => `plus donné ${lieu}`,
   graphies: l => `s’écrit aussi ${l.join(', ')}`,
   ajuste: 'La suite tient compte de vos réactions.',

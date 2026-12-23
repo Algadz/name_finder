@@ -26,6 +26,8 @@ const PART_MIN = .075;
 const PLAFOND_CLASSE = 2500;
 // En dessous de ce nombre de naissances par an, un prénom recule, sauf si le joueur montre qu'il aime la rareté.
 const TRES_RARE = 50, MALUS_RARE = .25;
+// Naissances par an à partir desquelles un prénom est peu courant, courant, puis très courant. Mêmes seuils que NIVEAUX dans donnees/scripts/langues.py.
+const NIVEAUX = [TRES_RARE, 300, 1500];
 // Questions posées à chaque « Affiner avec d'autres questions ».
 const LOT_QUESTIONS = 4;
 // Étape finale : duels entre coups de cœur, jusqu'à en garder FINALISTES au plus.
@@ -180,9 +182,14 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
   const fois = (P, x) => P.map(ligne => produit(ligne, x));
 
   // Notes centrées et réduites ; les origines pèsent un peu moins.
-  const n = base.prenoms.length;
-  const moy = K.map((_, j) => base.prenoms.reduce((s, p) => s + p.v[j], 0) / n);
-  const ecart = K.map((_, j) => Math.sqrt(base.prenoms.reduce((s, p) => s + (p.v[j] - moy[j]) ** 2, 0) / n) || 1);
+  // Les prénoms masqués dans cette langue (cache) restent connus du moteur, sans être proposés : dans un jeu à deux,
+  // l'autre parent peut en avoir aimé un dans sa langue.
+  const montres = base.prenoms.filter(p => !p.cache), n = montres.length;
+  const moy = K.map((_, j) => montres.reduce((s, p) => s + p.v[j], 0) / n);
+  const ecart = K.map((_, j) => Math.sqrt(montres.reduce((s, p) => s + (p.v[j] - moy[j]) ** 2, 0) / n) || 1);
+  // Un critère dont toutes les notes sont égales n'est pas connu pour cette langue : on ne pose pas les questions qui le mesurent.
+  const connu = k => montres.some(p => p.v[rang[k]] !== montres[0].v[rang[k]]);
+  const themesTires = THEMES_TIRES.filter(t => connu(Object.keys(THEMES[t][0][1][0][0])[0]));
   const prenoms = base.prenoms.map(p => ({
     ...p,
     nom: p.nom ?? p.n, // orthographe de la langue du joueur, pour l'affichage seulement
@@ -204,6 +211,8 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
   // Naissances par an pour le genre cherché : Max est donné surtout aux garçons, même s'il est mixte.
   const part = (p, genre) => (genre === 'a' ? 1 : p.g === 'x' ? (genre === 'f' ? p.filles ?? .5 : 1 - (p.filles ?? .5)) : p.g === genre ? 1 : 0);
   const naissances = (p, genre) => (p.naissances ?? p.moyenne_2023_2025 ?? 0) * part(p, genre);
+  /** Fréquence dans le pays de référence de la langue : 0 rare, 1 peu courant, 2 courant, 3 très courant. */
+  const niveau = i => NIVEAUX.filter(q => naissances(prenoms[i], 'a') >= q).length;
   // Point de départ : un prénom que des parents choisissent aujourd'hui a plus de chances de plaire. Plafonné à 300 par an.
   const depart = (p, genre) => .3 * Math.min(1, Math.log10(1 + naissances(p, genre)) / 2.5);
   // Au-dessus du plafond, le prénom recule ; juste en dessous, un peu ; en dessous de la moitié, pas du tout.
@@ -281,7 +290,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
 
   const possibles = s => prenoms.map((_, i) => i).filter(i => {
     const p = prenoms[i], o = s.o;
-    return part(p, o.genre) >= PART_MIN
+    return !p.cache && part(p, o.genre) >= PART_MIN
       && (!o.anglais || p.v[rang.ang] >= 7) && (!o.allemand || p.v[rang.all] >= 7) && !o.exclus.includes(i);
   });
   const classement = s => {
@@ -330,7 +339,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     // Un thème ne revient, avec une autre question, que lorsque tous les autres ont été abordés.
     const situation = () => {
       const deja = theme => s.posees.filter(k => themeDe[k] === theme).length;
-      const ouverts = THEMES_TIRES.filter(theme => deja(theme) < THEMES[theme].length), min = Math.min(...ouverts.map(deja));
+      const ouverts = themesTires.filter(theme => deja(theme) < THEMES[theme].length), min = Math.min(...ouverts.map(deja));
       return { t: 'S', k: variante(tirer(ouverts.filter(theme => deja(theme) === min).map(theme => [theme, interet(theme)]), 8)) };
     };
     if (type === 'S') return situation();
@@ -467,7 +476,7 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
   }
 
   /** Nombre de questions de goût pas encore posées. */
-  const questionsRestantes = s => THEMES_TIRES.flatMap(t => THEMES[t]).filter(q => !s.posees.includes(q[0])).length;
+  const questionsRestantes = s => themesTires.flatMap(t => THEMES[t]).filter(q => !s.posees.includes(q[0])).length;
   /** Avancement des questions en cours { faits, total }, ou null quand c'est au tour des prénoms. */
   const avancementQuestions = s => (s.qn < SEQUENCE.length ? { faits: s.qn, total: SEQUENCE.length } : s.plus ?? null);
 
@@ -561,5 +570,5 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
     .slice(0, FINALISTES);
 
-  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances };
+  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances, niveau };
 }

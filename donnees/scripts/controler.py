@@ -3,7 +3,7 @@ import json, statistics as st
 from commun import *
 
 base = json.loads((RACINE / "base.json").read_text())
-A, P = base["attributs"], base["prenoms"]
+A, P = base["attributs"], [p for p in base["prenoms"] if not p.get("cache")]
 err = []
 lire = lambda f: list(csv.DictReader(open(RACINE / f, encoding="utf-8")))
 pren, notes, stat, gra = lire("faits/prenoms.csv"), lire("notes/notes.csv"), lire("faits/statistiques_insee.csv"), lire("faits/graphies.csv")

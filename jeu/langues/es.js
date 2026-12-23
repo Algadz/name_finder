@@ -21,7 +21,7 @@ export default {
   avanceListe: (n, total) => `Nombre ${n} de ${total} antes del próximo ajuste`,
   surprise: 'La sorpresa',
   decale: 'Se aparta un poco de tus respuestas',
-  parAn: n => (n ? `${pl(n, 'nacimiento', 'nacimientos')} al año en Francia` : 'Casi nunca se pone hoy en Francia'),
+  niveaux: ['Raro en España', 'Poco frecuente en España', 'Frecuente en España', 'Muy frecuente en España'],
   ailleurs: lieu => `más frecuente ${lieu}`,
   graphies: l => `también se escribe ${l.join(', ')}`,
   ajuste: 'Los siguientes nombres tienen en cuenta tus reacciones.',
@@ -95,6 +95,7 @@ export default {
     'aux États-Unis': 'en Estados Unidos', 'en Angleterre': 'en Inglaterra', 'en Écosse': 'en Escocia', 'en Irlande': 'en Irlanda',
     'en Autriche': 'en Austria', 'à Munich': 'en Múnich', 'en Pologne': 'en Polonia', 'en Norvège': 'en Noruega', 'en Suède': 'en Suecia',
     'au Chili': 'en Chile', 'en Australie': 'en Australia', 'en Tchéquie': 'en Chequia', 'en Argentine': 'en Argentina', 'en Finlande': 'en Finlandia', 'en Espagne': 'en España',
+    'en France': 'en Francia', 'en Suisse italienne': 'en la Suiza italiana', 'au Brésil': 'en Brasil',
   },
 
   // « voy » et « epe » sont notés à la française : rien à en dire dans une autre langue.
@@ -102,7 +103,7 @@ export default {
     lon: ['corto', 'largo y sonoro'], dou: ['de sonido firme', 'de sonido suave'], voy: [null, null],
     epe: [null, null], ang: [null, 'fácil en inglés'], all: [null, 'fácil en alemán'],
     ret: ['sin aire de antaño', 'con encanto de antaño'], mar: ['sin huella de los 80 y 90', 'típico de la Francia de los 80 y 90'],
-    hau: ['ajeno a las modas en Francia', 'de moda en Francia'], fre: ['poco frecuente hoy en Francia', 'muy frecuente hoy en Francia'],
+    hau: ['ajeno a las modas en Francia', 'de moda en Francia'], fre: ['poco frecuente hoy', 'muy frecuente hoy'],
     cla: ['fuera de los clásicos', 'clásico'], mod: [null, 'moderno'], boh: ['formal', 'un toque bohemio'], chi: ['sin pretensiones', 'refinado'],
     dec: ['elegante', 'desenfadado'], rom: [null, 'de novela'], nat: [null, 'inspirado en la naturaleza'], ant: [null, 'llegado de la Antigüedad'],
     rel: ['sin vínculo religioso marcado', 'ligado a una tradición religiosa'], esp: ['sereno', 'travieso'], mix: [null, 'unisex'],
@@ -179,14 +180,14 @@ export default {
     mix: ['¿Un nombre que llevan tanto niñas como niños?', ['Me gusta', 'Por qué no', 'No']],
     liste: ['En una lista no se sabe si es una niña o un niño.', ['Me gusta la idea', 'No importa', 'Prefiero que quede claro']],
     // son
-    son: ['Al oído, prefieres…', ['Suave y redondo, como {Emilia|Milo}', 'Firme y rotundo, como {Astrid|Victor}', 'Da igual']],
+    son: ['Al oído, prefieres…', ['Suave y redondo, como {Emilia|Milo}', 'Firme y rotundo, como {Astrid|Víctor}', 'Da igual']],
     instrument: ['¿Y si su nombre fuera un instrumento?', ['Una flauta, con dulzura', 'Un tambor, bien marcado', 'Toda la banda']],
-    berceuse: ['Dicho en voz baja, por la noche, su nombre…', ['Tiene que derretirse, como {Luna|Gabriel}', 'Puede restallar, como {Ingrid|Hector}', 'Da igual']],
+    berceuse: ['Dicho en voz baja, por la noche, su nombre…', ['Tiene que derretirse, como {Luna|Gabriel}', 'Puede restallar, como {Ingrid|Héctor}', 'Da igual']],
     // finale
     fin: ['En voz alta, termina más bien…', ['En vocal, como {Alma|Hugo}', 'En consonante, como {Carmen|Daniel}', 'Da igual']],
     echo: ['Gritas su nombre en la montaña. El eco…', ['Alarga la vocal, como {Emma|Romeo}', 'Se corta en seco, como {Beatriz|David}', 'Da igual']],
     // longueur
-    parc: ['En el parque, le llamas desde lejos.', ['Un nombre breve, como {Mia|Max}', 'Da igual', 'Un nombre largo, como {Valentina|Francisco}']],
+    parc: ['En el parque, le llamas desde lejos.', ['Un nombre breve, como {Mía|Max}', 'Da igual', 'Un nombre largo, como {Valentina|Francisco}']],
     gateau: ['Hay que escribir su nombre en la tarta.', ['Cuatro letras y listo', 'Da igual', 'Compraremos una tarta grande']],
     diminutif: ['¿Un nombre largo y un diminutivo para el día a día?', ['Me gusta la idea', 'Da igual', 'Mejor elegirlo corto']],
   },
@@ -210,7 +211,7 @@ export default {
     enregistrement: 'Tus respuestas y reacciones se guardan de forma anónima para mejorar las sugerencias.',
     erreur: 'No se han podido cargar los nombres. Comprueba tu conexión y vuelve a cargar la página.',
     sources: 'De dónde vienen las cifras',
-    sourcesTexte: 'Nacimientos en Francia: INSEE, fichero de nombres, edición 2025. Suiza: Oficina Federal de Estadística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabla 17-10-0147-01, 2026; esto no constituye una aprobación de este producto por parte de Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licencia CC BY 4.0, datos agrupados. Otros países, datos agrupados por grafía: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland y NISRA (Open Government Licence 3.0); Irlanda, CSO; Austria, Statistik Austria; Argentina, RENAPER, sexo deducido; Chequia, ČSÚ, datos adaptados; Noruega, SSB; Suecia, SCB; Finlandia, DVV; España, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages y Government of South Australia (CC BY 3.0 AU); Múnich, Landeshauptstadt München (dl-de/by-2-0); Polonia, registro PESEL (CC0); Chile, Registro Civil, paquete guaguas (CC0).',
+    sourcesTexte: 'Nacimientos en Francia: INSEE, fichero de nombres, edición 2025. Suiza: Oficina Federal de Estadística, STATPOP 2025. Canadá: adaptado de Statistics Canada, tabla 17-10-0147-01, 2026; esto no constituye una aprobación de este producto por parte de Statistics Canada. Quebec: Retraite Québec, Banque de prénoms, licencia CC BY 4.0, datos agrupados. Otros países, datos agrupados por grafía: Estados Unidos, Social Security Administration (CC0); Reino Unido, ONS, National Records of Scotland y NISRA (Open Government Licence 3.0); Irlanda, CSO; Austria, Statistik Austria; Argentina, RENAPER, sexo deducido; Chequia, ČSÚ, datos adaptados; Noruega, SSB; Suecia, SCB; Finlandia, DVV; España, INE (CC BY 4.0); Australia, NSW Registry of Births, Deaths and Marriages y Government of South Australia (CC BY 3.0 AU); Múnich, Landeshauptstadt München (dl-de/by-2-0); Polonia, registro PESEL (CC0); Chile, Registro Civil, paquete guaguas (CC0). Brasil, IBGE, censo de 2022.',
     sourcesLien: 'Enlaces y licencias (en francés)',
     sourcesFin: 'El estilo y el sonido de cada nombre son estimaciones.',
     retour: 'Volver', favoris: 'Mis favoritos',

@@ -216,7 +216,7 @@ def main():
         tot_monde[z] /= part
         tot_monde10[z] /= part
     tot_zones = {z: sum(sum(par_sexe(v, (z,), DER - 2)) for v in pays.values()) for z in AILLEURS}
-    lots, usages_langue = {}, {}
+    lots, usages_langue, ailleurs_part = {}, {}, {}
     fiches, L_pren, L_graph, L_stat, L_notes, L_zones, L_monde = [], [], [], [], [], [], []
     for p in sorted(lire_prenoms(), key=lambda p: cle(p["prenom"])):
         nom = p["prenom"]
@@ -279,9 +279,11 @@ def main():
         (proche, part_proche), (loin, part_loin) = ou_ailleurs(zones, recent_fr, tot, tot_zones), ou_monde(monde, pop, recent_fr, S, tot, tot_monde, tot_pop)
         ailleurs = loin if part_loin > 3 * part_proche else proche
         jeu = p["lot"] not in ("monde", "monde_2", "latin") or note["epe"] >= EPELER_JEU or recent_fr >= NAISSANCES_JEU
-        fiches.append(dict(jeu=jeu, n=nom, g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
+        ailleurs_part[nom] = part_loin if part_loin > 3 * part_proche else part_proche
+        fiches.append(dict(n=nom, **({} if jeu else {"cache": True}), g=sexe, v=[note[a] for a in ATTR], graphies=graph.get(nom, []), **{k: None if absent else faits[k] for k in ("moyenne_2023_2025", "annee_pic")}, **({"ailleurs": ailleurs} if ailleurs else {}),
                            **({"filles": faits["part_filles_2016_2025"]} if sexe == "x" and faits["part_filles_2016_2025"] != "" else {})))
-    ecrire_langues(VERSION, fiches, lots, usages_langue, list(ATTR), SEUIL_MIXTE)
+    ecrire("faits/frequences_langues.csv", ["prenom", "langue", "pays_reference", "naissances_equivalentes_france", "niveau", "source"],
+           ecrire_langues(VERSION, fiches, lots, usages_langue, ailleurs_part, list(ATTR), SEUIL_MIXTE))
     ecrire("faits/prenoms.csv", ["prenom", "cle", "sexe", "total_1900_2025", "moyenne_2023_2025", "annee_pic", "part_1970_1999", "part_filles_2016_2025", "origine", "origine_source"], L_pren)
     ecrire("faits/graphies.csv", ["prenom", "graphie", "type", "cle", "formes_insee", "total_1900_2025", "total_2023_2025"], L_graph)
     ecrire("faits/statistiques_insee.csv", ["prenom", "cle_graphie", "sexe", "annee", "nombre"], sorted(L_stat, key=lambda r: (cle(r[0]), r[1], r[2], r[3])))
@@ -300,10 +302,10 @@ def main():
             raise SystemExit(f"lien vers un prénom absent : {l}")
     ecrire("notes/liens.csv", ["prenom_a", "prenom_b", "type", "commentaire", "source"], [[*l.values(), "de_memoire_a_verifier"] for l in liens])
     ecrire("relecture.csv", ["Prénom", "Dans le jeu", "Sexe", "Naissances par an (2023-2025)", "Année du pic"] + [d[0] for d in ATTR.values()],
-           [[f["n"], "oui" if f["jeu"] else "non", {"f": "Fille", "m": "Garçon", "x": "Mixte"}[f["g"]], f["moyenne_2023_2025"], f["annee_pic"], *f["v"]] for f in fiches])
-    fiches = [{k: v for k, v in f.items() if k != "jeu"} for f in fiches if f["jeu"]]
+           [[f["n"], "non" if f.get("cache") else "oui", {"f": "Fille", "m": "Garçon", "x": "Mixte"}[f["g"]], f["moyenne_2023_2025"], f["annee_pic"], *f["v"]] for f in fiches])
     (RACINE / "base.json").write_text(json.dumps(dict(version=VERSION, source="INSEE, Fichier des prénoms, édition 2025 ; autres pays : voir faits/zones.csv", attributs=list(ATTR), prenoms=fiches), ensure_ascii=False, separators=(",", ":")).replace('{"n"', '\n{"n"'), encoding="utf-8")
-    print(len(L_pren), "prénoms dont", len(fiches), "dans le jeu", {s: sum(f["g"] == s for f in fiches) for s in "fmx"}, len(L_notes), "notes", len(L_stat), "lignes de statistiques")
+    jeu = [f for f in fiches if not f.get("cache")]
+    print(len(L_pren), "prénoms dont", len(jeu), "dans le jeu en français", {s: sum(f["g"] == s for f in jeu) for s in "fmx"}, len(L_notes), "notes", len(L_stat), "lignes de statistiques")
 
 if __name__ == "__main__":
     main()

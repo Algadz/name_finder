@@ -7,6 +7,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `../index.html` | la page |
 | `appli.js`, `style.css` | affichage, boutons, retour en arrière |
 | `langue.js` | choix de la langue (`?lang=en`, menu, navigateur) et traduction de la page |
+| `base-langue.js` | prénoms, fréquences et orthographes propres à chaque langue |
 | `langues/` | tous les textes, un fichier par langue : français, anglais, espagnol, allemand, portugais, italien |
 | `sauvegarde.js` | partie gardée dans le navigateur et questions déjà posées, retrouvée même quand la base s'agrandit |
 | `moteur.js` | réserve de questions par thème, duels et trios, choix des questions, apprentissage des goûts, classement, étape finale |
@@ -21,7 +22,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 
 Les fichiers de `langues/` ont tous les mêmes clés ; les tests signalent un oubli. Le français de l'accueil est dans `../index.html` (attributs `data-t`), celui du reste dans `langues/fr.js`. Une question a son texte dans `langues/`, et ses effets dans `moteur.js`, avec les réponses dans le même ordre. Pour une nouvelle langue : copier `langues/en.js`, le traduire, puis l'ajouter à `LANGUES` dans `langues/commun.js`.
 
-Les textes sont traduits, pas les chiffres : fréquence, mode et années 80-90 restent calculées sur la France dans toutes les langues.
+`base-langue.js` adapte la base à la langue, avec `donnees/langues/<langue>.json` : niveau de fréquence dans un pays de référence (France, États-Unis, Espagne, Allemagne, Brésil, Italie), orthographe locale (Lucía, Leonor), sexe, et prénoms masqués en français mais faciles ailleurs. La mode et les années 80-90 ne sont connues que pour la France : les autres langues n'en parlent pas. `n` identifie un prénom dans toutes les langues, `nom` est ce qu'on affiche. Un prénom masqué (`cache`) reste connu du moteur, pour le mode à deux.
 
 Le jeu lit directement `donnees/base.json` et `donnees/notes/liens.csv` : une correction de la base arrive dans le jeu dès qu'elle est dans `main`.
 
