@@ -1,0 +1,29 @@
+name: Apprendre
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [service/apprendre.js, jeu/apprentissage.js, jeu/moteur.js, .github/workflows/apprendre.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apprendre
+
+jobs:
+  apprendre:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.TOKENNAMEFINDER }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/cloudflare
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node service/apprendre.js

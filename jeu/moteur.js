@@ -16,7 +16,9 @@ const PRECIS = .05, INDIRECT = .1;
 
 // Poids d'une réaction : [note, bruit]. Un « non » est la réponse la plus courante, même pour un prénom du bon style :
 // il compte donc nettement moins qu'un « oui ». Un « presque » dit que la direction est bonne.
-const REACTION = { o: [1.3, .4], p: [.5, .8], n: [-.4, 1.5] };
+export const REACTION = { o: [1.3, .4], p: [.5, .8], n: [-.4, 1.5] };
+// Ce que les autres joueurs ont aimé : plafond de l'avantage donné aux prénoms aimés avec les coups de cœur du joueur.
+const AUSSI_MAX = .3;
 // Part minimale de filles (ou de garçons) pour proposer un prénom mixte.
 const PART_MIN = .075;
 // « Trop donné » : naissances par an à partir desquelles un prénom est pénalisé, si trois dans la classe gênent.
@@ -182,8 +184,11 @@ export const simplifier = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 const produit = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 const moins = (a, b) => a.map((q, i) => q - b[i]);
 
-/** base : contenu de donnees/base.json ; liens : paires de prénoms parents [[a, b], ...]. */
-export function creerMoteur(base, liens = []) {
+/**
+ * base : contenu de donnees/base.json ; liens : paires de prénoms parents [[a, b], ...].
+ * appris : ce que les parties des autres joueurs ont enseigné (voir apprentissage.js). Vide, il ne change rien.
+ */
+export function creerMoteur(base, liens = [], appris = {}) {
   const K = base.attributs, D = K.length;
   const rang = Object.fromEntries(K.map((k, i) => [k, i]));
   const seul = k => K.map(q => (q === k ? 1 : 0));
@@ -196,8 +201,19 @@ export function creerMoteur(base, liens = []) {
   const prenoms = base.prenoms.map(p => ({
     ...p,
     cles: [p.n, ...p.graphies].map(simplifier),
-    x: p.v.map((a, j) => Math.max(-2.2, Math.min(2.2, (a - moy[j]) / ecart[j])) * (ORIGINES.includes(K[j]) ? .7 : 1)),
+    // Les notes de style sont des estimations : les réactions des joueurs les corrigent un peu.
+    x: p.v.map((a, j) => Math.max(-2.2, Math.min(2.2, (a - moy[j]) / ecart[j])) * (ORIGINES.includes(K[j]) ? .7 : 1) + (appris.styles?.[p.n]?.[K[j]] ?? 0)),
+    attrait: appris.attraits?.[p.n] ?? 0,
   }));
+  const rangs = new Map(prenoms.map((p, i) => [p.n, i]));
+  // « Ceux qui ont aimé Romy ont aussi aimé Alma » : rang du premier → [[rang du second, force], ...].
+  const aussi = new Map(Object.entries(appris.aussi ?? {}).filter(([a]) => rangs.has(a))
+    .map(([a, l]) => [rangs.get(a), l.filter(([b]) => rangs.has(b)).map(([b, f]) => [rangs.get(b), f])]));
+  function aimesAvec(s) {
+    const t = new Map();
+    for (const i of s.favoris) for (const [j, f] of aussi.get(i) ?? []) t.set(j, Math.min(AUSSI_MAX, (t.get(j) ?? 0) + f));
+    return t;
+  }
 
   // Naissances par an pour le genre cherché : Max est donné surtout aux garçons, même s'il est mixte.
   const part = (p, genre) => (genre === 'a' ? 1 : p.g === 'x' ? (genre === 'f' ? p.filles ?? .5 : 1 - (p.filles ?? .5)) : p.g === genre ? 1 : 0);
@@ -283,10 +299,18 @@ export function creerMoteur(base, liens = []) {
       && (!o.anglais || p.v[rang.ang] >= 7) && (!o.allemand || p.v[rang.all] >= 7) && !o.exclus.includes(i);
   });
   const classement = s => {
-    const malus = aimeRare(s) ? 0 : s.rare ? MALUS_RARE / 2 : MALUS_RARE;
-    return possibles(s).filter(i => !s.refuses.includes(i))
-      .map(i => [i, produit(prenoms[i].x, s.w) + depart(prenoms[i], s.o.genre) - (naissances(prenoms[i], s.o.genre) < TRES_RARE ? malus : 0) - tropDonne(prenoms[i], s) - heurt(prenoms[i], s.o.famille)]).sort((a, b) => b[1] - a[1]);
+    const note = noter(s);
+    return possibles(s).filter(i => !s.refuses.includes(i)).map(i => [i, note(i)]).sort((a, b) => b[1] - a[1]);
   };
+  /** La note d'un prénom pour ce joueur, d'après tout ce qu'on sait. */
+  function noter(s) {
+    const malus = aimeRare(s) ? 0 : s.rare ? MALUS_RARE / 2 : MALUS_RARE, avec = aimesAvec(s);
+    return i => {
+      const p = prenoms[i];
+      return produit(p.x, s.w) + depart(p, s.o.genre) + p.attrait + (avec.get(i) ?? 0)
+        - (naissances(p, s.o.genre) < TRES_RARE ? malus : 0) - tropDonne(p, s) - heurt(p, s.o.famille);
+    };
+  }
 
   // Choisit la question qui départage le mieux les prénoms encore bien placés.
   function prochaineQuestion(s, hasard = Math.random) {
@@ -358,7 +382,7 @@ export function creerMoteur(base, liens = []) {
     return { t: 'D', a, b };
   }
 
-  const noter = (s, quoi, ligne) => s.trace?.[quoi].push(ligne);
+  const tracer = (s, quoi, ligne) => s.trace?.[quoi].push(ligne);
 
   /** i : rang de la réponse, ou liste de rangs pour les airs, où plusieurs choix sont possibles. */
   function repondre(s, i) {
@@ -373,14 +397,14 @@ export function creerMoteur(base, liens = []) {
         const voulues = pris.map(a => Object.keys(a[1])[0]);
         for (const k of ORIGINES) if (!voulues.includes(k)) juger(s, seul(k), -.1, INDIRECT);
       }
-      noter(s, 'reponses', ['S', q.k, [i].flat()]);
+      tracer(s, 'reponses', ['S', q.k, [i].flat()]);
       s.posees.push(q.k);
       s.journal.push(`${titre} → ${pris.map(a => adapter(a[0], s.o.genre)).join(', ')}`);
     } else if (q.t === 'D') {
       const A = prenoms[q.a], B = prenoms[q.b];
       if (i < 2) observer(s, moins(A.x, B.x), i ? -1 : 1, .5);
       else for (const p of [A, B]) observer(s, p.x, ...(i === 2 ? [.8, .6] : REACTION.n));
-      noter(s, 'reponses', ['D', A.n, B.n, i]);
+      tracer(s, 'reponses', ['D', A.n, B.n, i]);
       s.vus.push(q.a, q.b);
       if (i === 3) s.refuses.push(q.a, q.b);
       s.journal.push(`${A.n} ou ${B.n} → ${[A.n, B.n, 'les deux', 'aucun'][i]}`);
@@ -388,7 +412,7 @@ export function creerMoteur(base, liens = []) {
       const noms = q.l.map(z => prenoms[z].n);
       if (i < 3) for (const z of q.l) { if (z !== q.l[i]) observer(s, moins(prenoms[q.l[i]].x, prenoms[z].x), 1, .8); }
       else for (const z of q.l) observer(s, prenoms[z].x, ...REACTION.n);
-      noter(s, 'reponses', ['T', ...noms, i]);
+      tracer(s, 'reponses', ['T', ...noms, i]);
       s.vus.push(...q.l);
       if (i === 3) s.refuses.push(...q.l);
       s.journal.push(`${noms.join(', ')} → ${noms[i] ?? 'aucun'}`);
@@ -396,7 +420,7 @@ export function creerMoteur(base, liens = []) {
       s.vus.push(q.a);
       if (i === 1) { s.question = { t: 'P', a: q.a }; return; } // même étape : on demande ce qui coince
       observer(s, prenoms[q.a].x, ...REACTION[i ? 'n' : 'o']);
-      noter(s, 'reponses', ['R', prenoms[q.a].n, i ? 'n' : 'o']);
+      tracer(s, 'reponses', ['R', prenoms[q.a].n, i ? 'n' : 'o']);
       if (i) s.refuses.push(q.a);
       else reagir(s, q.a, 'o'); // déjà aimé : coup de cœur, inutile de le remontrer
       s.journal.push(`${prenoms[q.a].n} ? → ${i ? 'non' : 'oui'}`);
@@ -404,7 +428,7 @@ export function creerMoteur(base, liens = []) {
       const r = nuances(q.a)[i]?.[0] ?? 'p';
       nuancer(s, q.a, r);
       s.refuses.push(q.a);
-      noter(s, 'reponses', ['R', prenoms[q.a].n, r]);
+      tracer(s, 'reponses', ['R', prenoms[q.a].n, r]);
       s.reactions[q.a] = r;
       s.journal.push(`${prenoms[q.a].n} ? → ${LIBELLES[r]}`);
     }
@@ -475,8 +499,8 @@ export function creerMoteur(base, liens = []) {
     return true;
   }
 
-  // Tient compte des réactions, puis prépare la liste suivante.
-  function affiner(s) {
+  /** Apprend des réactions à la liste en cours. */
+  function tenirCompte(s) {
     for (const { i } of s.liste) {
       const r = s.reactions[i], x = prenoms[i].x;
       if (!r) continue;
@@ -484,8 +508,13 @@ export function creerMoteur(base, liens = []) {
       else nuancer(s, i, r);
       if (r !== 'o') s.refuses.push(i);
     }
+  }
+
+  // Tient compte des réactions, puis prépare la liste suivante.
+  function affiner(s) {
+    tenirCompte(s);
     s.sansCoup = s.liste.some(a => s.reactions[a.i] === 'o') ? 0 : s.sansCoup + 1;
-    noter(s, 'listes', s.liste.map(a => [prenoms[a.i].n, a.surprise ? 1 : 0]));
+    tracer(s, 'listes', s.liste.map(a => [prenoms[a.i].n, a.surprise ? 1 : 0]));
     s.montres.push(...s.liste.map(a => a.i));
     s.tour++;
     s.liste = composerListe(s);
@@ -525,7 +554,7 @@ export function creerMoteur(base, liens = []) {
   function choisirFinale(s, choix) {
     const f = s.finale, duel = f.aJouer.shift();
     f.joues.push(duel);
-    noter(s, 'finale', [...duel.map(i => prenoms[i].n), choix]);
+    tracer(s, 'finale', [...duel.map(i => prenoms[i].n), choix]);
     if (choix < 2) {
       f.victoires[duel[choix]] = (f.victoires[duel[choix]] ?? 0) + 1;
       f.restants = f.restants.filter(i => i !== duel[1 - choix]);
@@ -544,5 +573,5 @@ export function creerMoteur(base, liens = []) {
     .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
     .slice(0, FINALISTES);
 
-  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, parents, nuances };
+  return { questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances };
 }

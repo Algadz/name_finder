@@ -42,3 +42,18 @@ jobs:
         run: npx wrangler d1 migrations apply name-finder --remote
       - name: Publier le service
         run: npx wrangler deploy
+      - name: Vérifier que le service enregistre une partie
+        run: |
+          # Une partie d'essai, reconnaissable à son identifiant, retirée aussitôt.
+          id=00000000-0000-4000-8000-000000000000
+          service=https://name-finder.name-finder-jeu.workers.dev
+          partie='{"id":"'$id'","envoi":1,"langue":"fr","pays":"FR","genre":"a","moteur":1,"base":1,"langues":[],"reponses":[],"listes":[],"reactions":{"Alma":"o"},"finale":[],"finalistes":[]}'
+          envoyer() { curl -sS --retry 5 --retry-all-errors -o /dev/null -w '%{http_code}' -H "Origin: $1" -d "$partie" "$service/partie"; }
+          sql() { npx wrangler d1 execute name-finder --remote --json --command "$1" | jq -r '.[0].results[0].n'; }
+          test "$(envoyer https://ailleurs.example)" = 403
+          test "$(envoyer https://algadz.github.io)" = 204
+          n=$(sql "SELECT count(*) AS n FROM parties WHERE id = '$id' AND json_extract(contenu, '$.reactions.Alma') = 'o'")
+          npx wrangler d1 execute name-finder --remote --command "DELETE FROM parties WHERE id = '$id'" > /dev/null
+          test "$n" = 1
+          curl -sSf -H 'Origin: https://algadz.github.io' -D - "$service/appris?langue=fr" | head -c 1500
+          echo "Parties enregistrées : $(sql 'SELECT count(*) AS n FROM parties')"
