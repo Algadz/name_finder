@@ -1,0 +1,22 @@
+name: Accès Cloudflare
+description: Vérifie la clé et retrouve le compte. Ajoute CLOUDFLARE_ACCOUNT_ID à l'environnement.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+          echo "::error::Clé Cloudflare absente : aucun secret CLOUDFLARE_API_TOKEN ni TOKENNAMEFINDER dans ce dépôt."
+          exit 1
+        fi
+        if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          # La clé donne accès à un seul compte : on lui demande lequel.
+          reponse=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts)
+          if [ "$(jq '.result | length' <<< "$reponse")" != 1 ]; then
+            echo "::error::Compte Cloudflare introuvable à partir de la clé : ajouter le secret CLOUDFLARE_ACCOUNT_ID. Erreurs : $(jq -c '.errors' <<< "$reponse")"
+            exit 1
+          fi
+          compte=$(jq -r '.result[0].id' <<< "$reponse")
+          echo "::add-mask::$compte"
+          echo "CLOUDFLARE_ACCOUNT_ID=$compte" >> "$GITHUB_ENV"
+        fi
