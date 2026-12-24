@@ -5,26 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le jeu des prénoms</title>
 <meta name="description" content="Répondez à 15 questions, puis découvrez un par un des prénoms choisis selon vos goûts.">
-<meta name="theme-color" content="#ffd257" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#3b0d17" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#27397d" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1b2859" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="jeu/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
-<link rel="stylesheet" href="jeu/style.css?v=7">
-<script type="module" src="jeu/appli.js?v=9"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+FR+Moderne:wght@400&display=swap">
+<link rel="stylesheet" href="jeu/style.css?v=8">
+<script type="module" src="jeu/appli.js?v=10"></script>
 <!-- La page reste cachée le temps de choisir la langue, 3 secondes au plus. -->
 <script>document.documentElement.classList.add('attente');setTimeout(()=>document.documentElement.classList.remove('attente'),3000)</script>
 </head>
 <body>
 <main id="accueil">
-  <div class="penderie" aria-hidden="true">
-    <div class="tissu" data-tissu="0"><span class="etiquette">Ulysse</span></div>
-    <div class="tissu" data-tissu="1"><span class="etiquette">Romy</span></div>
-    <div class="tissu" data-tissu="2"><span class="etiquette">Gaspard</span></div>
-    <div class="tissu" data-tissu="3"><span class="etiquette">Alma</span></div>
-    <div class="tissu" data-tissu="4"><span class="etiquette">Malo</span></div>
-    <div class="tissu" data-tissu="5"><span class="etiquette">Céleste</span></div>
-  </div>
+  <div class="haut" id="salut"><div class="dire"><p class="bulle" id="bonjour">Bonjour ! On cherche ensemble ?</p></div></div>
   <div class="entree">
     <label class="langue"><span data-t="langue">Langue</span><select id="langue"></select></label>
     <h1 data-t="titre">Le prénom que vous n’aviez pas en tête</h1>

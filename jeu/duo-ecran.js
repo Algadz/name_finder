@@ -6,7 +6,7 @@ import { salon, creerSalon, terminer, echanger, echangerBientot } from './salon.
 const PAQUET_SIENS = 12, PAQUET_DEUX = 6;
 const RELIRE = 15_000;
 
-/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, COL, faire, afficher, annoncer, montrerImage }). */
+/** jeu : ce que appli.js prête ({ s(), ecran(), duo, T, nom, etiquette, ruban, scene, bulle, faits, sens, avecNom, echapper, avis, couture, faire, afficher, annoncer, montrerImage }). */
 export function creerEcranDuo(jeu) {
   const { duo, nom, etiquette, echapper } = jeu, T = jeu.T.duo;
   let ouvert = null, lienVisible = false;
@@ -104,7 +104,7 @@ ${a.ecarts.length ? `<table><caption>${T.ecarts}</caption><thead><tr><th scope="
     const s = jeu.s(), accords = duo.accords(s, c), siens = duo.aRegarder(s, c).length, r = duo.resultat(s, c);
     const mesVetos = duo.rangs(s.duo.vetos), sesVetos = duo.rangs(c.vetos).filter(i => !mesVetos.includes(i));
     const finalistes = r ? [...r.deux, ...r.proches] : [];
-    const palmares = finalistes.length ? `<div class="haut tissu palmares" ${jeu.tissu(4)}>${jeu.COL}${r.deux.length ? `<h3>${T.gardes}</h3>${r.deux.map(i => etiquette(i)).join('')}` : ''}${r.proches.length ? `<h3>${T.proches}</h3>${r.proches.map(i => etiquette(i)).join('')}` : ''}</div>
+    const palmares = finalistes.length ? `<div class="palmares">${r.deux.length ? `<h3>${T.gardes}</h3>${r.deux.map(jeu.ruban).join('')}` : ''}${r.proches.length ? `<h3>${T.proches}</h3>${r.proches.map(jeu.ruban).join('')}` : ''}</div>
 ${bouton('image', jeu.T.image.partager, true)}` : '';
     return { page: `<h2 tabindex="-1">${T.titre}</h2>${probleme()}${palmares}
 ${groupe(T.accords(accords.length), '', accords, boutonVeto)}${accords.length ? '' : `<p>${T.aucunAccord}</p>`}
@@ -124,14 +124,14 @@ ${sesVetos.length ? `<section><h3>${T.sesVetos}</h3><div class="rangee">${sesVet
     jeu.couture(p.vus, p.noms.length, T.avancePaquet(p.vus + 1, p.noms.length));
     const pour = (qui, l) => (l.length ? `<p><b>${qui}</b>${jeu.T.resume.separateur}${l.join(', ')}</p>` : '');
     const texte = siens ? `<p>${phrase(jeu.raisons(i)) || jeu.T.decale}</p>` : pour(T.vous, jeu.raisons(i)) + pour(T.autre, duo.raisonsAutre(s, c, i));
-    return { haut: `<div class="haut tissu" ${jeu.tissu(p.vus)}>${jeu.COL}<h2 tabindex="-1" class="entre">${etiquette(i, 'grand')}</h2><span class="surprise">${siens ? T.aimeParAutre : T.pourVousDeux}</span></div>`,
+    return { haut: jeu.scene(`<p class="bulle">${siens ? T.aimeParAutre : T.pourVousDeux}</p><h2 tabindex="-1" class="noms">${jeu.ruban(i)}</h2>`),
       panneau: `<div class="fiche">${jeu.avecNom(i)}${texte}${jeu.sens(i)}<small>${jeu.faits(i)}</small></div>${jeu.avis(['o', 'p', 'n'], 'avis')}${siens && duo.vetosRestants(s) ? `<button class="lien plus" data-duo="veto-paquet">${T.veto(duo.vetosRestants(s))}</button>` : ''}` };
   }
 
   function duels() {
     const s = jeu.s(), { faits, total } = duo.avancement(s), texte = jeu.T.avanceFinale(faits + 1, total);
     jeu.couture(faits, total, texte);
-    return { haut: `<div class="haut"><h2 tabindex="-1">${jeu.T.finale}</h2><div class="noms">${duo.duel(s).map((i, z) => `<button class="etiquette" data-duo="choisir" data-n="${z}">${nom(i)}</button>`).join('')}</div><small>${texte}</small></div>`,
+    return { haut: jeu.scene(`<div class="bulle"><h2 tabindex="-1">${jeu.T.finale}</h2><small>${texte}</small></div><div class="noms">${duo.duel(s).map((i, z) => `<button class="ruban" style="--l:${nom(i).length}" data-duo="choisir" data-n="${z}">${nom(i)}</button>`).join('')}</div>`),
       panneau: `<div class="choix deux"><button data-duo="choisir" data-n="2">${jeu.T.garderDeux}</button>${bouton('retour', T.plusTard)}</div>` };
   }
 

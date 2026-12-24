@@ -19,7 +19,6 @@ export default {
 
   // Prénoms
   avanceListe: (n, total) => `Nombre ${n} de ${total} antes del próximo ajuste`,
-  surprise: 'La sorpresa',
   decale: 'Se aparta un poco de tus respuestas',
   niveaux: ['Raro en España', 'Poco frecuente en España', 'Frecuente en España', 'Muy frecuente en España'],
   ailleurs: lieu => `más frecuente ${lieu}`,
@@ -36,6 +35,23 @@ export default {
   premiers: 'Primero buscamos tu estilo: nombres cercanos a tus respuestas y otros muy distintos.',
   toutVu: 'Ya lo has visto todo', toutVuTexte: 'Se han mostrado todos los nombres que cumplen tus criterios.',
   voirFavoris: 'Ver mis favoritos',
+
+  cigogne: {
+    titre: 'Una cigüeña blanca de papel recortado', bonjour: '¡Hola! ¿Buscamos juntos?', reflechit: 'Estoy pensando…',
+    oui: ['Oh, qué bonito.', 'Lo guardo bien calentito.', 'Este lo abrazamos fuerte.', '¡Qué hallazgo!', 'Te queda bien.', 'Lo presentía.'],
+    non: ['Anotado.', 'Eso me ayuda a afinar.', 'Ya veo mejor lo que buscas.', 'Ese estilo baja un poco.', 'Tus gustos se van aclarando.', 'Tengo otra pista.'],
+    presque: ['Nos acercamos.', 'Guardo la idea y cambio el detalle.', 'Ya sé qué ajustar.'],
+    serieOui: '¡Tres seguidos! Nos entendemos bien.', serieNon: 'Muy claro. Cambio de dirección.',
+    propose: ['¿Y este?', 'Mira lo que he encontrado.', 'Dilo en voz alta.', 'Este merece una mirada.'],
+    aime: nom => `Te gustó ${nom}. ¿Y este?`,
+    surprise: 'Una sorpresa, para mirar más lejos.', contraste: 'Distinto a propósito: me ayuda a captar tu estilo.',
+    touche: ['¡Ji, ji, qué cosquillas!', 'Tienes las manos suaves.', 'Tú también me caes bien.'],
+    attente: ['Tómate tu tiempo.', 'Pruébalo con tu apellido.', 'Imagínalo dentro de diez años.'],
+    pense: {
+      tri: n => `Ordeno ${pl(n, 'nombre', 'nombres')} según tus respuestas…`, contraste: 'Pruebo otro estilo…', surprise: '¿Y si salimos de lo habitual?',
+      moins: nom => `Lejos de ${nom} esta vez…`, presque: nom => `Como ${nom}, con un detalle menos…`, aime: nom => `En la misma línea que ${nom}…`, compare: 'Comparo con tus gustos…',
+    },
+  },
 
   // Miroir : suivi d'adjectifs de « mots »
   miroir: {

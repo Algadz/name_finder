@@ -25,7 +25,7 @@ export function placer(n, debut = 330, fin = BAS - 34) {
   return Array.from({ length: n }, (_, z) => ({ y: milieu + (z - (n - 1) / 2) * ecart, haut }));
 }
 
-function etoffe(c) { // le même denim que l'écran des finalistes
+function etoffe(c) { // un denim
   c.save();
   c.beginPath(); c.rect(0, 0, L, BAS); c.clip();
   c.fillStyle = '#44689b'; c.fillRect(0, 0, L, BAS);

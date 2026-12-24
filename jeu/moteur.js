@@ -4,6 +4,8 @@ import francais from './langues/fr.js';
 
 // À augmenter quand une même réponse ne produit plus les mêmes effets : enregistré avec chaque partie.
 export const MOTEUR = 1;
+// Ressemblance entre deux prénoms, de 0 à 1 : un quart des paires sont au-dessus de PROCHE, la moitié en dessous de LOIN.
+const PROCHE = .5, LOIN = .42;
 
 const ORIGINES = ['F', 'A', 'N', 'M', 'C', 'S', 'R', 'H'];
 const SON = ['lon', 'dou', 'voy'];
@@ -485,6 +487,26 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     return sortie.map((i, z) => ({ i, surprise: z >= base }));
   }
 
+  /**
+   * Ce que le moteur a en tête avant de montrer le prénom i : { pistes, lien }.
+   * pistes : les mieux placés du moment parmi ceux qui ne sont pas encore sortis, réactions en cours comprises.
+   * lien : [pourquoi lui, prénom de référence], d'après la dernière réaction puis les coups de cœur.
+   */
+  function reflexion(s, i, dernier) {
+    const t = structuredClone(s), ecartes = [i, ...s.montres, ...s.favoris, ...s.liste.map(a => a.i)];
+    tenirCompte(t);
+    const pistes = classement(t).map(a => a[0]).filter(j => !ecartes.includes(j) && !parents(i, j)).slice(0, 12);
+    const n = s.liste.findIndex(a => a.i === i), r = s.reactions[dernier];
+    const modele = [...s.favoris].sort((a, b) => proximite(b, i) - proximite(a, i))[0];
+    const lien = s.liste[n]?.surprise ? ['surprise']
+      : !s.montres.length && n % 2 ? ['contraste']
+        : n === 0 ? ['tri']
+          : r === 'n' && proximite(dernier, i) < LOIN ? ['moins', dernier]
+            : r && !['o', 'n'].includes(r) && proximite(dernier, i) > PROCHE ? ['presque', dernier]
+              : modele !== undefined && proximite(modele, i) > PROCHE ? ['aime', modele] : ['compare'];
+    return { pistes, lien };
+  }
+
   function raisons(s, i) {
     const p = prenoms[i];
     return K.map((k, j) => ({ k, poids: s.w[j] * p.x[j], haut: p.x[j] > 0 ? 1 : 0, force: Math.abs(p.x[j]), note: p.v[j] }))
@@ -626,5 +648,5 @@ export function creerMoteur(base, liens = [], textes = francais, appris = {}) {
     .sort((a, b) => (s.finale.victoires[b] ?? 0) - (s.finale.victoires[a] ?? 0) || produit(prenoms[b].x, s.w) - produit(prenoms[a].x, s.w))
     .slice(0, FINALISTES);
 
-  return { miroir, repondreMiroir, questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances, niveau };
+  return { reflexion, miroir, repondreMiroir, questionsRestantes, avancementQuestions, demanderQuestions, finalePossible, finaleConseillee, reporterFinale, demarrerFinale, duelFinale, choisirFinale, avancementFinale, finalistes, prenoms, nouvellePartie, trouver, possibles, classement, prochaineQuestion, repondre, composerListe, raisons, reagir, affiner, tenirCompte, noter, rangs, parents, nuances, niveau };
 }

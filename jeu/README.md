@@ -6,6 +6,7 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | --- | --- |
 | `../index.html` | la page |
 | `appli.js`, `style.css` | affichage, boutons, retour en arrière |
+| `cigogne.js` | la cigogne : dessin, mouvements, réactions ; ses répliques sont dans `langues/` (`cigogne`), ses réflexions viennent de `reflexion()` dans `moteur.js` |
 | `langue.js` | choix de la langue (`?lang=en`, menu, navigateur) et traduction de la page |
 | `base-langue.js` | prénoms, fréquences et orthographes propres à chaque langue |
 | `langues/` | tous les textes, un fichier par langue : français, anglais, espagnol, allemand, portugais, italien |
@@ -18,6 +19,10 @@ Page statique, sans installation ni construction. GitHub Pages la publie depuis 
 | `salon.js` | mode à deux : échanges avec l'autre téléphone, par [`../service/duo.js`](../service/duo.js) |
 | `image.js` | image des prénoms retenus, à envoyer aux proches ; le nom du jeu vient du titre de la page et l'adresse vient du site : rien à changer ici s'ils changent |
 | `tests/` | tests du moteur |
+
+## La cigogne
+
+Elle est douce et sûre d'elle : chaque réponse lui apprend quelque chose, elle ne boude pas et ne s'excuse jamais (un test le vérifie). Avant un prénom, elle montre ceux entre lesquels elle hésite : ce sont de vrais prénoms, les mieux classés du moment. Toucher la scène abrège. Après « Retour », elle n'attend pas.
 
 ## Ajouter ou corriger un texte
 

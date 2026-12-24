@@ -19,7 +19,6 @@ export default {
 
   // Prénoms
   avanceListe: (n, total) => `Name ${n} von ${total} bis zur nächsten Anpassung`,
-  surprise: 'Die Überraschung',
   decale: 'Ein kleiner Seitenschritt zu euren Antworten',
   niveaux: ['Selten in Deutschland', 'Nicht sehr häufig in Deutschland', 'Häufig in Deutschland', 'Sehr häufig in Deutschland'],
   ailleurs: lieu => `häufiger ${lieu}`,
@@ -36,6 +35,23 @@ export default {
   premiers: 'Zuerst suchen wir euren Stil: Namen, die zu euren Antworten passen, und ganz andere.',
   toutVu: 'Ihr habt alles gesehen', toutVuTexte: 'Alle Namen, die zu euren Kriterien passen, wurden gezeigt.',
   voirFavoris: 'Unsere Favoriten ansehen',
+
+  cigogne: {
+    titre: 'Ein weißer Storch aus Papier', bonjour: 'Hallo! Suchen wir zusammen?', reflechit: 'Ich überlege…',
+    oui: ['Oh, der ist schön.', 'Den halte ich schön warm.', 'Den drücken wir ganz fest.', 'Was für ein Fund!', 'Der passt zu euch.', 'Das habe ich geahnt.'],
+    non: ['Notiert.', 'Das hilft mir beim Zielen.', 'Jetzt sehe ich klarer, was ihr sucht.', 'Dieser Stil rückt etwas nach hinten.', 'Euer Geschmack wird deutlicher.', 'Ich habe eine andere Spur.'],
+    presque: ['Wir kommen näher.', 'Die Idee bleibt, das Detail ändert sich.', 'Ich weiß, was ich anpasse.'],
+    serieOui: 'Drei in Folge! Wir verstehen uns.', serieNon: 'Ganz klar. Ich ändere die Richtung.',
+    propose: ['Und dieser hier?', 'Schaut, was ich gefunden habe.', 'Sagt ihn einmal laut.', 'Der ist einen Blick wert.'],
+    aime: nom => `${nom} hat euch gefallen. Und dieser?`,
+    surprise: 'Eine Überraschung, um weiter zu schauen.', contraste: 'Mit Absicht anders: So erkenne ich euren Stil.',
+    touche: ['Hihi, das kitzelt!', 'Ihr habt sanfte Hände.', 'Ich mag euch auch.'],
+    attente: ['Lasst euch Zeit.', 'Probiert ihn mit eurem Nachnamen.', 'Stellt ihn euch in zehn Jahren vor.'],
+    pense: {
+      tri: n => `Ich sortiere ${pl(n, 'Namen', 'Namen')} nach euren Antworten…`, contraste: 'Ich probiere einen anderen Stil…', surprise: 'Und abseits der üblichen Wege?',
+      moins: nom => `Diesmal weit weg von ${nom}…`, presque: nom => `Wie ${nom}, nur ein Detail anders…`, aime: nom => `Im selben Stil wie ${nom}…`, compare: 'Ich vergleiche mit eurem Geschmack…',
+    },
+  },
 
   // Miroir : suivi d'adjectifs de « mots »
   miroir: {

@@ -25,6 +25,14 @@ test('chaque langue a tous les textes', () => {
   }
 });
 
+test('la cigogne ne s’excuse jamais et ne dit pas s’être trompée', () => {
+  const excuse = /pardon|désolé|excus|oups|tromp|erreur|sorry|oops|mistake|wrong|perd[oó]n|lo siento|error|equivoc|tut mir leid|entschuldig|fehler|geirrt|desculp|engan|\berr[oe]|scus|sbagli|spiac/i;
+  const repliques = v => (typeof v === 'function' ? [v('Alma')] : typeof v === 'string' ? [v] : Object.values(v).flatMap(repliques));
+  for (const [l, { cigogne: { pense: { tri, ...pense }, ...reste } }] of Object.entries(textes)) {
+    for (const r of [tri(1789), ...repliques(pense), ...repliques(reste)]) assert.doesNotMatch(r, excuse, l);
+  }
+});
+
 test('chaque question a un texte par réponse', () => {
   for (const [l, t] of Object.entries(textes)) {
     assert.equal(Object.keys(t.questions).length, QUESTIONS.length, l);

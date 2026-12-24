@@ -20,7 +20,6 @@ export default {
 
   // Prénoms
   avanceListe: (n, total) => `Prénom ${n} sur ${total} avant le prochain ajustement`,
-  surprise: 'La surprise',
   decale: 'Un pas de côté par rapport à vos réponses',
   // Fréquence dans le pays de référence de la langue, de rare à très courant.
   niveaux: ['Rare en France', 'Peu courant en France', 'Courant en France', 'Très courant en France'],
@@ -38,6 +37,24 @@ export default {
   premiers: 'On cherche d’abord votre style : des prénoms proches de vos réponses, d’autres très différents.',
   toutVu: 'Vous avez tout vu', toutVuTexte: 'Tous les prénoms correspondant à vos critères ont été montrés.',
   voirFavoris: 'Voir mes coups de cœur',
+
+  // La cigogne parle à la première personne. Douce et sûre d'elle : une réponse lui apprend quelque chose, elle ne s'excuse jamais.
+  cigogne: {
+    titre: 'Une cigogne blanche en papier découpé', bonjour: 'Bonjour ! On cherche ensemble ?', reflechit: 'Je réfléchis…',
+    oui: ['Oh, il est joli.', 'Je le garde au chaud.', 'Celui-là, on le serre fort.', 'Quelle belle trouvaille !', 'Il vous va bien.', 'J’en étais presque sûre.'],
+    non: ['Bien noté.', 'Ça m’aide à viser plus juste.', 'Je vois mieux ce que vous cherchez.', 'Ce style recule un peu.', 'Vos goûts se précisent.', 'J’ai une autre piste.'],
+    presque: ['On s’approche.', 'Je garde l’idée, je change le détail.', 'Je sais quoi ajuster.'],
+    serieOui: 'Trois de suite ! On se comprend bien.', serieNon: 'Très clair. Je change de direction.',
+    propose: ['Et celui-ci ?', 'Regardez ce que j’ai trouvé.', 'Dites-le à voix haute.', 'Celui-ci mérite un regard.'],
+    aime: nom => `Vous avez aimé ${nom}. Et celui-ci ?`,
+    surprise: 'Une surprise, pour voir plus loin.', contraste: 'Différent, exprès : il m’aide à cerner votre style.',
+    touche: ['Hihi, ça chatouille !', 'Vous avez les mains douces.', 'Moi aussi, je vous aime bien.'],
+    attente: ['Prenez votre temps.', 'Essayez-le avec votre nom de famille.', 'Imaginez-le dans dix ans.'],
+    pense: {
+      tri: n => `Je trie ${pl(n, 'prénom', 'prénoms')} selon vos réponses…`, contraste: 'Je teste un autre style…', surprise: 'Et si on sortait des sentiers battus…',
+      moins: nom => `Loin de ${nom}, cette fois…`, presque: nom => `Comme ${nom}, avec un détail en moins…`, aime: nom => `Dans le même esprit que ${nom}…`, compare: 'Je compare avec vos goûts…',
+    },
+  },
 
   // Miroir : suivi d'adjectifs de « mots »
   miroir: {

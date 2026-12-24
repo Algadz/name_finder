@@ -7,10 +7,10 @@ import { creerDuo, nouveauDuo, lireInvitation } from './duo.js';
 import { salon, rejoindreSalon, remettreSalon, quitterSalon, echanger } from './salon.js';
 import { creerEcranDuo } from './duo-ecran.js';
 import { creerImage, adresseJeu } from './image.js';
+import { creerCigogne, tirage } from './cigogne.js';
 
 const $ = id => document.getElementById(id);
 const CLE = 'jeu-prenoms-5', CLE_MEMOIRE = 'jeu-prenoms-deja-pose';
-const TISSUS = 6;
 // Un double appui ne doit pas répondre aussi à l'écran suivant.
 const PAUSE = 250;
 const IMAGE_MAX = 5;
@@ -21,6 +21,9 @@ let ecran = 'accueil'; // accueil, question, prenom, miroir, conseil, finale, fi
 let coince = false;    // « Presque » vient d'être touché : on demande ce qui coince
 let ouvert = null;     // prénom déplié dans le carnet
 let affiche = 0;
+let geste = null;      // ce que le joueur vient de faire, { i, r } pour un avis : la cigogne y réagit. null après un retour
+let presente = null;   // dernier prénom présenté : le même ne se fait pas attendre deux fois
+let serie = 0;         // avis identiques de suite : positif pour des coups de cœur, négatif pour des refus
 const pile = [];       // états précédents, pour le retour
 
 const echapper = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -42,9 +45,11 @@ function memoriser(q) {
 const COEUR = '<svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 10 2.2C22 12 19 15.5 12 21z"/></svg>';
 const CROIX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 const VAGUE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-6 6-6 9-2s6 4 9-2"/></svg>';
-const COL = '<svg class="col" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0005" d="M0 0h400Q200 96 0 0"/><path fill="none" stroke="var(--col)" stroke-width="30" d="M-20-6Q200 102 420-6"/><path fill="none" stroke="#0003" stroke-width="30" stroke-dasharray="2 5" d="M-20-6Q200 102 420-6"/></svg>';
 const etiquette = (i, plus = '') => `<span class="etiquette ${plus}" style="--l:${nom(i).length}">${nom(i)}</span>`;
-const tissu = n => `data-tissu="${n % TISSUS}"`;
+const ruban = i => `<span class="ruban" style="--l:${nom(i).length}">${nom(i)}</span>`;
+/** Le haut de l'écran : ce que dit la cigogne et les prénoms à gauche, elle à droite. */
+const scene = (contenu, plus = '') => `<div class="haut ${plus}"><div class="dire">${contenu}</div></div>`;
+const bulle = titre => `<h2 tabindex="-1" class="bulle">${titre}</h2>`;
 
 function couture(fait, total, texte) {
   $('couture').innerHTML = Array.from({ length: total }, (_, z) => `<i class="${z < fait ? 'fait' : z === fait ? 'ici' : ''}"></i>`).join('');
@@ -66,7 +71,9 @@ function afficher() {
   $('accueil').hidden = jeu;
   $('jeu').hidden = !jeu;
   affiche = performance.now();
-  if (!jeu) return accueil();
+  passer = null;
+  venue++;
+  if (!jeu) { geste = null; return accueil(); }
   if (ecran === 'question') question();
   else if (ecran === 'prenom') prenom();
   else if (ecran === 'conseil') conseil();
@@ -74,6 +81,8 @@ function afficher() {
   else if (ecran === 'miroir') miroir();
   else if (ecran === 'fini') fini();
   else aDeux();
+  installer();
+  geste = null;
   carnet();
   barre();
   scrollTo(0, 0);
@@ -84,6 +93,70 @@ const surDuo = () => ecran === 'invitation' || ecran.startsWith('duo');
 function aDeux() {
   const { page, haut, panneau } = ecranDuo.rendre(ecran, invite);
   $('scene').innerHTML = page ? `<div class="panneau duo">${page}</div>` : `${haut}<div class="panneau">${panneau}</div>`;
+}
+
+// ---------- La cigogne
+
+const C = T.cigogne, tirer = tirage();
+const dire = texte => { const b = $('dit'); if (b) { b.textContent = texte.replace(/ (?=[?!:;])/g, '\u00a0'); b.classList.remove('neuve'); void b.offsetWidth; b.classList.add('neuve'); } };
+const cigogne = creerCigogne({
+  titre: C.titre,
+  toucher() { if (!passer) { cigogne.reagir('touche'); dire(tirer('touche', C.touche)); } },
+  attendre() { if (ecran === 'prenom' && !coince && !passer) dire(tirer('attente', C.attente)); },
+});
+const famille = r => (r === 'o' ? 'oui' : r === 'n' ? 'non' : r ? 'presque' : 'note');
+/** Après chaque écran : la cigogne prend sa place et réagit à ce que le joueur vient de faire. */
+function installer() {
+  const haut = $('scene').querySelector('.haut:not(.duo .haut)');
+  if (!haut) return;
+  cigogne.placer(haut, s.qn / 15);
+  if (ecran === 'prenom' && !coince) return; // presenter() s'en charge
+  cigogne.reagir(!geste ? 'hoche' : ecran === 'finale' && !moteur.duelFinale(s) ? 'danse' : coince ? 'penche' : famille(geste.r));
+}
+
+let venue = 0, passer = null; // passer : abrège la réflexion en cours
+/** Elle réagit au dernier avis, réfléchit entre de vrais prénoms du classement, puis montre le sien. */
+async function presenter(a, n) {
+  const moi = venue, haut = $('scene').querySelector('.haut'), panneau = $('scene').querySelector('.panneau'), { i, r } = geste ?? {};
+  const { pistes, lien: [pourquoiLui, reference] } = moteur.reflexion(s, a.i, i);
+  const complet = n === 0, premiere = complet && !s.montres.length;
+  const propos = premiere ? T.premiers : complet ? T.ajuste : pourquoiLui === 'aime' ? C.aime(nom(reference)) : ['surprise', 'contraste'].includes(pourquoiLui) ? C[pourquoiLui] : tirer('propose', C.propose);
+  if (!geste || presente === a.i) { dire(propos); cigogne.reagir('offre'); return; }
+  presente = a.i;
+
+  let vite = false, reprendre = null;
+  const pause = ms => (vite || cigogne.calme ? undefined : new Promise(ok => { const m = setTimeout(ok, ms); reprendre = () => { clearTimeout(m); ok(); }; }));
+  passer = () => { vite = true; reprendre?.(); };
+  haut.classList.add('reflechit');
+  panneau.classList.add('attend');
+  panneau.inert = true;
+  if (r) {
+    serie = r === 'o' ? Math.max(1, serie + 1) : r === 'n' ? Math.min(-1, serie - 1) : 0;
+    cigogne.reagir(serie === 3 ? 'calin' : famille(r), true);
+    dire(serie === 3 ? C.serieOui : serie === -3 ? C.serieNon : tirer(famille(r), C[famille(r)]));
+    await pause(750);
+    if (moi !== venue) return;
+  }
+  const melange = l => l.sort(() => Math.random() - .5);
+  const candidats = melange([a.i, ...melange(pistes).slice(0, complet ? 3 : 2)]);
+  cigogne.reagir('pense', true);
+  haut.insertAdjacentHTML('beforeend', `<div class="pensee" aria-hidden="true"><p>${complet ? C.pense.tri(moteur.possibles(s).length) : reference === undefined ? C.pense[pourquoiLui] : C.pense[pourquoiLui](nom(reference))}</p><div>${candidats.map(z => `<span>${nom(z)}</span>`).join('')}</div><i></i><i></i></div>`);
+  const nuage = haut.querySelector('.pensee'), mots = [...nuage.querySelectorAll('span')], etape = complet ? 160 : 80;
+  dire('');
+  for (const m of mots) { await pause(etape); m.classList.add('vu'); }
+  await pause(complet ? 450 : 240);
+  for (const [z, m] of mots.entries()) if (candidats[z] !== a.i) { await pause(etape); m.classList.add('non'); }
+  mots[candidats.indexOf(a.i)].classList.add('elu');
+  await pause(complet ? 380 : 240);
+  if (moi !== venue) return;
+  passer = null;
+  nuage.remove();
+  haut.classList.remove('reflechit');
+  panneau.classList.remove('attend');
+  panneau.inert = false;
+  affiche = performance.now();
+  dire(propos);
+  cigogne.reagir('propose');
 }
 /** Le bouton « À deux » reste à portée pendant toute la partie, une fois l'invitation envoyée. */
 function barre() {
@@ -102,7 +175,12 @@ function rafraichir() {
   if (actif) $('scene').querySelector(`[data-duo="${actif.duo}"]${actif.n ? `[data-n="${actif.n}"]` : ''}`)?.focus({ preventScroll: true });
 }
 
+function saluer() {
+  cigogne.placer($('salut'), .5);
+  cigogne.reagir('coucou');
+}
 function accueil() {
+  if ($('salut').querySelector('.cigogne') === null) saluer();
   $('encours').hidden = !s;
   $('formulaire').hidden = !!s;
   $('recommencer').setAttribute('aria-expanded', !s);
@@ -113,36 +191,35 @@ function accueil() {
 
 function question() {
   const q = s.question, bouton = (texte, i) => `<button data-i="${i}">${texte}</button>`;
-  const nomme = (i, z) => `<button class="etiquette" data-i="${z}">${nom(i)}</button>`;
+  const nomme = (i, z) => `<button class="ruban" style="--l:${nom(i).length}" data-i="${z}">${nom(i)}</button>`;
   const { faits, total } = moteur.avancementQuestions(s);
   couture(faits, total, T.avanceQuestions(faits + 1, total));
-  let haut, bas, etoffe = '';
+  let haut, bas;
   if (q.t === 'D') {
-    haut = `<h2 tabindex="-1">${T.duel}</h2><div class="noms">${nomme(q.a, 0)}${nomme(q.b, 1)}</div>`;
+    haut = `${bulle(T.duel)}<div class="noms">${nomme(q.a, 0)}${nomme(q.b, 1)}</div>`;
     bas = `<div class="choix deux">${bouton(T.lesDeux, 2)}${bouton(T.aucunDeux, 3)}</div>`;
   } else if (q.t === 'T') {
-    haut = `<h2 tabindex="-1">${T.trio}</h2><div class="noms t">${q.l.map(nomme).join('')}</div>`;
+    haut = `${bulle(T.trio)}<div class="noms">${q.l.map(nomme).join('')}</div>`;
     bas = `<div class="choix">${bouton(T.aucunTrois, 3)}</div>`;
   } else if (q.t === 'R' || q.t === 'P') {
-    etoffe = tissu(s.qn);
-    haut = `${COL}<h2 tabindex="-1" class="entre">${etiquette(q.a, 'grand')}</h2>`;
-    bas = q.t === 'R' ? `<h3 style="text-align:center">${T.reaction}</h3>${avis([0, 1, 2], 'i')}`
+    haut = `${bulle(q.t === 'R' ? T.reaction : T.coince)}<div class="noms">${ruban(q.a)}</div>`;
+    bas = q.t === 'R' ? avis([0, 1, 2], 'i')
       : raisonsPresque(moteur.nuances(q.a).map(([, mot], i) => [i, mot]), 'i', moteur.nuances(q.a).length);
   } else {
     const [titre, choix] = T.questions[q.k], plusieurs = plusieursReponses(q.k), dernier = choix.length - 1;
-    haut = `<h2 tabindex="-1">${titre}</h2>${plusieurs ? `<p>${T.plusieurs}</p>` : `<small>${places()}</small>`}`;
+    haut = `<div class="bulle"><h2 tabindex="-1">${titre}</h2><small>${plusieurs ? T.plusieurs : places()}</small></div>`;
     const textes = choix.map(t => adapter(t, s.o.genre, T.journal.ou));
     bas = `<div class="choix ${plusieurs ? 'deux' : textes.some(t => t.length > 24) ? 'long' : ''}">${textes.map((t, i) => (plusieurs && i < dernier
       ? `<button data-multi="${i}" aria-pressed="false">${t}</button>` : bouton(t, i))).join('')}</div>${plusieurs ? `<button class="principal" id="valider" disabled>${T.valider}</button>` : ''}`;
   }
-  $('scene').innerHTML = `<div class="haut ${etoffe && 'tissu'}" ${etoffe}>${haut}</div><div class="panneau">${bas}</div>`;
+  $('scene').innerHTML = `${scene(haut)}<div class="panneau">${bas}</div>`;
 }
 
 /** Les trois boutons sont toujours dans le même ordre et à la même place. */
 function avis([oui, presque, non], attribut) {
   return `<div class="trois"><button data-${attribut}="${non}">${CROIX}${T.non}</button><button data-${attribut}="${presque}">${VAGUE}${T.presque}</button><button data-${attribut}="${oui}">${COEUR}${T.oui}</button></div>`;
 }
-const raisonsPresque = (liste, attribut, autre) => `<h3 style="text-align:center">${T.coince}</h3><div class="choix deux">${[...liste, [autre, T.jeNeSaisPas]].map(([k, mot]) => `<button data-${attribut}="${k}">${mot}</button>`).join('')}</div>`;
+const raisonsPresque = (liste, attribut, autre) => `<div class="choix deux">${[...liste, [autre, T.jeNeSaisPas]].map(([k, mot]) => `<button data-${attribut}="${k}">${mot}</button>`).join('')}</div>`;
 
 function places() {
   const total = moteur.possibles(s).length;
@@ -171,23 +248,24 @@ function pourquoi(i) {
 function prenom() {
   const a = courant(), n = s.liste.indexOf(a);
   couture(n, s.liste.length, T.avanceListe(n + 1, s.liste.length));
-  $('scene').innerHTML = `<div class="haut tissu" ${tissu(s.montres.length + n)}>${COL}<h2 tabindex="-1" class="${coince ? '' : 'entre'}">${etiquette(a.i, 'grand')}</h2>${a.surprise ? `<span class="surprise">${T.surprise}</span>` : ''}</div>
+  $('scene').innerHTML = `${scene(`<p id="dit" class="bulle" role="status">${coince ? T.coince : ''}</p><h2 tabindex="-1" class="noms">${ruban(a.i)}</h2>`)}
 <div class="panneau">${coince ? raisonsPresque(moteur.nuances(a.i), 'r', 'p')
     : `<div class="fiche">${avecNom(a.i)}<p>${pourquoi(a.i)}</p>${sens(a.i)}<small>${faits(a.i)}</small></div>${avis(['o', '?', 'n'], 'r')}${moteur.questionsRestantes(s) ? `<button class="lien plus" data-plus>${T.plusDeQuestions}</button>` : ''}`}</div>`;
+  if (!coince) presenter(a, n);
 }
 
 // Ce que ses coups de cœur disent du joueur, et que ses réponses ne disaient pas.
 function miroir() {
   const { aime, dit, noms } = moteur.miroir(s), mots = l => `<strong>${l.map(([k, haut]) => T.mots[k][haut]).join(', ')}</strong>`;
   couture(1, 1, T.miroir.titre);
-  $('scene').innerHTML = `<div class="haut miroir"><h2 tabindex="-1">${T.miroir.titre}</h2>${dit.length ? `<p>${T.miroir.dit} ${mots(dit)}</p>` : ''}<p>${dit.length ? T.miroir.mais : T.miroir.aime} ${mots(aime)}</p><div class="rangee centre">${noms.slice(-6).map(i => etiquette(i)).join('')}</div></div>
+  $('scene').innerHTML = `${scene(`<div class="bulle"><h2 tabindex="-1">${T.miroir.titre}</h2>${dit.length ? `<p>${T.miroir.dit} ${mots(dit)}</p>` : ''}<p>${dit.length ? T.miroir.mais : T.miroir.aime} ${mots(aime)}</p></div><div class="rangee centre">${noms.slice(-4).map(i => etiquette(i)).join('')}</div>`)}
 <div class="panneau"><div class="choix"><button class="principal" data-miroir="1">${T.miroir.explorer}</button><button data-miroir="0">${T.miroir.garder}</button></div></div>`;
 }
 
 // On propose la finale au moment où elle devient utile, sans jamais l'imposer.
 function conseil() {
   couture(1, 1, T.carnetBouton(s.favoris.length));
-  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.conseil(s.favoris.length, moteur.finaleConseillee(s) === 'panne')}</h2><p>${T.conseilTexte}</p><div class="rangee centre" aria-hidden="true">${s.favoris.slice(-12).map(i => etiquette(i)).join('')}</div></div>
+  $('scene').innerHTML = `${scene(`<div class="bulle"><h2 tabindex="-1">${T.conseil(s.favoris.length, moteur.finaleConseillee(s) === 'panne')}</h2><p>${T.conseilTexte}</p></div><div class="rangee centre" aria-hidden="true">${s.favoris.slice(-6).map(i => etiquette(i)).join('')}</div>`)}
 <div class="panneau"><div class="choix"><button class="principal" data-f="demarrer">${T.departager}</button><button data-f="reporter">${T.continuer}</button></div></div>`;
 }
 
@@ -196,18 +274,18 @@ function finale() {
   if (duel) {
     const { faits: n, total } = moteur.avancementFinale(s);
     couture(n, total, T.avanceFinale(n + 1, total));
-    $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.finale}</h2><div class="noms">${duel.map((i, z) => `<button class="etiquette" data-f="${z}">${nom(i)}</button>`).join('')}</div><small>${T.avanceFinale(n + 1, total)}</small></div>
+    $('scene').innerHTML = `${scene(`<div class="bulle"><h2 tabindex="-1">${T.finale}</h2><small>${T.avanceFinale(n + 1, total)}</small></div><div class="noms">${duel.map((i, z) => `<button class="ruban" style="--l:${nom(i).length}" data-f="${z}">${nom(i)}</button>`).join('')}</div>`)}
 <div class="panneau"><div class="choix deux"><button data-f="2">${T.garderDeux}</button><button data-f="quitter">${T.continuer}</button></div></div>`;
     return;
   }
   couture(1, 1, T.finalistes);
-  $('scene').innerHTML = `<div class="haut tissu palmares" ${tissu(4)}>${COL}<h2 tabindex="-1">${T.finalistes}</h2>${moteur.finalistes(s).map(i => etiquette(i, 'entre')).join('')}</div>
+  $('scene').innerHTML = `${scene(`${bulle(T.finalistes)}<div class="noms">${moteur.finalistes(s).map(ruban).join('')}</div>`, 'palmares')}
 <div class="panneau">${sondage()}<div class="choix deux"><button class="principal" data-image>${T.image.partager}</button><button data-bilan>${T.bilan}</button><button data-f="demarrer">${T.refaire}</button><button data-f="quitter">${T.continuer}</button><button data-duo="ouvrir">${T.duo.jouer}</button></div><textarea class="champ" rows="5" readonly hidden aria-label="${T.bilan}"></textarea></div>`;
 }
 
 function fini() {
   couture(1, 1, T.toutVu);
-  $('scene').innerHTML = `<div class="haut"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div><div class="panneau">${sondage()}<button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
+  $('scene').innerHTML = `${scene(`<div class="bulle"><h2 tabindex="-1">${T.toutVu}</h2><p>${T.toutVuTexte}</p></div>`)}<div class="panneau">${sondage()}<button class="principal" data-carnet>${T.voirFavoris}</button></div>`;
 }
 
 // ---------- « Avez-vous trouvé ? » : la seule mesure directe de l'utilité du jeu
@@ -370,6 +448,7 @@ function aimer(i) {
  * vue : écran suivant, pour le mode à deux ; l'action peut aussi le rendre. Sinon, il dépend de l'état de la partie.
  */
 function faire(action, vue) {
+  geste ??= {};
   pile.push(JSON.stringify({ ecran, coince, s }));
   history.pushState({ n: pile.length }, '');
   const rendue = action();
@@ -387,13 +466,11 @@ function suivre(vue) {
   else {
     if (!s.liste) {
       s.liste = moteur.composerListe(s);
-      annoncer(s.montres.length ? T.ajuste : T.premiers);
     } else if (s.liste.length && !courant() && s.finaleReportee !== s.favoris.length && moteur.miroir(s)) {
       ecran = 'miroir'; // jamais juste après la proposition de finale
       return montrer();
     } else if (s.liste.length && !courant()) {
       moteur.affiner(s);
-      annoncer(T.ajuste);
     }
     ecran = s.liste.length ? 'prenom' : 'fini';
   }
@@ -419,7 +496,8 @@ addEventListener('popstate', e => {
   if (n === pile.length) return;
   $('carnet').close();
   $('image').close();
-  ouvert = null;
+  ouvert = geste = null;
+  serie = 0;
   const { id, envoi, utile } = s;
   while (pile.length > n) ({ ecran, coince, s } = JSON.parse(pile.pop()));
   if (s?.id === id) Object.assign(s, { envoi, utile }); // le numéro d'envoi ne recule jamais, et l'avis reste
@@ -432,22 +510,27 @@ addEventListener('popstate', e => {
 
 const choisis = () => [...document.querySelectorAll('[data-multi][aria-pressed=true]')].map(b => +b.dataset.multi);
 $('scene').onclick = e => {
+  if (passer && e.target.closest('.haut')) return passer();
   const b = e.target.closest('button');
   if (!b || performance.now() - affiche < PAUSE) return;
   const d = b.dataset;
   if (d.duo === 'ouvrir') ouvrirDuo();
   else if (d.utile) repondreUtile(d.utile);
-  else if (d.duo || d.avis) ecranDuo.agir(b);
+  else if (d.duo || d.avis) { if (d.avis) geste = { r: d.avis }; ecranDuo.agir(b); }
   else if (d.multi) {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
     $('valider').disabled = !choisis().length;
   } else if (b.id === 'valider' || d.i) {
-    const reponse = d.i ? +d.i : choisis();
+    const reponse = d.i ? +d.i : choisis(), q = s.question;
+    if (q.t === 'R') geste = { r: ['o', 'p', 'n'][reponse] };
     faire(() => { memoriser(s.question); moteur.repondre(s, reponse); });
   } else if (d.miroir) faire(() => moteur.repondreMiroir(s, d.miroir === '1'));
   else if ('plus' in d) faire(() => moteur.demanderQuestions(s));
   else if (d.r === '?') faire(() => { coince = true; });
-  else if (d.r) faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
+  else if (d.r) {
+    geste = { i: courant().i, r: d.r };
+    faire(() => { coince = false; moteur.reagir(s, courant().i, d.r); });
+  }
   else if (d.f) faire(() => {
     if (d.f === 'demarrer') moteur.demarrerFinale(s);
     else if (d.f === 'reporter') moteur.reporterFinale(s);
@@ -465,6 +548,7 @@ $('scene').onclick = e => {
 // Clavier : flèches pour les duels et les réactions, chiffres pour les réponses.
 addEventListener('keydown', e => {
   if (ecran === 'accueil' || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,textarea')) return;
+  if (passer) { if (/^(Arrow|\d| |Enter)/.test(e.key)) { e.preventDefault(); passer(); } return; }
   const trois = $('scene').querySelectorAll('.trois button'), noms = $('scene').querySelectorAll('.noms button');
   const b = trois.length ? trois[['ArrowLeft', 'ArrowDown', 'ArrowRight'].indexOf(e.key)]
     : noms.length ? noms[['ArrowLeft', 'ArrowRight'].indexOf(e.key)]
@@ -494,6 +578,8 @@ $('formulaire').onsubmit = e => {
 };
 function commencer(reglages) {
   coince = false;
+  presente = null;
+  serie = 0;
   s = moteur.nouvellePartie({ langue: LANGUE, ...reglages, recents: memoire() });
   s.id = crypto.randomUUID(); // tiré à chaque partie : rien ne relie deux parties
 }
@@ -551,7 +637,8 @@ traduirePage($('langue'));
 // Jouer en anglais ou en allemand : le prénom doit d'abord bien se dire dans cette langue. Le joueur peut décocher.
 $('anglais').checked = LANGUE === 'en';
 $('allemand').checked = LANGUE === 'de';
-document.querySelectorAll('.penderie .tissu').forEach(e => e.insertAdjacentHTML('afterbegin', COL));
+$('bonjour').textContent = C.bonjour;
+saluer();
 // Après un rechargement, la pile est vide : on remonte à l'entrée de l'accueil.
 if (history.state?.n) history.go(-history.state.n);
 try {
@@ -571,7 +658,7 @@ try {
   s = relire();
   ecranDuo = creerEcranDuo({
     s: () => s, ecran: () => ecran, duo: creerDuo(moteur, attributs, T.mots), raisons: i => moteur.raisons(s, i),
-    T, COL, nom, etiquette, faits, sens, avecNom, echapper, avis, couture, tissu, faire, rafraichir, annoncer, montrerImage, aimer, accepter,
+    T, nom, etiquette, ruban, scene, bulle, faits, sens, avecNom, echapper, avis, couture, faire, rafraichir, annoncer, montrerImage, aimer, accepter,
   });
   accueil();
   $('commencer').disabled = false;

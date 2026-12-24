@@ -19,7 +19,6 @@ export default {
 
   // Prénoms
   avanceListe: (n, total) => `Nome ${n} de ${total} antes do próximo ajuste`,
-  surprise: 'A surpresa',
   decale: 'Um passo ao lado das suas respostas',
   niveaux: ['Raro no Brasil', 'Pouco comum no Brasil', 'Comum no Brasil', 'Muito comum no Brasil'],
   ailleurs: lieu => `mais comum ${lieu}`,
@@ -36,6 +35,23 @@ export default {
   premiers: 'Primeiro, vamos achar o seu estilo: nomes próximos das suas respostas e outros bem diferentes.',
   toutVu: 'Você já viu tudo', toutVuTexte: 'Todos os nomes que atendem aos seus critérios foram mostrados.',
   voirFavoris: 'Ver meus favoritos',
+
+  cigogne: {
+    titre: 'Uma cegonha branca de papel recortado', bonjour: 'Olá! Vamos procurar juntos?', reflechit: 'Estou pensando…',
+    oui: ['Ah, que bonito.', 'Vou guardar bem quentinho.', 'Este merece um abraço.', 'Que achado!', 'Combina com você.', 'Eu já imaginava.'],
+    non: ['Anotado.', 'Isso me ajuda a acertar.', 'Já vejo melhor o que você procura.', 'Esse estilo desce um pouco.', 'Seu gosto está ficando mais claro.', 'Tenho outra pista.'],
+    presque: ['Estamos chegando perto.', 'Guardo a ideia e mudo o detalhe.', 'Já sei o que ajustar.'],
+    serieOui: 'Três seguidos! A gente se entende.', serieNon: 'Muito claro. Vou mudar de direção.',
+    propose: ['E este?', 'Olhe o que eu encontrei.', 'Diga em voz alta.', 'Este merece um olhar.'],
+    aime: nom => `Você gostou de ${nom}. E este?`,
+    surprise: 'Uma surpresa, para olhar mais longe.', contraste: 'Diferente de propósito: me ajuda a entender seu estilo.',
+    touche: ['Hihi, faz cócegas!', 'Você tem mãos macias.', 'Eu também gosto de você.'],
+    attente: ['Sem pressa.', 'Experimente com o seu sobrenome.', 'Imagine daqui a dez anos.'],
+    pense: {
+      tri: n => `Organizo ${pl(n, 'nome', 'nomes')} pelas suas respostas…`, contraste: 'Testo outro estilo…', surprise: 'E se a gente saísse do comum?',
+      moins: nom => `Longe de ${nom} desta vez…`, presque: nom => `Como ${nom}, com um detalhe a menos…`, aime: nom => `No mesmo espírito de ${nom}…`, compare: 'Comparo com o seu gosto…',
+    },
+  },
 
   // Miroir : suivi d'adjectifs de « mots »
   miroir: {
